@@ -1,0 +1,80 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <menuitem id="menu_terminal_coffee_root" name="Terminal Coffee" sequence="15" web_icon="terminal_coffee_finance,static/description/icon.svg" groups="group_reconciliation_captain,group_reconciliation_accounting,group_finance,group_cost_control,group_business_support,group_ceo,group_developer,base.group_system"/>
+  <menuitem id="menu_native_dashboard" name="Dashboard" parent="menu_terminal_coffee_root" action="spreadsheet_dashboard.ir_actions_dashboard_action"/>
+  <record id="menu_native_dashboard" model="ir.ui.menu">
+    <field name="active" eval="False"/>
+  </record>
+  <menuitem id="menu_daily" name="Operasional Harian" parent="menu_terminal_coffee_root" sequence="10"/>
+  <menuitem id="menu_captain" name="Rekap Kas Saya" parent="menu_daily" action="action_captain" sequence="1" groups="group_reconciliation_captain"/>
+  <menuitem id="menu_reconciliation" name="Papan Rekonsiliasi" parent="menu_daily" action="action_reconciliation" sequence="2" groups="group_reconciliation_accounting"/>
+  <menuitem id="menu_pos_journals" name="Hasil Integrasi POS" parent="menu_daily" action="action_pos_journals" sequence="3" groups="group_reconciliation_accounting,group_developer"/>
+  <menuitem id="menu_procurement" name="Bahan Baku" parent="menu_terminal_coffee_root" sequence="20"/>
+  <menuitem id="menu_purchase_native" name="Pembelian Bahan" parent="menu_procurement" action="purchase.purchase_rfq" sequence="1" groups="group_cost_control"/>
+  <menuitem id="menu_inventory_native" name="Penerimaan Bahan" parent="menu_procurement" action="stock.action_picking_tree_incoming" sequence="2" groups="group_cost_control"/>
+  <menuitem id="menu_distribution" name="Distribusi Bahan" parent="menu_procurement" action="action_material_distribution" sequence="3" groups="group_cost_control"/>
+  <menuitem id="menu_consumption" name="Pemakaian Bahan" parent="menu_procurement" action="action_material_consumption" sequence="4" groups="group_cost_control"/>
+  <menuitem id="menu_cost_analysis" name="HPP dan Omzet" parent="menu_procurement" action="action_cost_analysis" sequence="5" groups="group_cost_control,group_reconciliation_accounting"/>
+  <menuitem id="menu_purchase_analysis" name="Analisis Pembelian" parent="menu_procurement" action="purchase.action_purchase_order_report_all"/>
+  <record id="menu_purchase_analysis" model="ir.ui.menu">
+    <field name="active" eval="False"/>
+  </record>
+  <menuitem id="menu_financial" name="Keuangan" parent="menu_terminal_coffee_root" sequence="30"/>
+  <menuitem id="menu_native_journal_dashboard" name="Dashboard Jurnal" parent="menu_financial" action="account.open_account_journal_dashboard_kanban"/>
+  <record id="menu_native_journal_dashboard" model="ir.ui.menu">
+    <field name="active" eval="False"/>
+  </record>
+  <menuitem id="menu_invoices_native" name="Pendapatan Non-POS" parent="menu_financial" action="account.action_move_out_invoice_type" sequence="1" groups="group_finance,group_reconciliation_accounting"/>
+  <menuitem id="menu_bills_native" name="Tagihan dan Pengeluaran" parent="menu_financial" action="account.action_move_in_invoice_type" sequence="2" groups="group_finance,group_reconciliation_accounting"/>
+  <menuitem id="menu_ledger" name="Buku Besar" parent="menu_financial" action="action_ledger" sequence="3" groups="group_reconciliation_accounting"/>
+  <menuitem id="menu_accounting_details" name="Rincian Akuntansi" parent="menu_financial" sequence="20"/>
+  <menuitem id="menu_entries_native" name="Jurnal" parent="menu_accounting_details" action="account.action_move_journal_line" sequence="1" groups="group_reconciliation_accounting,group_developer"/>
+  <menuitem id="menu_items_native" name="Rincian Jurnal" parent="menu_accounting_details" action="account.action_account_moves_all" sequence="2" groups="group_reconciliation_accounting,group_developer"/>
+  <menuitem id="menu_closing" name="Laporan dan Persetujuan" parent="menu_terminal_coffee_root" action="action_closing" sequence="40" groups="group_reconciliation_accounting,group_business_support,group_ceo"/>
+  <menuitem id="menu_configuration" name="Konfigurasi" parent="menu_terminal_coffee_root" sequence="80"/>
+  <menuitem id="menu_outlet" name="Outlet dan Pemetaan POS" parent="menu_configuration" action="action_outlet" sequence="1" groups="group_reconciliation_accounting"/>
+  <menuitem id="menu_users_native" name="Pengguna" parent="menu_configuration" action="base.action_res_users" sequence="2" groups="base.group_system"/>
+  <menuitem id="menu_business_roles" name="Peran dan Hak Akses" parent="menu_configuration" action="action_business_roles" sequence="3" groups="base.group_system"/>
+  <menuitem id="menu_import_tools" name="Alat Impor" parent="menu_configuration" sequence="20"/>
+  <menuitem id="menu_pos_import" name="Impor Rekap POS Manual" parent="menu_import_tools" action="action_pos_import" sequence="1" groups="group_reconciliation_accounting,group_developer"/>
+  <menuitem id="menu_historical_import" name="Impor Saldo Awal dan Historis" parent="menu_import_tools" action="action_historical_import" sequence="2" groups="group_reconciliation_accounting,group_developer"/>
+  <record id="menu_cost_analysis" model="ir.ui.menu">
+    <field name="groups_id" eval="[(6, 0, [ref('group_cost_control'), ref('group_reconciliation_accounting')])]"/>
+  </record>
+  <record id="menu_closing" model="ir.ui.menu">
+    <field name="groups_id" eval="[(6, 0, [ref('group_reconciliation_accounting'), ref('group_business_support'), ref('group_ceo')])]"/>
+  </record>
+  <record id="menu_terminal_coffee_root" model="ir.ui.menu">
+    <field name="groups_id" eval="[(6, 0, [ref('group_reconciliation_captain'), ref('group_reconciliation_accounting'), ref('group_finance'), ref('group_cost_control'), ref('group_business_support'), ref('group_ceo'), ref('group_developer'), ref('base.group_system')])]"/>
+  </record>
+  <record id="menu_pos_journals" model="ir.ui.menu">
+    <field name="groups_id" eval="[(6, 0, [ref('group_reconciliation_accounting'), ref('group_developer')])]"/>
+  </record>
+  <record id="menu_purchase_native" model="ir.ui.menu">
+    <field name="groups_id" eval="[(6, 0, [ref('group_cost_control')])]"/>
+  </record>
+  <record id="menu_inventory_native" model="ir.ui.menu">
+    <field name="groups_id" eval="[(6, 0, [ref('group_cost_control')])]"/>
+  </record>
+  <record id="menu_distribution" model="ir.ui.menu">
+    <field name="groups_id" eval="[(6, 0, [ref('group_cost_control')])]"/>
+  </record>
+  <record id="menu_consumption" model="ir.ui.menu">
+    <field name="groups_id" eval="[(6, 0, [ref('group_cost_control')])]"/>
+  </record>
+  <record id="menu_invoices_native" model="ir.ui.menu">
+    <field name="groups_id" eval="[(6, 0, [ref('group_finance'), ref('group_reconciliation_accounting')])]"/>
+  </record>
+  <record id="menu_bills_native" model="ir.ui.menu">
+    <field name="groups_id" eval="[(6, 0, [ref('group_finance'), ref('group_reconciliation_accounting')])]"/>
+  </record>
+  <record id="menu_ledger" model="ir.ui.menu">
+    <field name="groups_id" eval="[(6, 0, [ref('group_reconciliation_accounting')])]"/>
+  </record>
+  <record id="menu_entries_native" model="ir.ui.menu">
+    <field name="groups_id" eval="[(6, 0, [ref('group_reconciliation_accounting'), ref('group_developer')])]"/>
+  </record>
+  <record id="menu_items_native" model="ir.ui.menu">
+    <field name="groups_id" eval="[(6, 0, [ref('group_reconciliation_accounting'), ref('group_developer')])]"/>
+  </record>
+</odoo>

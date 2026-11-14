@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="outlet_view_tree" model="ir.ui.view">
+    <field name="name">terminal.coffee.outlet.tree</field>
+    <field name="model">terminal.coffee.outlet</field>
+    <field name="arch" type="xml">
+      <tree>
+        <field name="code"/>
+        <field name="name"/>
+        <field name="currency_id"/>
+        <field name="captain_ids" widget="many2many_tags"/>
+        <field name="company_id" groups="base.group_multi_company"/>
+      </tree>
+    </field>
+  </record>
+  <record id="outlet_view_form" model="ir.ui.view">
+    <field name="name">terminal.coffee.outlet.form</field>
+    <field name="model">terminal.coffee.outlet</field>
+    <field name="arch" type="xml">
+      <form string="Outlet Terminal Coffee">
+        <sheet>
+          <field name="company_id" invisible="1"/>
+          <group>
+            <field name="name"/>
+            <field name="code"/>
+            <field name="currency_id" options="{'no_create': True}"/>
+            <field name="captain_ids" widget="many2many_tags" options="{'no_create': True}"/>
+            <field name="company_id" groups="base.group_multi_company"/>
+            <field name="active"/>
+          </group>
+          <notebook>
+            <page string="Akuntansi POS" groups="terminal_coffee_finance.group_reconciliation_accounting">
+              <group>
+                <field name="pos_journal_id" options="{'no_create': True}"/>
+                <field name="pos_income_account_id" options="{'no_create': True}"/>
+                <field name="pos_cash_account_id" options="{'no_create': True}"/>
+                <field name="pos_bank_account_id" options="{'no_create': True}"/>
+              </group>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="action_outlet" model="ir.actions.act_window">
+    <field name="name">Outlet Terminal Coffee</field>
+    <field name="res_model">terminal.coffee.outlet</field>
+    <field name="view_mode">tree,form</field>
+  </record>
+</odoo>

@@ -1,0 +1,175 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="reconciliation_view_tree" model="ir.ui.view">
+    <field name="name">terminal.coffee.reconciliation.tree</field>
+    <field name="model">terminal.coffee.reconciliation</field>
+    <field name="arch" type="xml">
+      <tree string="Rekonsiliasi Penjualan Harian" create="false" default_order="date desc,id desc">
+        <field name="currency_id" column_invisible="True"/>
+        <field name="has_difference" column_invisible="True"/>
+        <field name="name"/>
+        <field name="date"/>
+        <field name="outlet_id"/>
+        <field name="pos_sales_amount" sum="Total POS"/>
+        <field name="cash_amount" sum="Total Kas"/>
+        <field name="non_cash_amount" sum="Total Nontunai"/>
+        <field name="difference_amount" sum="Total Selisih" decoration-danger="has_difference"/>
+        <field name="state" widget="badge" decoration-success="state == 'validated'" decoration-warning="state == 'clarification'" decoration-info="state in ('submitted', 'clarified')"/>
+      </tree>
+    </field>
+  </record>
+  <record id="reconciliation_view_search" model="ir.ui.view">
+    <field name="name">terminal.coffee.reconciliation.search</field>
+    <field name="model">terminal.coffee.reconciliation</field>
+    <field name="arch" type="xml">
+      <search string="Cari Rekonsiliasi">
+        <field name="name"/>
+        <field name="outlet_id"/>
+        <field name="date"/>
+        <separator/>
+        <filter name="active_outlets" string="Outlet Aktif" domain="[('outlet_id.active', '=', True)]"/>
+        <filter name="waiting" string="Menunggu Pemeriksaan" domain="[('state', 'in', ['submitted', 'clarified'])]"/>
+        <filter name="difference" string="Ada Selisih" domain="[('has_difference', '=', True)]"/>
+        <filter name="clarification" string="Perlu Klarifikasi" domain="[('state', '=', 'clarification')]"/>
+        <filter name="validated" string="Tervalidasi" domain="[('state', '=', 'validated')]"/>
+        <separator/>
+        <filter name="date_filter" string="Tanggal Penjualan" date="date"/>
+        <separator/>
+        <group expand="0" string="Kelompokkan">
+          <filter name="group_outlet" string="Outlet" context="{'group_by': 'outlet_id'}"/>
+          <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+          <filter name="group_date" string="Tanggal" context="{'group_by': 'date:day'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="reconciliation_view_form" model="ir.ui.view">
+    <field name="name">terminal.coffee.reconciliation.accounting.form</field>
+    <field name="model">terminal.coffee.reconciliation</field>
+    <field name="arch" type="xml">
+      <form string="Pemeriksaan Rekonsiliasi" class="o_terminal_coffee_reconciliation" create="false">
+        <header>
+          <button name="action_validate" type="object" string="Validasi Rekonsiliasi" class="btn-primary" groups="terminal_coffee_finance.group_reconciliation_accounting" invisible="state not in ('submitted', 'clarified')"/>
+          <button name="action_request_clarification" type="object" string="Minta Klarifikasi" groups="terminal_coffee_finance.group_reconciliation_accounting" invisible="state not in ('submitted', 'clarified')"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,submitted,clarification,clarified,validated"/>
+        </header>
+        <sheet>
+          <field name="company_id" invisible="1"/>
+          <field name="currency_id" invisible="1"/>
+          <field name="has_difference" invisible="1"/>
+          <div class="oe_title">
+            <div class="tc_eyebrow">TERMINAL COFFEE / PEMERIKSAAN ACCOUNTING</div>
+            <h1>
+              <field name="name"/>
+            </h1>
+            <p class="text-muted">Cocokkan penjualan POS dengan penerimaan kas dan pembayaran nontunai setiap outlet.</p>
+          </div>
+          <group>
+            <group>
+              <field name="date" readonly="1"/>
+              <field name="outlet_id" readonly="1" options="{'no_open': True, 'no_create': True}"/>
+            </group>
+            <group>
+              <field name="submitted_by_id" readonly="1" options="{'no_open': True}"/>
+            </group>
+          </group>
+          <div class="tc_totals">
+            <div class="tc_total">
+              <span>Penjualan POS</span>
+              <field name="pos_sales_amount" readonly="1"/>
+            </div>
+            <div class="tc_total">
+              <span>Penerimaan Kas</span>
+              <field name="cash_amount" readonly="1"/>
+            </div>
+            <div class="tc_total">
+              <span>Penerimaan Nontunai</span>
+              <field name="non_cash_amount" readonly="1"/>
+            </div>
+            <div class="tc_total tc_total_difference">
+              <span>Selisih Penerimaan</span>
+              <field name="difference_amount" readonly="1" decoration-danger="has_difference"/>
+            </div>
+          </div>
+          <group string="Pemeriksaan Sumber Data">
+            <group>
+              <field name="pos_move_id" readonly="state == 'validated'" options="{'no_create': True}"/>
+              <button name="action_load_pos" type="object" string="Ambil Total dari Jurnal POS" invisible="state == 'validated'" class="btn-link" colspan="2"/>
+              <field name="pos_reference" readonly="state == 'validated'" placeholder="Nomor rekap / ekspor POS"/>
+              <field name="pos_sales_amount" readonly="state == 'validated'" string="Total pada Rekap POS"/>
+              <field name="pos_checked" readonly="state == 'validated'"/>
+            </group>
+            <group>
+              <field name="total_received" readonly="1"/>
+              <field name="non_cash_checked" readonly="state == 'validated'"/>
+              <field name="cash_note" readonly="1" placeholder="Catatan penerimaan kas"/>
+            </group>
+          </group>
+          <notebook>
+            <page string="Pembayaran Nontunai" name="payments">
+              <field name="payment_ids" readonly="state == 'validated'">
+                <tree editable="bottom">
+                  <field name="currency_id" column_invisible="True"/>
+                  <field name="method"/>
+                  <field name="reference" placeholder="Referensi settlement / bukti pembayaran"/>
+                  <field name="amount" sum="Total Nontunai"/>
+                </tree>
+              </field>
+            </page>
+            <page string="Klarifikasi dan Validasi" name="clarification">
+              <group>
+                <group string="Pemeriksaan Accounting">
+                  <field name="clarification_request" readonly="state == 'validated'" placeholder="Jelaskan selisih atau informasi yang perlu diperiksa Captain..."/>
+                  <field name="validation_note" readonly="state == 'validated'" placeholder="Catat kesimpulan pemeriksaan sebelum validasi..."/>
+                </group>
+                <group string="Tanggapan Captain">
+                  <field name="captain_response" readonly="1" nolabel="1" colspan="2" class="w-100" placeholder="Tanggapan akan tampil setelah Captain mengirim klarifikasi."/>
+                </group>
+              </group>
+            </page>
+            <page string="Riwayat Pengiriman" name="history">
+              <group>
+                <group>
+                  <field name="submitted_by_id" readonly="1"/>
+                  <field name="submitted_at" readonly="1"/>
+                </group>
+                <group>
+                  <field name="validated_by_id" readonly="1"/>
+                  <field name="validated_at" readonly="1"/>
+                </group>
+              </group>
+            </page>
+          </notebook>
+        </sheet>
+        <div class="oe_chatter">
+          <field name="message_follower_ids"/>
+          <field name="activity_ids"/>
+          <field name="message_ids"/>
+        </div>
+      </form>
+    </field>
+  </record>
+  <record id="action_reconciliation" model="ir.actions.act_window">
+    <field name="name">Rekonsiliasi Penjualan Harian</field>
+    <field name="res_model">terminal.coffee.reconciliation</field>
+    <field name="view_mode">kanban,tree,form</field>
+    <field name="search_view_id" ref="reconciliation_view_search"/>
+    <field name="context">{'search_default_active_outlets': 1}</field>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">Belum ada rekap untuk diperiksa.</p>
+      <p>Captain membuat dan mengirim rekap melalui menu Rekap Kas Captain.</p>
+    </field>
+  </record>
+  <record id="action_reconciliation_tree" model="ir.actions.act_window.view">
+    <field name="sequence">2</field>
+    <field name="view_mode">tree</field>
+    <field name="view_id" ref="reconciliation_view_tree"/>
+    <field name="act_window_id" ref="action_reconciliation"/>
+  </record>
+  <record id="action_reconciliation_form" model="ir.actions.act_window.view">
+    <field name="sequence">3</field>
+    <field name="view_mode">form</field>
+    <field name="view_id" ref="reconciliation_view_form"/>
+    <field name="act_window_id" ref="action_reconciliation"/>
+  </record>
+</odoo>

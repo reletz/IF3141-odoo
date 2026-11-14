@@ -1,0 +1,151 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="closing_kanban" model="ir.ui.view">
+    <field name="name">terminal.coffee.closing.kanban</field>
+    <field name="model">terminal.coffee.closing</field>
+    <field name="arch" type="xml">
+      <kanban default_group_by="state" records_draggable="false" group_create="false" quick_create="false" class="tc_board">
+        <field name="name"/>
+        <field name="currency_id"/>
+        <field name="profit"/>
+        <field name="closing_cash"/>
+        <field name="date_from"/>
+        <field name="date_to"/>
+        <field name="outlet_id"/>
+        <templates>
+          <t t-name="kanban-box">
+            <div class="oe_kanban_global_click">
+              <div class="tc_card_kicker">LAPORAN BULANAN</div>
+              <strong>
+                <field name="name"/>
+              </strong>
+              <div class="text-muted mt-2">
+                <field name="outlet_id"/>
+              </div>
+              <div class="mt-3">Laba / Rugi<strong class="float-end">
+                  <field name="profit" widget="monetary"/>
+                </strong>
+              </div>
+              <div class="mt-2">Kas / Bank Akhir<strong class="float-end">
+                  <field name="closing_cash" widget="monetary"/>
+                </strong>
+              </div>
+            </div>
+          </t>
+        </templates>
+      </kanban>
+    </field>
+  </record>
+  <record id="closing_form" model="ir.ui.view">
+    <field name="name">terminal.coffee.closing.form</field>
+    <field name="model">terminal.coffee.closing</field>
+    <field name="arch" type="xml">
+      <form class="tc_closing">
+        <header>
+          <field name="can_prepare" invisible="1"/>
+          <field name="can_review" invisible="1"/>
+          <field name="can_decide" invisible="1"/>
+          <button name="action_submit" type="object" string="Kirim untuk Pemeriksaan" class="btn-primary" invisible="not can_prepare"/>
+          <button name="action_review" type="object" string="Teruskan ke CEO" class="btn-primary" invisible="not can_review"/>
+          <button name="action_revision" type="object" string="Minta Revisi" invisible="not can_review"/>
+          <button name="action_approve" type="object" string="Setujui Laporan" class="btn-primary" invisible="not can_decide"/>
+          <button name="action_return" type="object" string="Kembalikan ke Accounting" invisible="not can_decide"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,review,ceo,approved"/>
+        </header>
+        <sheet>
+          <field name="currency_id" invisible="1"/>
+          <div class="oe_title">
+            <div class="tc_eyebrow">TERMINAL COFFEE / TUTUP BUKU</div>
+            <h1>
+              <field name="name" readonly="1"/>
+            </h1>
+            <p class="text-muted">Ringkasan dari jurnal Odoo yang telah diposting, beserta pemeriksaan dan keputusan laporan.</p>
+          </div>
+          <group>
+            <group>
+              <field name="date_from" readonly="not can_prepare"/>
+              <field name="date_to" readonly="not can_prepare"/>
+            </group>
+            <group>
+              <field name="company_id" groups="base.group_multi_company" readonly="not can_prepare"/>
+              <field name="outlet_id" readonly="not can_prepare" options="{'no_create': True}"/>
+            </group>
+          </group>
+          <button name="action_open_journal_items" type="object" string="Telusuri Journal Items Odoo" class="btn-link mt-3"/>
+          <notebook>
+            <page string="Laba Rugi">
+              <div class="tc_totals">
+                <div class="tc_total">
+                  <span>Pendapatan</span>
+                  <field name="revenue"/>
+                </div>
+                <div class="tc_total">
+                  <span>HPP Bahan Baku</span>
+                  <field name="cogs"/>
+                </div>
+                <div class="tc_total">
+                  <span>Biaya Operasional</span>
+                  <field name="expense"/>
+                </div>
+                <div class="tc_total tc_total_difference">
+                  <span>Laba / Rugi</span>
+                  <field name="profit"/>
+                </div>
+              </div>
+            </page>
+            <page string="Arus Kas">
+              <group>
+                <group string="Laporan Arus Kas">
+                  <field name="opening_cash"/>
+                  <field name="cash_in"/>
+                  <field name="cash_out"/>
+                  <field name="cash_change"/>
+                  <field name="closing_cash"/>
+                </group>
+              </group>
+            </page>
+            <page string="Pemeriksaan dan Keputusan">
+              <group>
+                <group>
+                  <field name="review_note" readonly="not can_review" placeholder="Hasil pemeriksaan atau alasan revisi..."/>
+                  <field name="reviewed_by_id"/>
+                </group>
+                <group>
+                  <field name="decision_note" readonly="not can_decide" placeholder="Catatan keputusan CEO..."/>
+                  <field name="approved_by_id"/>
+                </group>
+              </group>
+            </page>
+          </notebook>
+        </sheet>
+        <div class="oe_chatter">
+          <field name="message_follower_ids"/>
+          <field name="activity_ids"/>
+          <field name="message_ids"/>
+        </div>
+      </form>
+    </field>
+  </record>
+  <record id="closing_search" model="ir.ui.view">
+    <field name="name">terminal.coffee.closing.search</field>
+    <field name="model">terminal.coffee.closing</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="name"/>
+        <field name="outlet_id"/>
+        <filter name="active_outlets" string="Outlet Aktif" domain="['|', ('outlet_id', '=', False), ('outlet_id.active', '=', True)]"/>
+        <filter name="period" string="Periode" date="date_from"/>
+        <group expand="0" string="Kelompokkan">
+          <filter name="outlet" string="Outlet" context="{'group_by': 'outlet_id'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="action_closing" model="ir.actions.act_window">
+    <field name="name">Laporan dan Persetujuan</field>
+    <field name="res_model">terminal.coffee.closing</field>
+    <field name="view_mode">kanban,form</field>
+    <field name="search_view_id" ref="closing_search"/>
+    <field name="context">{'search_default_active_outlets': 1}</field>
+  </record>
+</odoo>

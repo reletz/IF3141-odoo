@@ -1,0 +1,202 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="purchase_form_outlet" model="ir.ui.view">
+    <field name="name">purchase.order.terminal.coffee</field>
+    <field name="model">purchase.order</field>
+    <field name="inherit_id" ref="purchase.purchase_order_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='partner_ref']" position="after">
+        <field name="tc_outlet_id" readonly="state in ['done', 'cancel']" options="{'no_create': True}"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="purchase_search_outlet" model="ir.ui.view">
+    <field name="name">purchase.order.terminal.coffee.search</field>
+    <field name="model">purchase.order</field>
+    <field name="inherit_id" ref="purchase.view_purchase_order_filter"/>
+    <field name="arch" type="xml">
+      <xpath expr="//search" position="inside">
+        <field name="tc_outlet_id"/>
+        <filter name="tc_outlet" string="Outlet" context="{'group_by': 'tc_outlet_id'}"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="picking_form_outlet" model="ir.ui.view">
+    <field name="name">stock.picking.terminal.coffee</field>
+    <field name="model">stock.picking</field>
+    <field name="inherit_id" ref="stock.view_picking_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='origin']" position="after">
+        <field name="tc_outlet_id" readonly="state in ['done', 'cancel']" options="{'no_create': True}" required="tc_material_purpose in ['distribution', 'consumption']"/>
+        <field name="tc_material_purpose" invisible="picking_type_code != 'internal'" readonly="state in ['done', 'cancel']"/>
+        <field name="tc_distribution_reference" invisible="tc_material_purpose != 'distribution'" readonly="state in ['done', 'cancel']"/>
+        <field name="tc_distribution_bill_id" invisible="tc_material_purpose != 'distribution'" readonly="state in ['done', 'cancel']" options="{'no_create': True}"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="picking_search_outlet" model="ir.ui.view">
+    <field name="name">stock.picking.terminal.coffee.search</field>
+    <field name="model">stock.picking</field>
+    <field name="inherit_id" ref="stock.view_picking_internal_search"/>
+    <field name="arch" type="xml">
+      <xpath expr="//search" position="inside">
+        <field name="tc_outlet_id"/>
+        <field name="tc_material_purpose"/>
+        <filter name="tc_outlet" string="Outlet" context="{'group_by': 'tc_outlet_id'}"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="location_form_outlet" model="ir.ui.view">
+    <field name="name">stock.location.terminal.coffee</field>
+    <field name="model">stock.location</field>
+    <field name="inherit_id" ref="stock.view_location_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='usage']" position="after">
+        <field name="tc_outlet_id" options="{'no_create': True}"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="action_material_distribution" model="ir.actions.act_window">
+    <field name="name">Distribusi Bahan</field>
+    <field name="res_model">stock.picking</field>
+    <field name="view_mode">tree,form</field>
+    <field name="domain">[('tc_material_purpose', '=', 'distribution')]</field>
+    <field name="context">{'restricted_picking_type_code': 'internal', 'default_picking_type_code': 'internal', 'default_tc_material_purpose': 'distribution'}</field>
+    <field name="search_view_id" ref="stock.view_picking_internal_search"/>
+  </record>
+  <record id="action_material_consumption" model="ir.actions.act_window">
+    <field name="name">Pemakaian Bahan</field>
+    <field name="res_model">stock.picking</field>
+    <field name="view_mode">tree,form</field>
+    <field name="domain">[('tc_material_purpose', '=', 'consumption')]</field>
+    <field name="context">{'restricted_picking_type_code': 'internal', 'default_picking_type_code': 'internal', 'default_tc_material_purpose': 'consumption'}</field>
+    <field name="search_view_id" ref="stock.view_picking_internal_search"/>
+  </record>
+  <record id="cost_analysis_form" model="ir.ui.view">
+    <field name="name">terminal.coffee.cost.analysis.form</field>
+    <field name="model">terminal.coffee.cost.analysis</field>
+    <field name="arch" type="xml">
+      <form class="tc_cost_analysis" create="false" delete="false">
+        <sheet>
+          <field name="currency_id" invisible="1"/>
+          <field name="company_id" invisible="1"/>
+          <div class="oe_title">
+            <div class="tc_eyebrow">TERMINAL COFFEE / COST CONTROL</div>
+            <h1>HPP dan Omzet</h1>
+          </div>
+          <group col="4">
+            <field name="company_id" groups="base.group_multi_company"/>
+            <field name="outlet_id" options="{'no_create': True}"/>
+          </group>
+          <group>
+            <group string="Periode Analisis">
+              <field name="date_from"/>
+              <field name="date_to"/>
+            </group>
+            <group string="Periode Pembanding">
+              <field name="compare_from"/>
+              <field name="compare_to"/>
+            </group>
+          </group>
+          <div class="tc_totals">
+            <div class="tc_total">
+              <span>Omzet</span>
+              <field name="revenue"/>
+            </div>
+            <div class="tc_total">
+              <span>HPP</span>
+              <field name="cogs"/>
+            </div>
+            <div class="tc_total tc_total_difference">
+              <span>HPP / Omzet (%)</span>
+              <field name="ratio"/>
+            </div>
+          </div>
+          <div class="tc_comparison">
+            <h3>Perbandingan Antarperiode</h3>
+            <table class="table table-sm">
+              <thead>
+                <tr>
+                  <th>Indikator</th>
+                  <th>Periode Pembanding</th>
+                  <th>Perubahan</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Omzet</td>
+                  <td>
+                    <field name="previous_revenue"/>
+                  </td>
+                  <td>
+                    <field name="revenue_change"/>
+                  </td>
+                </tr>
+                <tr>
+                  <td>HPP</td>
+                  <td>
+                    <field name="previous_cogs"/>
+                  </td>
+                  <td>
+                    <field name="cogs_change"/>
+                  </td>
+                </tr>
+                <tr>
+                  <td>HPP / Omzet (%)</td>
+                  <td>
+                    <field name="previous_ratio"/>
+                  </td>
+                  <td>
+                    <field name="ratio_change"/> poin %</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tc_sources">
+            <button name="action_purchases" type="object" string="Pembelian" class="btn-secondary" groups="purchase.group_purchase_user"/>
+            <button name="action_distribution" type="object" string="Distribusi Bahan" class="btn-secondary" groups="stock.group_stock_user"/>
+            <button name="action_consumption" type="object" string="Pemakaian Bahan" class="btn-secondary" groups="stock.group_stock_user"/>
+            <button name="action_journal_items" type="object" string="Jurnal Omzet dan HPP" class="btn-primary"/>
+          </div>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="action_cost_analysis" model="ir.actions.act_window">
+    <field name="name">HPP dan Omzet</field>
+    <field name="res_model">terminal.coffee.cost.analysis</field>
+    <field name="view_mode">form</field>
+  </record>
+  <record id="pos_journal_tree" model="ir.ui.view">
+    <field name="name">account.move.pos.results.tree</field>
+    <field name="model">account.move</field>
+    <field name="arch" type="xml">
+      <tree create="false" delete="false">
+        <field name="date"/>
+        <field name="tc_outlet_id"/>
+        <field name="tc_pos_reference"/>
+        <field name="name"/>
+        <field name="journal_id"/>
+        <field name="ref"/>
+        <field name="state" widget="badge"/>
+      </tree>
+    </field>
+  </record>
+  <record id="pos_journal_tree_binding" model="ir.actions.act_window.view">
+    <field name="sequence">1</field>
+    <field name="view_mode">tree</field>
+    <field name="view_id" ref="pos_journal_tree"/>
+    <field name="act_window_id" ref="action_pos_journals"/>
+  </record>
+  <record id="action_historical_import" model="ir.actions.client">
+    <field name="name">Impor Saldo Awal dan Historis</field>
+    <field name="tag">import</field>
+    <field name="params" eval="{'model': 'account.move', 'context': {'default_move_type': 'entry'}}"/>
+  </record>
+  <record id="action_business_roles" model="ir.actions.act_window">
+    <field name="name">Peran dan Hak Akses</field>
+    <field name="res_model">res.groups</field>
+    <field name="view_mode">tree,form</field>
+    <field name="domain" eval="[('category_id', '=', ref('module_category_terminal_coffee'))]"/>
+  </record>
+</odoo>

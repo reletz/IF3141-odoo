@@ -1,0 +1,33 @@
+.tc_eyebrow, .tc_card_kicker {color:#7b5a3a; font-size:11px; letter-spacing:1.1px; font-weight:700; margin-bottom:8px;}
+.tc_totals {display:flex; flex-wrap:wrap; gap:12px; margin:20px 0 8px;}
+.tc_total {flex:1 1 150px; padding:18px; border:1px solid #e8e3dd; border-radius:10px; background:#faf8f5;}
+.tc_total > span {display:block; color:#67635f; margin-bottom:8px; font-size:12px;}
+.tc_total .o_field_widget {font-size:22px; font-weight:700; margin-bottom:0;}
+.tc_total_difference {background:#f0f5f1; border-color:#d7e4da;}
+.tc_board .o_kanban_record {border-radius:8px; border-top:3px solid #9a7451; padding:16px;}
+.tc_board .o_kanban_group {background:#f5f3f0;}
+.tc_formula {font-size:12px; margin:10px 0 24px;}
+
+.tc_board .o_kanban_group {
+    flex: 1 0 232px !important;
+    width: 232px;
+    min-width: 232px;
+    max-width: 300px;
+}
+.tc_cost_analysis .tc_comparison {margin: 18px 0 14px;}
+.tc_cost_analysis .tc_comparison h3 {font-size: 14px; margin: 0 0 10px;}
+.tc_cost_analysis .tc_comparison table {margin: 0;}
+.tc_cost_analysis .tc_comparison th,
+.tc_cost_analysis .tc_comparison td {padding: 8px 12px; vertical-align: middle;}
+.tc_cost_analysis .tc_comparison .o_field_widget {margin: 0;}
+.tc_cost_analysis .tc_sources {display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px;}
+.tc_board .oe_kanban_global_click strong.float-end {
+    float: none !important;
+    display: block;
+    margin-top: 4px;
+    font-size: 15px;
+}
+.tc_ledger .o_list_table th[data-name="balance"] {
+    min-width: 155px;
+    max-width: none !important;
+}
