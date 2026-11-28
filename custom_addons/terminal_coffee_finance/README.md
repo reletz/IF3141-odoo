@@ -1,73 +1,66 @@
-# Terminal Coffee Operations — Odoo 17 Community
+# Terminal Coffee Operations
 
-Add-on Terminal Coffee untuk UI MS4 IF3141. Invoicing, Purchase, Inventory, Import records, Users, dan Groups bawaan Odoo menjadi dasar aplikasi. Penyesuaian berfokus pada rekonsiliasi harian, outlet, pembacaan angka keuangan, serta pemeriksaan laporan bulanan.
+Add-on Odoo 17 Community untuk sistem informasi keuangan Terminal Coffee (IF3141 K01 G01). Sistem ini memakai Invoicing, Purchase, Inventory, Import Records, dan Users bawaan Odoo. Add-on menambahkan rekonsiliasi harian, pemetaan outlet, analisis HPP, buku besar, dan alur persetujuan laporan bulanan.
 
-## Bahan UI
+## Menjalankan sistem
 
-Dokumentasi memuat 21 tampilan dan 26 screenshot langsung Odoo, termasuk variasi tab serta tahap pada formulir yang sama. Tersedia [bahan Bab UI](../../docs/ms4-native/bahan-bab-user-interface.md), [versi HTML](../../docs/ms4-native/bahan-ui-ms4.html), dan [indeks MS4](../../docs/ms4-native/README.md).
-
-## Pemanfaatan modul bawaan
-
-| Kebutuhan | Dasar implementasi |
-| --- | --- |
-| Pendapatan, tagihan, pembayaran dan jurnal | `account.move`, `account.move.line`, akun, jurnal dan pembayaran native |
-| Pembelian dan penerimaan | `purchase.order`, Receipt dan Vendor Bill native; outlet diteruskan saat pembuatan dokumen lanjutan |
-| Distribusi dan pemakaian bahan | `stock.picking` dan `stock.location`; kegiatan, outlet dan rujukan distribusi melengkapi dokumen asli |
-| Impor historis | Import records native, jurnal dan Log note untuk pemeriksaan |
-| Pengguna dan hak akses | `res.users`, `res.groups`, ACL dan record rules native |
-| HPP dan buku besar | Wizard pembaca jurnal terposting dengan tautan ke dokumen sumber |
-
-Model persisten custom berjumlah empat: `terminal.coffee.outlet`, `terminal.coffee.reconciliation`, `terminal.coffee.payment`, dan `terminal.coffee.closing`. Wizard sementara mencakup `terminal.coffee.pos.import`, `terminal.coffee.cost.analysis`, `terminal.coffee.ledger`, dan baris mutasinya. Rekonsiliasi harian menjadi custom add-on dari awal sesuai tutorial IF3141.
-
-## Navigasi dan kewenangan
-
-| Peran | Menu utama sesuai tugas |
-| --- | --- |
-| Captain | Rekap Kas Saya |
-| Finance | Pendapatan Non-POS, Tagihan dan Pengeluaran |
-| Cost Control | Pembelian, penerimaan, distribusi, pemakaian, HPP dan omzet |
-| Accounting | Rekonsiliasi, hasil POS, transaksi, buku besar, laporan, outlet dan alat impor |
-| Kepala Business Support | Laporan dan pemeriksaan |
-| CEO | Laporan dan keputusan persetujuan |
-| System Developer | Hasil POS, alat impor, dan rincian jurnal |
-
-Accounting yang ditunjuk sebagai administrator fungsional juga memerlukan kewenangan administrasi Users/Groups. Peran Accounting operasional tidak otomatis memperoleh Settings. Hak aplikasi native tetap diperiksa pada tab Access Rights ketika membuat atau mengubah pengguna. Captain dibatasi pada rekonsiliasi outlet penugasannya; akses keuangan native mengikuti perusahaan dan kewenangan aplikasi.
-
-Gambar menggunakan akun pemeriksa yang mempunyai beberapa peran. Pengujian per peran memastikan navigasi pengguna biasa mengikuti tugasnya. Tombol sumber HPP untuk Purchase/Inventory mengikuti hak aplikasi operasional yang dimiliki pengguna.
-
-## Perhitungan dan status
-
-- HPP dan omzet dibaca dari jurnal pendapatan serta biaya langsung yang terposting, dengan outlet dan dua periode pembanding.
-- Buku besar menampilkan saldo awal, mutasi, saldo berjalan, dan saldo akhir akun.
-- Laporan bulanan memisahkan laba rugi dan arus kas. Arus kas memuat saldo awal, penerimaan, pengeluaran, perubahan, dan saldo akhir; transfer antar akun kas/bank dalam satu jurnal dinetokan.
-- Pemeriksaan dan keputusan laporan dibatasi menurut peran serta tahap. Angka disimpan sebagai snapshot ketika disetujui.
-- Judul laporan dihitung dari periode dan outlet. Migrasi versi memperbarui judul lama dari data tersebut.
-- Filter Outlet Aktif menyaring tampilan awal; dokumen historis tetap tersimpan.
-
-## Batas penerapan berikutnya
-
-UI dan bahan MS4 telah disiapkan. Koneksi API penyedia POS masih memerlukan spesifikasi serta implementasi konektor. Hasil integrasi disajikan melalui jurnal native; impor POS manual tersedia pada Alat Impor.
-
-Penerapan operasional berikutnya melengkapi konfigurasi lokasi outlet, kebijakan valuasi/pengakuan HPP, propagasi outlet pada seluruh alur pembayaran dan valuasi, serta penyiapan berkas historis dengan cut-off dan external ID yang disepakati. Pengujian akuntansi menyeluruh dan penyelarasan diagram kelas dilakukan pada tahap implementasi berikutnya.
-
-Pemasangan add-on menyiapkan outlet DU dan Makmur, jurnal POS jika belum dipetakan, dan lokasi bahan awal untuk perusahaan utama. Pemetaan akun dan penugasan pengguna mengikuti [langkah konfigurasi](../../README.md#konfigurasi-awal-terminal-coffee). Transaksi dan data contoh untuk tampilan MS4 diisi melalui antarmuka Odoo.
-
-## Struktur dan pengujian
-
-| Folder | Isi |
-| --- | --- |
-| `models/` | Model bisnis dan ekstensi model native |
-| `wizard/` | Impor POS manual, perbandingan HPP/omzet, dan buku besar |
-| `views/` | Formulir, Kanban, pencarian, menu, dan inherited views |
-| `security/` | Grup, ACL dan record rules; CSV pada folder ini merupakan bagian modul |
-| `migrations/` | Pembaruan metadata judul laporan |
-| `static/` | Ikon, gaya tampilan, dan penyesuaian tipografi dashboard native |
-| `tests/` | Rekonsiliasi, jurnal, persetujuan, sumber HPP, periode dan navigasi per peran |
-
-Pengujian menggunakan fixture sementara pada database uji. Pemeriksaan terbaru mencakup 21 pengujian. Gunakan pola perintah README template:
+Jalankan perintah dari folder utama repo di cabang `feat/develop`. Siapkan Docker dan salin `.env.example` ke `.env` jika belum ada. Isi `POSTGRES_PASSWORD` dan gunakan `ODOO_DB_NAME=odoo_app` untuk database kerja.
 
 ```sh
+docker compose up -d --wait db
+docker compose run --rm -T --no-deps web odoo -d odoo_app -i terminal_coffee_finance --without-demo=all --stop-after-init --no-http
+docker compose up -d
+```
+
+Buka Odoo di `http://localhost:8069` atau di port yang ditetapkan dalam `ODOO_PORT`. Perintah `-i` dipakai untuk pemasangan pertama. Setelah menarik perubahan model, tampilan, atau aturan akses, gunakan **Apps → Terminal Coffee Operations → Upgrade**, atau ganti `-i` dengan `-u` pada perintah pemasangan.
+
+Untuk langsung mencoba fitur dengan akun per peran dan data contoh, ikuti [panduan setup `odoo_demo`](../../docs/demo-data/README.md). Gunakan `odoo_test` untuk tes otomatis.
+
+## Konfigurasi awal perusahaan
+
+Pemasangan add-on menyiapkan outlet **DU** dan **Makmur**, jurnal umum **Penjualan POS (TCPOS)** untuk outlet yang belum memiliki jurnal, serta lokasi awal stok dan pemakaian bahan. Lengkapi pengaturan berikut sebelum memasukkan transaksi operasional.
+
+1. Gunakan perusahaan utama Odoo untuk Terminal Coffee. Tetapkan Indonesia dan IDR, lalu pilih daftar akun bersama Accounting.
+2. Di **Terminal Coffee → Konfigurasi → Outlet dan Pemetaan POS**, periksa jurnal serta tetapkan akun pendapatan POS, kas, dan nontunai pada tiap outlet. Kolom impor POS memakai akun pendapatan bertipe `income` dan akun kas/nontunai bertipe `asset_cash`. Analisis HPP membaca akun biaya langsung bertipe `expense_direct_cost` dari jurnal terposting.
+3. Di Inventory, periksa **Stok DU**, **Stok Makmur**, dan **Pemakaian Bahan**. Jika ada beberapa gudang, pilih lokasi stok sesuai gudang masing-masing outlet.
+4. Buat akun staf, berikan peran Terminal Coffee, dan tetapkan outlet setiap Captain. Untuk mengelola akun pengguna, Accounting yang ditunjuk sebagai administrator fungsional juga memerlukan hak administrasi Users/Groups.
+
+## Alur kerja pemilik fitur
+
+1. **Buat cabang kerja dari `feat/develop`.** Uji dulu fitur yang sudah tersedia di Odoo dengan akun sesuai perannya. Jalankan alur dari input sampai hasil, lalu bandingkan data tersimpan, angka, status, dan aksesnya dengan kebutuhan fitur.
+2. **Kalau sudah sesuai, gunakan implementasi yang ada.** Catat skenario yang dicoba, hasilnya, dan akun peran yang dipakai. Siapkan tangkapan layar untuk dokumentasi serta data contoh untuk demo.
+3. **Kalau ada yang belum sesuai, catat selisihnya lalu ubah bagian yang dibutuhkan.** Misalnya, tambah field atau validasi pada model bawaan, sesuaikan tampilan, atau lengkapi langkah yang belum tersedia. Gunakan [`models/`](models/), [`wizard/`](wizard/), [`views/`](views/), dan [`security/`](security/) sesuai jenis perubahan. Jika menyentuh data atau alur yang dipakai fitur lain, koordinasikan dengan pemilik fitur tersebut sebelum digabung.
+4. **Uji ulang sebelum membuka PR.** Ulangi alur yang diperbaiki dengan peran yang sesuai dan cek fitur terkait yang memakai data yang sama. Di PR, tulis apa yang sudah berfungsi, apa yang berubah, cara mengujinya, dan bagaimana menjalankan demo.
+
+| Fitur | Yang perlu dicoba dulu |
+|---|---|
+| **F-01 Integrasi POS** | Impor CSV manual dengan outlet dan pemetaan akun yang benar. Cek jurnal draf dan hasil saat berkas diimpor ulang. Sinkronisasi otomatis dari POS masih perlu dilengkapi sesuai kebutuhan fitur. |
+| **F-02 Rekonsiliasi harian** | Coba alur Captain mengirim rekap, Accounting memeriksa selisih, lalu klarifikasi dan validasi. Gunakan contoh yang sudah tersedia di `odoo_demo`. |
+| **F-03 Pemasukan dan pengeluaran** | Sebagai Finance atau Accounting, coba *Customer Invoice* untuk pendapatan non-POS dan *Vendor Bill* untuk pengeluaran. Cek outlet, jurnal hasil konfirmasi, dan kemungkinan pencatatan ganda dengan penjualan POS. |
+| **F-04 HPP dan omzet** | Sebagai Cost Control, coba pembelian, distribusi, dan pemakaian bahan. Cocokkan hasil analisis dua periode dengan jurnal terposting dan cek apakah data sumber serta hasil pemeriksaan dapat ditelusuri. |
+| **F-05 Buku besar** | Sebagai Accounting, pilih akun dan periode, lalu cek saldo awal, mutasi, saldo berjalan, saldo akhir, dan tautan ke jurnal sumber. |
+| **F-06 Laporan bulanan** | Cocokkan laba rugi dan arus kas dengan jurnal sumber. Jalankan pemeriksaan dan revisi bersama Business Support, lalu catat keputusan dengan akun CEO. |
+| **F-07 Impor historis** | Siapkan berkas untuk menu **Impor Saldo Awal dan Historis**. Cek saldo awal, tanggal batas migrasi, dan hasil impor ulang, termasuk jumlah baris serta nominal. |
+| **F-08 Pengguna dan hak akses** | Atur pengguna serta perannya, lalu masuk dengan akun tersebut. Cek menu dan tindakan yang boleh dilakukan, termasuk akses Captain ke outlet penugasannya. |
+
+## Isi demo untuk fitur masing-masing
+
+**Setiap pemilik fitur menyiapkan data demo dan cara mencobanya**, termasuk jika fitur sudah berjalan lewat Odoo bawaan dan tidak perlu perubahan kode.
+
+- Untuk record yang perlu tersedia sebelum demo dimulai, buat file XML di folder `demo/` untuk fitur tersebut, misalnya `demo/03_transactions.xml`. Gunakan awalan XML ID sesuai fitur, seperti `demo_f03_`.
+- Untuk berkas yang akan diunggah saat demo, simpan contoh di [`docs/demo-data/`](../../docs/demo-data/). Catat peran, outlet, periode, langkah, dan hasil yang diharapkan.
+- Gunakan akun per peran dan pemetaan yang sudah disiapkan di [`demo/00_shared.xml`](demo/00_shared.xml). Untuk Buku Besar dan Laporan Bulanan, rujuk jurnal bersama jika sudah cukup untuk menunjukkan hasilnya. Untuk contoh impor historis, gunakan External ID yang tetap pada jurnal dan tiap barisnya.
+- Koordinasikan jurnal bersama dan beri referensi unik supaya data satu fitur tidak menggandakan atau mengubah angka demo fitur lain tanpa disadari.
+- Beri tahu PIC setup file apa yang perlu didaftarkan di `__manifest__.py` dan apakah file itu bergantung pada data fitur lain. Muat fondasi bersama lebih dulu, lalu muat data sebelum file yang merujuknya.
+- Uji hasil akhir di `odoo_demo`. Pemuat menjalankan tiap file sekali per database. Untuk menguji perubahan isi file yang sudah dimuat, siapkan database demo baru sesuai [panduan demo](../../docs/demo-data/README.md).
+
+## Tes otomatis
+
+Jalankan tes add-on di database terpisah sebelum menggabungkan perubahan kode.
+
+```sh
+docker compose up -d --wait db
 docker compose run --rm -T --no-deps web odoo -d odoo_test -i terminal_coffee_finance --test-enable --test-tags /terminal_coffee_finance --stop-after-init --no-http --without-demo=all
 ```
 
-Gunakan `-u` ketika modul telah terpasang pada database uji. Template awal `starter_cats`, konfigurasi dan skrip bawaan repository tetap dipertahankan. Dashboard native tersedia melalui aplikasi Dashboards; navigasi Terminal Coffee berfokus pada delapan use case MS4.
+Gunakan `-u` jika add-on sudah terpasang di `odoo_test`. [Tes yang tersedia](tests/) mencakup rekonsiliasi, pembentukan jurnal POS, perhitungan laporan dan buku besar, HPP, serta navigasi dan hak akses. Tetap jalankan alur fitur di browser dengan akun yang akan dipakai saat demo.

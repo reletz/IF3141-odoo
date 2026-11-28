@@ -20,5 +20,9 @@
         ],
         "spreadsheet.o_spreadsheet": ["terminal_coffee_finance/static/src/xml/dashboard_cards.xml"],
     },
+    "demo": [
+        "demo/00_shared.xml",
+        "demo/02_reconciliation.xml",
+    ],
 }
 
