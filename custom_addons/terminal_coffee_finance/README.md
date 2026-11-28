@@ -50,7 +50,7 @@ UI dan bahan MS4 telah disiapkan. Koneksi API penyedia POS masih memerlukan spes
 
 Penerapan operasional berikutnya melengkapi konfigurasi lokasi outlet, kebijakan valuasi/pengakuan HPP, propagasi outlet pada seluruh alur pembayaran dan valuasi, serta penyiapan berkas historis dengan cut-off dan external ID yang disepakati. Pengujian akuntansi menyeluruh dan penyelarasan diagram kelas dilakukan pada tahap implementasi berikutnya.
 
-Data untuk memperjelas tampilan diisi melalui antarmuka Odoo. Tidak ada skrip pengisian data bisnis pada pemasangan add-on. Pengambilan gambar tidak memposting transaksi atau menyetujui laporan. Formulir pengguna diperlihatkan tanpa membuat akun atau mengirim undangan.
+Pemasangan add-on menyiapkan outlet DU dan Makmur, jurnal POS jika belum dipetakan, dan lokasi bahan awal untuk perusahaan utama. Pemetaan akun dan penugasan pengguna mengikuti [langkah konfigurasi](../../README.md#konfigurasi-awal-terminal-coffee). Transaksi dan data contoh untuk tampilan MS4 diisi melalui antarmuka Odoo.
 
 ## Struktur dan pengujian
 

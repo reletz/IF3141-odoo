@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+  <function model="terminal.coffee.outlet" name="_seed_initial_configuration"
+      eval="[
+        ref('base.main_company'),
+        [('DU', 'Terminal Coffee DU', 'Stok DU'),
+         ('MAKMUR', 'Terminal Coffee Makmur', 'Stok Makmur')],
+        ('TCPOS', 'Penjualan POS'),
+        'Pemakaian Bahan',
+      ]"/>
+</odoo>
