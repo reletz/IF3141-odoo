@@ -85,9 +85,11 @@
             <group invisible="not has_difference and not clarification_request">
               <field name="clarification_request" readonly="state not in ('submitted', 'clarified')"
                      placeholder="Jelaskan selisih atau informasi yang perlu diperiksa Captain..."/>
-              <button name="action_request_clarification" type="object" string="Minta Klarifikasi" class="btn btn-secondary"
-                      groups="terminal_coffee_finance.group_reconciliation_accounting"
-                      invisible="state not in ('submitted', 'clarified') or not has_difference or not clarification_request"/>
+              <div colspan="2" class="d-flex"
+                   invisible="state not in ('submitted', 'clarified') or not has_difference or not clarification_request">
+                <button name="action_request_clarification" type="object" string="Minta Klarifikasi"
+                        class="btn btn-secondary text-nowrap" groups="terminal_coffee_finance.group_reconciliation_accounting"/>
+              </div>
             </group>
             <group invisible="state != 'clarified' and not captain_response and not validation_note and (state != 'submitted' or has_difference)">
               <field name="captain_response" readonly="1" invisible="not captain_response"/>
@@ -119,13 +121,13 @@
             <group>
               <field name="pos_move_id" readonly="state == 'validated'" options="{'no_create': True}"/>
               <button name="action_load_pos" type="object" string="Ambil Total dari Jurnal POS"
-                      invisible="state == 'validated' or not pos_move_id" class="btn-link" colspan="2"/>
-              <field name="pos_reference" readonly="state == 'validated' or pos_move_id" placeholder="Nomor rekap / ekspor POS"/>
-              <field name="pos_sales_amount" readonly="state == 'validated' or pos_move_id" string="Total pada Rekap POS"/>
+                      invisible="state == 'validated' or pos_source_status != 'pending'" class="btn-link" colspan="2"/>
+              <field name="pos_reference" readonly="state == 'validated' or pos_move_id" force_save="1" placeholder="Nomor rekap / ekspor POS"/>
+              <field name="pos_sales_amount" readonly="state == 'validated' or pos_move_id" force_save="1" string="Total pada Rekap POS"/>
             </group>
             <group>
               <field name="total_received" readonly="1"/>
-              <field name="pos_checked" readonly="state == 'validated' or pos_source_status != 'ready'"/>
+              <field name="pos_checked" readonly="state == 'validated' or pos_source_status != 'ready'" force_save="1"/>
               <field name="non_cash_checked" readonly="state == 'validated'"/>
               <field name="cash_note" readonly="1" placeholder="Catatan penerimaan kas"/>
             </group>

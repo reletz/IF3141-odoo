@@ -105,6 +105,21 @@ class TerminalCoffeeReconciliation(models.Model):
         income_lines = self.pos_move_id.line_ids.filtered(lambda line: line.account_id.account_type == "income")
         return -sum(income_lines.mapped("balance"))
 
+    def _pos_journal_values(self):
+        self.ensure_one()
+        return {
+            "pos_sales_amount": self._pos_journal_total(),
+            "pos_reference": self.pos_move_id.tc_pos_reference.strip(),
+        }
+
+    @api.onchange("pos_move_id")
+    def _onchange_pos_move_id(self):
+        if self._matches_pos_journal():
+            self.update(self._pos_journal_values())
+        else:
+            self.update({"pos_reference": False, "pos_sales_amount": 0.0})
+        self.pos_checked = False
+
     @api.depends(
         "pos_reference", "pos_sales_amount", "date", "outlet_id", "company_id", "currency_id.rounding",
         "pos_move_id", "pos_move_id.company_id", "pos_move_id.tc_outlet_id", "pos_move_id.date",
@@ -265,10 +280,7 @@ class TerminalCoffeeReconciliation(models.Model):
         for rec in self:
             if not rec._matches_pos_journal():
                 raise UserError(_("Pilih jurnal POS terposting dari outlet dan tanggal yang sama."))
-            rec.write({
-                "pos_sales_amount": rec._pos_journal_total(),
-                "pos_reference": rec.pos_move_id.tc_pos_reference.strip(),
-            })
+            rec.write(rec._pos_journal_values())
         return True
 
     def action_request_clarification(self):

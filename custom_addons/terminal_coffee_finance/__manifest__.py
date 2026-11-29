@@ -17,6 +17,7 @@
         "web.assets_backend": [
             "terminal_coffee_finance/static/src/scss/operations.scss",
             "terminal_coffee_finance/static/src/scss/dashboard_cards.scss",
+            "terminal_coffee_finance/static/src/xml/reconciliation_form_status.xml",
         ],
         "spreadsheet.o_spreadsheet": ["terminal_coffee_finance/static/src/xml/dashboard_cards.xml"],
     },

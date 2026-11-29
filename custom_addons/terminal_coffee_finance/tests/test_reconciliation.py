@@ -164,6 +164,19 @@ class TestDailyReconciliation(TransactionCase):
         with self.assertRaisesRegex(ValidationError, "outlet dan tanggal"), self.cr.savepoint():
             wrong_outlet.pos_move_id = move
         self.rec.with_user(self.captain).action_submit_cash()
+        view = "terminal_coffee_finance.reconciliation_view_form"
+        with Form(rec, view=view) as form:
+            form.pos_move_id = move
+            self.assertEqual(form.pos_reference, "TEST/POSTED/001")
+            self.assertEqual(form.pos_sales_amount, 500000)
+            self.assertFalse(form.pos_checked)
+        self.assertEqual(rec.pos_source_status, "ready")
+        with Form(rec, view=view) as form:
+            form.pos_move_id = self.env["account.move"]
+            self.assertFalse(form.pos_reference)
+            self.assertEqual(form.pos_sales_amount, 0)
+        self.assertEqual(rec.pos_source_status, "missing")
+        rec.pos_checked = True
         rec.pos_move_id = move
         self.assertEqual(rec.pos_source_status, "pending")
         with self.assertRaisesRegex(UserError, "Ambil Total"):
