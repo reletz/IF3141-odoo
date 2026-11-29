@@ -39,7 +39,15 @@ class TerminalCoffeeReconciliation(models.Model):
         help="Total penjualan sesuai rekap POS pada tanggal dan outlet ini.")
     pos_reference = fields.Char(string="Referensi Rekap POS", tracking=True)
     pos_move_id = fields.Many2one("account.move", string="Jurnal POS Odoo", check_company=True,
-        domain="[('company_id', '=', company_id), ('state', '=', 'posted'), ('tc_pos_reference', '!=', False)]")
+        domain="[('company_id', '=', company_id), ('tc_outlet_id', '=', outlet_id), "
+               "('date', '=', date), ('move_type', '=', 'entry'), ('state', '=', 'posted'), "
+               "('tc_pos_reference', '!=', False)]")
+    pos_source_status = fields.Selection([
+        ("missing", "Referensi POS belum diisi"),
+        ("mismatch", "Jurnal POS tidak sesuai"),
+        ("pending", "Total jurnal POS belum dimuat"),
+        ("ready", "Sumber POS siap diperiksa"),
+    ], compute="_compute_pos_source_status", store=True)
     pos_checked = fields.Boolean(string="Rekap POS telah diperiksa", tracking=True)
     cash_amount = fields.Monetary(string="Penerimaan Kas", tracking=True,
         help="Penerimaan kas dari penjualan; tidak termasuk modal awal laci kas.")
@@ -61,6 +69,7 @@ class TerminalCoffeeReconciliation(models.Model):
     clarification_request = fields.Text(string="Permintaan Klarifikasi", tracking=True)
     captain_response = fields.Text(string="Tanggapan Captain", tracking=True)
     validation_note = fields.Text(string="Catatan Hasil Pemeriksaan", tracking=True)
+    validation_blocker = fields.Char(compute="_compute_validation_blocker")
     submitted_by_id = fields.Many2one("res.users", string="Rekap Dikirim oleh", readonly=True)
     submitted_at = fields.Datetime(string="Waktu Pengiriman Rekap", readonly=True)
     validated_by_id = fields.Many2one("res.users", string="Divalidasi oleh", readonly=True)
@@ -82,16 +91,80 @@ class TerminalCoffeeReconciliation(models.Model):
         for rec in self:
             rec.data_source = "sample" if rec.is_sample else "manual"
 
-    @api.depends("cash_amount", "pos_sales_amount", "payment_ids.amount", "currency_id")
+    def _matches_pos_journal(self):
+        self.ensure_one()
+        move = self.pos_move_id
+        return bool(
+            move and move.company_id == self.company_id and move.tc_outlet_id == self.outlet_id
+            and move.date == self.date and move.move_type == "entry" and move.state == "posted"
+            and (move.tc_pos_reference or "").strip()
+        )
+
+    def _pos_journal_total(self):
+        self.ensure_one()
+        income_lines = self.pos_move_id.line_ids.filtered(lambda line: line.account_id.account_type == "income")
+        return -sum(income_lines.mapped("balance"))
+
+    @api.depends(
+        "pos_reference", "pos_sales_amount", "date", "outlet_id", "company_id", "currency_id.rounding",
+        "pos_move_id", "pos_move_id.company_id", "pos_move_id.tc_outlet_id", "pos_move_id.date",
+        "pos_move_id.move_type", "pos_move_id.state", "pos_move_id.tc_pos_reference",
+        "pos_move_id.line_ids.balance", "pos_move_id.line_ids.account_id.account_type",
+    )
+    def _compute_pos_source_status(self):
+        for rec in self:
+            reference = (rec.pos_reference or "").strip()
+            if not rec.pos_move_id:
+                rec.pos_source_status = "ready" if reference else "missing"
+            elif not rec._matches_pos_journal():
+                rec.pos_source_status = "mismatch"
+            elif reference != rec.pos_move_id.tc_pos_reference.strip() or float_compare(
+                rec.pos_sales_amount, rec._pos_journal_total(),
+                precision_rounding=rec.currency_id.rounding or 0.01,
+            ):
+                rec.pos_source_status = "pending"
+            else:
+                rec.pos_source_status = "ready"
+
+    @api.depends("cash_amount", "pos_sales_amount", "payment_ids.amount", "currency_id.rounding", "pos_source_status")
     def _compute_amounts(self):
         for rec in self:
             rec.non_cash_amount = sum(rec.payment_ids.mapped("amount"))
             rec.total_received = rec.cash_amount + rec.non_cash_amount
-            rec.difference_amount = rec.total_received - rec.pos_sales_amount
+            rec.difference_amount = (
+                rec.total_received - rec.pos_sales_amount if rec.pos_source_status == "ready" else 0
+            )
             rec.has_difference = bool(float_compare(
                 rec.difference_amount, 0.0,
                 precision_rounding=rec.currency_id.rounding or 0.01,
             ))
+
+    def _validation_issue(self):
+        self.ensure_one()
+        if self.state == "clarification":
+            return _("Menunggu tanggapan Captain sebelum validasi.")
+        if self.state not in ("submitted", "clarified"):
+            return _("Validasi hanya dapat dilakukan setelah rekap atau klarifikasi dikirim.")
+        if self.pos_source_status == "missing":
+            return _("Pilih jurnal POS yang sesuai atau isi referensi dan total rekap POS secara manual.")
+        if self.pos_source_status == "mismatch":
+            return _("Pilih jurnal POS terposting dari outlet dan tanggal yang sama.")
+        if self.pos_source_status == "pending":
+            return _("Klik Ambil Total dari Jurnal POS untuk memuat referensi dan total penjualan.")
+        if not self.pos_checked or not self.non_cash_checked:
+            return _("Periksa rekap POS dan pembayaran nontunai, lalu centang kedua kotak pemeriksaan.")
+        if self.has_difference:
+            if self.state != "clarified" or not (self.captain_response or "").strip():
+                return _("Isi permintaan klarifikasi di bawah dan kirimkan ke Captain.")
+            if not (self.validation_note or "").strip():
+                return _("Isi catatan hasil pemeriksaan setelah meninjau tanggapan Captain.")
+        return False
+
+    @api.depends("state", "pos_source_status", "pos_checked", "non_cash_checked",
+                 "has_difference", "captain_response", "validation_note")
+    def _compute_validation_blocker(self):
+        for rec in self:
+            rec.validation_blocker = rec._validation_issue()
 
     def _check_actor(self, group):
         if not self.env.su and not self.env.user.has_group(group):
@@ -164,6 +237,11 @@ class TerminalCoffeeReconciliation(models.Model):
         if any(rec.cash_amount < 0 or rec.pos_sales_amount < 0 for rec in self):
             raise ValidationError(_("Penerimaan kas dan penjualan POS tidak boleh negatif."))
 
+    @api.constrains("pos_move_id", "outlet_id", "date")
+    def _check_pos_journal(self):
+        if any(rec.pos_move_id and not rec._matches_pos_journal() for rec in self):
+            raise ValidationError(_("Pilih jurnal POS terposting dari outlet dan tanggal yang sama."))
+
     def unlink(self):
         self._check_actor(ACCOUNTING)
         if any(rec.state != "draft" for rec in self):
@@ -185,11 +263,12 @@ class TerminalCoffeeReconciliation(models.Model):
     def action_load_pos(self):
         self._check_actor(ACCOUNTING)
         for rec in self:
-            move = rec.pos_move_id
-            if not move or move.state != "posted" or move.tc_outlet_id != rec.outlet_id or move.date != rec.date:
-                raise UserError(_("Pilih jurnal POS terposting untuk tanggal dan outlet yang sama."))
-            income = move.line_ids.filtered(lambda line: line.account_id.account_type == "income")
-            rec.write({"pos_sales_amount": -sum(income.mapped("balance")), "pos_reference": move.tc_pos_reference})
+            if not rec._matches_pos_journal():
+                raise UserError(_("Pilih jurnal POS terposting dari outlet dan tanggal yang sama."))
+            rec.write({
+                "pos_sales_amount": rec._pos_journal_total(),
+                "pos_reference": rec.pos_move_id.tc_pos_reference.strip(),
+            })
         return True
 
     def action_request_clarification(self):
@@ -213,15 +292,9 @@ class TerminalCoffeeReconciliation(models.Model):
     def action_validate(self):
         self._check_actor(ACCOUNTING)
         for rec in self:
-            if rec.state not in ("submitted", "clarified"):
-                raise UserError(_("Validasi hanya dapat dilakukan setelah rekap atau klarifikasi dikirim."))
-            if not rec.pos_checked or not rec.non_cash_checked:
-                raise UserError(_("Periksa rekap POS dan pembayaran nontunai sebelum validasi."))
-            if rec.has_difference and (
-                rec.state != "clarified" or not (rec.captain_response or "").strip()
-                or not (rec.validation_note or "").strip()
-            ):
-                raise UserError(_("Selisih memerlukan klarifikasi Captain dan catatan hasil pemeriksaan."))
+            issue = rec._validation_issue()
+            if issue:
+                raise UserError(issue)
         return self._transition("validated", {
             "validated_by_id": self.env.user.id, "validated_at": fields.Datetime.now(),
         })

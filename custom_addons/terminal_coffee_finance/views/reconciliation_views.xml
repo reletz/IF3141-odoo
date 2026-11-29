@@ -7,13 +7,14 @@
       <tree string="Rekonsiliasi Penjualan Harian" create="false" default_order="date desc,id desc">
         <field name="currency_id" column_invisible="True"/>
         <field name="has_difference" column_invisible="True"/>
+        <field name="pos_source_status" column_invisible="True"/>
         <field name="name"/>
         <field name="date"/>
         <field name="outlet_id"/>
         <field name="pos_sales_amount" sum="Total POS"/>
         <field name="cash_amount" sum="Total Kas"/>
         <field name="non_cash_amount" sum="Total Nontunai"/>
-        <field name="difference_amount" sum="Total Selisih" decoration-danger="has_difference"/>
+        <field name="difference_amount" sum="Total Selisih" invisible="pos_source_status != 'ready'" decoration-danger="has_difference"/>
         <field name="state" widget="badge" decoration-success="state == 'validated'" decoration-warning="state == 'clarification'" decoration-info="state in ('submitted', 'clarified')"/>
       </tree>
     </field>
@@ -28,8 +29,10 @@
         <field name="date"/>
         <separator/>
         <filter name="active_outlets" string="Outlet Aktif" domain="[('outlet_id.active', '=', True)]"/>
-        <filter name="waiting" string="Menunggu Pemeriksaan" domain="[('state', 'in', ['submitted', 'clarified'])]"/>
+        <separator/>
         <filter name="difference" string="Ada Selisih" domain="[('has_difference', '=', True)]"/>
+        <separator/>
+        <filter name="waiting" string="Menunggu Pemeriksaan" domain="[('state', 'in', ['submitted', 'clarified'])]"/>
         <filter name="clarification" string="Perlu Klarifikasi" domain="[('state', '=', 'clarification')]"/>
         <filter name="validated" string="Tervalidasi" domain="[('state', '=', 'validated')]"/>
         <separator/>
@@ -49,14 +52,18 @@
     <field name="arch" type="xml">
       <form string="Pemeriksaan Rekonsiliasi" class="o_terminal_coffee_reconciliation" create="false">
         <header>
-          <button name="action_validate" type="object" string="Validasi Rekonsiliasi" class="btn-primary" groups="terminal_coffee_finance.group_reconciliation_accounting" invisible="state not in ('submitted', 'clarified')"/>
-          <button name="action_request_clarification" type="object" string="Minta Klarifikasi" groups="terminal_coffee_finance.group_reconciliation_accounting" invisible="state not in ('submitted', 'clarified')"/>
+          <button name="action_validate" type="object" string="Validasi Rekonsiliasi" class="btn-primary" groups="terminal_coffee_finance.group_reconciliation_accounting" invisible="state not in ('submitted', 'clarified') or validation_blocker"/>
           <field name="state" widget="statusbar" statusbar_visible="draft,submitted,clarification,clarified,validated"/>
         </header>
         <sheet>
           <field name="company_id" invisible="1"/>
           <field name="currency_id" invisible="1"/>
           <field name="has_difference" invisible="1"/>
+          <field name="pos_source_status" invisible="1"/>
+          <div class="alert alert-info py-2 mb-3" role="status"
+               invisible="state not in ('submitted', 'clarification', 'clarified') or not validation_blocker">
+            <field name="validation_blocker" readonly="1" nolabel="1" class="mb-0"/>
+          </div>
           <div class="oe_title">
             <div class="tc_eyebrow">TERMINAL COFFEE / PEMERIKSAAN ACCOUNTING</div>
             <h1>
@@ -73,10 +80,26 @@
               <field name="submitted_by_id" readonly="1" options="{'no_open': True}"/>
             </group>
           </group>
+          <group string="Klarifikasi dan Validasi"
+                 invisible="not (state in ('submitted', 'clarification', 'clarified') and (has_difference or not validation_blocker)) and not clarification_request and not validation_note">
+            <group invisible="not has_difference and not clarification_request">
+              <field name="clarification_request" readonly="state not in ('submitted', 'clarified')"
+                     placeholder="Jelaskan selisih atau informasi yang perlu diperiksa Captain..."/>
+              <button name="action_request_clarification" type="object" string="Minta Klarifikasi" class="btn btn-secondary"
+                      groups="terminal_coffee_finance.group_reconciliation_accounting"
+                      invisible="state not in ('submitted', 'clarified') or not has_difference or not clarification_request"/>
+            </group>
+            <group invisible="state != 'clarified' and not captain_response and not validation_note and (state != 'submitted' or has_difference)">
+              <field name="captain_response" readonly="1" invisible="not captain_response"/>
+              <field name="validation_note" readonly="state == 'validated'" invisible="state == 'clarification'"
+                     placeholder="Catat kesimpulan pemeriksaan sebelum validasi..."/>
+            </group>
+          </group>
           <div class="tc_totals">
             <div class="tc_total">
               <span>Penjualan POS</span>
-              <field name="pos_sales_amount" readonly="1"/>
+              <field name="pos_sales_amount" readonly="1" invisible="pos_source_status != 'ready'"/>
+              <div class="text-muted" invisible="pos_source_status == 'ready'">Sumber belum siap</div>
             </div>
             <div class="tc_total">
               <span>Penerimaan Kas</span>
@@ -88,19 +111,21 @@
             </div>
             <div class="tc_total tc_total_difference">
               <span>Selisih Penerimaan</span>
-              <field name="difference_amount" readonly="1" decoration-danger="has_difference"/>
+              <field name="difference_amount" readonly="1" invisible="pos_source_status != 'ready'" decoration-danger="has_difference"/>
+              <div class="text-muted" invisible="pos_source_status == 'ready'">Menunggu sumber POS</div>
             </div>
           </div>
           <group string="Pemeriksaan Sumber Data">
             <group>
               <field name="pos_move_id" readonly="state == 'validated'" options="{'no_create': True}"/>
-              <button name="action_load_pos" type="object" string="Ambil Total dari Jurnal POS" invisible="state == 'validated'" class="btn-link" colspan="2"/>
-              <field name="pos_reference" readonly="state == 'validated'" placeholder="Nomor rekap / ekspor POS"/>
-              <field name="pos_sales_amount" readonly="state == 'validated'" string="Total pada Rekap POS"/>
-              <field name="pos_checked" readonly="state == 'validated'"/>
+              <button name="action_load_pos" type="object" string="Ambil Total dari Jurnal POS"
+                      invisible="state == 'validated' or not pos_move_id" class="btn-link" colspan="2"/>
+              <field name="pos_reference" readonly="state == 'validated' or pos_move_id" placeholder="Nomor rekap / ekspor POS"/>
+              <field name="pos_sales_amount" readonly="state == 'validated' or pos_move_id" string="Total pada Rekap POS"/>
             </group>
             <group>
               <field name="total_received" readonly="1"/>
+              <field name="pos_checked" readonly="state == 'validated' or pos_source_status != 'ready'"/>
               <field name="non_cash_checked" readonly="state == 'validated'"/>
               <field name="cash_note" readonly="1" placeholder="Catatan penerimaan kas"/>
             </group>
@@ -115,17 +140,6 @@
                   <field name="amount" sum="Total Nontunai"/>
                 </tree>
               </field>
-            </page>
-            <page string="Klarifikasi dan Validasi" name="clarification">
-              <group>
-                <group string="Pemeriksaan Accounting">
-                  <field name="clarification_request" readonly="state == 'validated'" placeholder="Jelaskan selisih atau informasi yang perlu diperiksa Captain..."/>
-                  <field name="validation_note" readonly="state == 'validated'" placeholder="Catat kesimpulan pemeriksaan sebelum validasi..."/>
-                </group>
-                <group string="Tanggapan Captain">
-                  <field name="captain_response" readonly="1" nolabel="1" colspan="2" class="w-100" placeholder="Tanggapan akan tampil setelah Captain mengirim klarifikasi."/>
-                </group>
-              </group>
             </page>
             <page string="Riwayat Pengiriman" name="history">
               <group>

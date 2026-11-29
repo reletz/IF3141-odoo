@@ -12,6 +12,7 @@
         <field name="currency_id"/>
         <field name="difference_amount"/>
         <field name="pos_sales_amount"/>
+        <field name="pos_source_status"/>
         <field name="has_difference"/>
         <templates>
           <t t-name="kanban-box">
@@ -25,14 +26,17 @@
               <div class="text-muted mt-1">
                 <field name="date"/>
               </div>
-              <div class="mt-3">Penjualan POS <strong class="float-end">
-                  <field name="pos_sales_amount" widget="monetary"/>
-                </strong>
-              </div>
-              <div t-att-class="record.has_difference.raw_value ? 'mt-2 text-danger' : 'mt-2 text-success'">Selisih <strong class="float-end">
-                  <field name="difference_amount" widget="monetary"/>
-                </strong>
-              </div>
+              <t t-if="record.pos_source_status.raw_value === 'ready'">
+                <div class="mt-3">Penjualan POS <strong class="float-end">
+                    <field name="pos_sales_amount" widget="monetary"/>
+                  </strong>
+                </div>
+                <div t-att-class="record.has_difference.raw_value ? 'mt-2 text-danger' : 'mt-2 text-success'">Selisih <strong class="float-end">
+                    <field name="difference_amount" widget="monetary"/>
+                  </strong>
+                </div>
+              </t>
+              <div t-else="" class="mt-3 text-muted">Menunggu sumber POS</div>
             </div>
           </t>
         </templates>

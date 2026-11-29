@@ -28,6 +28,7 @@
         <sheet>
           <field name="currency_id" invisible="1"/>
           <field name="has_difference" invisible="1"/>
+          <field name="pos_source_status" invisible="1"/>
           <div class="oe_title">
             <div class="tc_eyebrow">TERMINAL COFFEE / REKAP KAS CAPTAIN</div>
             <h1>
@@ -51,9 +52,9 @@
               <field name="captain_response" readonly="state != 'clarification'" placeholder="Jelaskan hasil pengecekan dan koreksi rekap kas bila diperlukan..."/>
             </group>
             <group>
-              <field name="pos_sales_amount" readonly="1"/>
+              <field name="pos_sales_amount" readonly="1" invisible="pos_source_status != 'ready'"/>
               <field name="non_cash_amount" readonly="1"/>
-              <field name="difference_amount" readonly="1" decoration-danger="has_difference"/>
+              <field name="difference_amount" readonly="1" invisible="pos_source_status != 'ready'" decoration-danger="has_difference"/>
               <field name="validation_note" readonly="1"/>
             </group>
           </group>
