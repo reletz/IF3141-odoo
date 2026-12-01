@@ -1,98 +1,164 @@
-# IF3141 Sistem Informasi — Template Odoo
+# IF3141-Implementasi-K01-G02
 
-Template tugas besar IF3141: Odoo 17 + PostgreSQL 16 lewat Docker. Yang Anda buat adalah **modul (addon)** Odoo. Contoh modul yang benar ada di `custom_addons/starter_cats`.
+**Sistem Informasi Operasional Terintegrasi berbasis Odoo Community** untuk **Unlimited Billiard & Cafe**.
+IF3141 Sistem Informasi · Kelas K01 · Kelompok G02.
 
-## Prasyarat
+## Identitas Kelompok
 
-- Docker (Docker Desktop di Windows/Mac) dan Git
-- Python 3.11 — opsional, hanya untuk lint/IDE (bukan untuk menjalankan Odoo)
+Kelompok **G02**, kelas **K01**.
 
-## Quick Start
+| Nama | NIM |
+|---|---|
+| Samuelson Dharmawan Tanuraharja | 13524001 |
+| Nicholas Wise Saragih Sumbayak | 13524037 |
+| Syaqina Octavia Rizha | 13524088 |
+| Michael James Liman | 13524106 |
+| Ega Luthfi Rais | 13524115 |
+| Rasyad Satyatma | 13524142 |
 
-```bash
-cp .env.example .env        # Windows: copy .env.example .env
-# ubah POSTGRES_PASSWORD di .env
-docker compose up -d
-```
+## Deskripsi
 
-Buka http://localhost:8069. Pada start pertama Odoo membuat database `odoo_app` (nama dari `ODOO_DB_NAME`); tunggu beberapa saat sampai halaman login muncul. Login awal: `admin` / `admin`. **Ganti password admin** setelah login.
+Unlimited Billiard & Cafe sudah memiliki POS yang mencatat waktu bermain dan pesanan. Namun data POS itu terputus dari stok Kitchen, pembelian, dan rekap kas. Akibatnya Manajer harus merekonsiliasi secara manual sebelum penggajian, stok tidak diketahui secara *real-time*, dan selisih kas tidak bisa ditelusuri ke *shift* tertentu. **Sistem Informasi Operasional Terintegrasi berbasis Odoo Community** (solusi SL-01) menyatukan pencatatan itu dalam satu basis data. Fungsi POS lama (*open table* per menit, tagihan gabungan) dipindahkan ke platform baru, bukan diciptakan dari nol.
 
-## Commands
+Sistem dibangun di atas Odoo 17.0 Community dengan modul standar `point_of_sale`, `pos_restaurant`, `pos_loyalty`, `pos_mrp`, `purchase_stock`, `contacts`, dan `l10n_id`. Pesanan F&B per meja, resep (BoM kit), pembelian dengan persetujuan Manajer, sesi kas, program poin, dan laporan memakai fitur bawaan yang dikonfigurasi. Kebutuhan yang tidak tersedia di Odoo dibuat sebagai satu modul kustom, `custom_addons/unlimited_billiard` (versi `17.0.2.0.0`, mengikuti M4 revisi final), yang juga memuat seluruh data awal dan akun demo. Modul ini berisi:
+
+| Fitur | Model / komponen | FR |
+|---|---|---|
+| Empat peran bisnis (Owner baca-saja, Admin, Kitchen, Manajer Operasional); batas Owner ditegakkan di server; audit perubahan peran; Manajer tidak bisa memberi hak Administrator teknis | `security/ub_security.xml`, `models/akses.py`, `ub.audit.akses` | FR-14, FR-11 |
+| **Simpan Pesanan**: butir tersimpan di server dan bahan resep langsung dipotong (per butir, tepat sekali) sebelum tiket dikirim dan sebelum bayar; tambah/kurang qty memotong/mengembalikan selisihnya; batal setelah diolah tidak mengembalikan bahan | `ub.item.pesanan`, `ub.mutasi.stok`, `static/src/simpan_pesanan.*` | FR-01, FR-03 |
+| Tiket Kitchen: record per tiket (butir baru/batal), status kirim + retry aman, cetak ulang bertanda **CETAK ULANG**, konfirmasi olah oleh Kitchen; printer disimulasikan (gambar) | `ub.tiket.kitchen`, `controllers/kitchen_ticket.py` | FR-02, FR-03 |
+| Sesi meja: tombol *Mulai/Selesai Sesi*, status meja di denah, tarif per segmen jam WIB, rincian segmen dibekukan saat sesi ditutup, satu sesi aktif per meja (index DB), tutup sesi aman diulang, pembayaran ditolak bila sesi belum beres | `ub.sesi.meja`, `ub.sesi.meja.segmen`, `static/src/sesi_meja_button.*`, `static/src/denah_status_meja.*` | FR-08, FR-09, FR-13 |
+| Kas per *shift*: kas awal wajib, selisih kas wajib keterangan, transaksi sesi tertutup terkunci, koreksi Manajer sebagai catatan kompensasi, rekap tunai/EDC/QRIS | ekstensi `pos.session`, `ub.koreksi.kas`, `ub.laporan.kas` | FR-10 |
+| Penerimaan barang: Kitchen mencatat qty, Admin mencocokkan faktur (nomor, qty, harga per baris) lalu validasi; harga pokok AVCO; PO ditolak Manajer dengan alasan kembali ke Draf | ekstensi `stock.picking`, `stock.move`, `purchase.order` | FR-07, FR-06 |
+| *Stock opname* Kitchen (terkunci setelah diajukan, validasi tepat sekali) dan serah terima *shift* (penanda bermasalah, final terkunci) | `ub.stock.opname`, `ub.serah.terima.shift` | FR-04, FR-05 |
+| Pelanggan & keanggotaan: persetujuan data di semua jalur (menu, POS, API), nomor ponsel unik, keanggotaan per pembayaran (perpanjangan disambung), poin 1/Rp10.000 dibulatkan ke bawah dan dibukukan sekali, riwayat poin; anonimisasi lewat permintaan → keputusan Manajer, *cron* retensi (nonaktif sampai durasi ditetapkan) | `ub.keanggotaan`, ekstensi `res.partner`, `ub.riwayat.poin`, `ub.permintaan.anonimisasi` | FR-12 |
+| Laporan Owner/Manajer: rekap kas per shift, penjualan, pembelian, selisih *stock opname*, keanggotaan, saldo & riwayat poin (filter + export) | menu **Unlimited Billiard › Laporan** | FR-11 |
+
+## Cara Menjalankan
+
+Prasyarat: Docker Desktop (sudah berjalan) dan Git.
+
+1. Clone repo, lalu buat `.env` dan ubah `POSTGRES_PASSWORD` di dalamnya:
+   ```bash
+   git clone https://github.com/samuelsondhrm/IF3141-Implementasi-K01-G02.git
+   cd IF3141-Implementasi-K01-G02
+   cp .env.example .env        # Windows: copy .env.example .env
+   ```
+   Hasil: folder repo terbentuk dan `.env` berisi kredensial database.
+
+   ![Langkah 1](docs/readme/step1.png)
+
+2. Pasang modul (sekali, ±2 menit). Perintah ini sekaligus menyalakan database:
+   ```bash
+   docker compose run --rm web odoo -d odoo_app -i unlimited_billiard --without-demo=all --stop-after-init
+   ```
+   Hasil: log diakhiri `Modules loaded.` dan `Registry loaded`, tanpa baris `ERROR`.
+
+   ![Langkah 2](docs/readme/step2.png)
+
+3. Jalankan Odoo:
+   ```bash
+   docker compose up -d
+   ```
+   Hasil: container `db` (*healthy*) dan `web` berstatus *Up* di port 8069.
+
+   ![Langkah 3](docs/readme/step3.png)
+
+4. Buka http://localhost:8069 dan masuk dengan salah satu akun di bawah, misalnya `rina.admin` / `unlimited123`.
+
+   ![Halaman login](docs/readme/step4_login.png)
+
+   Hasil: Admin masuk ke **Point of Sale** dan melihat kasir **Kasir Admin**. Tekan *New Session* untuk membuka sesi kas dan denah meja.
+
+   ![Dashboard Point of Sale](docs/readme/step4_dashboard.png)
+
+Langkah 2 harus dijalankan **sebelum** `docker compose up -d`. Container `web` membuat database `odoo_app` kosong begitu menyala, sehingga instalasi yang berjalan bersamaan bisa gagal. Untuk mengulang dari awal dengan data demo yang bersih: `docker compose down -v`, lalu ulangi langkah 2–3.
+
+## Akun Demo
+
+Semua akun memakai kata sandi **`unlimited123`** (hanya untuk lingkungan demo; diset saat instalasi, tidak di-reset saat upgrade). Setiap akun bisnis memegang satu grup di kategori **Unlimited Billiard & Cafe** (Settings › Users).
+
+| Aktor | Login | Nama | Grup | Akses utama |
+|---|---|---|---|---|
+| A-01 Admin (siang) | `rina.admin` | Rina Kartika | Admin | POS (Simpan Pesanan, Order, bayar), pelanggan & permintaan anonimisasi, draf PO, cocokkan faktur & validasi *Receipt*, cetak ulang tiket |
+| A-01 Admin (malam) | `dimas.admin` | Dimas Pratama | Admin | sama dengan Rina |
+| A-02 Kitchen (siang) | `ujang.kitchen` | Ujang Suherman | Kitchen | *stock opname*, serah terima, tiket & konfirmasi olah, isi qty diterima, pantau stok/*Replenishment* |
+| A-02 Kitchen (malam) | `fajar.kitchen` | Fajar Nugraha | Kitchen | sama dengan Ujang |
+| A-03 Manajer Operasional | `bayu.manajer` | Bayu Santoso | Manajer Operasional | semua akses operasional + *Approve*/tolak PO, validasi *stock opname*, koreksi sesi kas, keputusan anonimisasi, ubah harga, master data, peran pengguna bisnis |
+| A-04 Owner | `hendra.owner` | Hendra Wijaya | Owner (baca-saja) | hanya **Unlimited Billiard › Laporan** (baca, filter, export); tidak bisa mengubah data dan tidak bisa membaca stok/pemakaian bahan |
+| Akun nonaktif (uji FR-14) | `lina.admin` | Lina Marlina | tidak bisa login |
+| Administrator teknis | `admin` | — | kata sandi `admin`, hanya untuk pemeliharaan |
+
+Pelanggan demo: Andi Saputra (member aktif), Sinta Maharani (member kedaluwarsa), Rizky Ramadhan (bukan member), Pelanggan Umum.
+
+## Alur Pesanan (Simpan → Order → Bayar)
+
+1. Admin memilih meja, menekan **Mulai Sesi**, lalu menambah menu.
+2. **Simpan Pesanan** mengirim pesanan ke server. Notifikasi "Pesanan tersimpan" baru muncul setelah server menjawab; saat itu bahan resep sudah dipotong (lihat **Unlimited Billiard › Operasional › Mutasi Bahan POS**). Bila koneksi putus, POS menampilkan "Pesanan belum tersimpan … stok BELUM dipotong" dan tiket tidak dikirim.
+3. **Order** selalu menyimpan dulu, baru mengirim tiket ke Kitchen. Bila tiket gagal, perubahan tidak ditandai terkirim; tekan **Order** lagi (tiket yang sama dipakai ulang, stok tidak berubah).
+4. Kitchen membuka **Unlimited Billiard › Operasional › Tiket Kitchen** dan menekan **Tandai Sudah Diolah**. Pengurangan/hapus butir sebelum diolah mengembalikan bahan; setelah diolah tidak.
+5. **Selesai Sesi** menambah baris Sewa Meja beserta rincian segmen tarif. Bila koneksi putus setelah sesi ditutup, tombol berubah menjadi **Tagihkan Sewa**. Pembayaran ditolak server bila sesi masih berjalan, sewa belum/berlebih ditagih, atau pembayaran kurang.
+
+## Perintah Lain
 
 | Keperluan | Perintah |
 |---|---|
-| Mulai | `docker compose up -d` |
 | Lihat log | `docker compose logs -f web` |
 | Berhenti (data tetap) | `docker compose down` |
-| Berhenti dan **MENGHAPUS data** | `docker compose down -v` |
-| Setelah mengubah Python | `docker compose restart web` |
-| Install modul | `docker compose run --rm web odoo -d odoo_app -i starter_cats --stop-after-init` |
-| Upgrade modul | `docker compose run --rm web odoo -d odoo_app -u starter_cats --stop-after-init` |
-| Test modul | `docker compose run --rm web odoo -d odoo_test -i starter_cats --test-enable --test-tags /starter_cats --stop-after-init --without-demo=all` |
-| Backup database | `./scripts/export_db.sh` (Windows: `scripts\export_db.cmd`) |
-| Restore database | `./scripts/import_db.sh` (Windows: `scripts\import_db.cmd`) |
+| Berhenti dan **menghapus data** | `docker compose down -v` |
+| Upgrade modul setelah `git pull` | backup dulu (`scripts/export_db.sh`), `docker compose stop web`, `docker compose run --rm web odoo -d odoo_app -u unlimited_billiard --stop-after-init`, lalu `docker compose up -d` |
+| Jalankan test modul | `docker compose run --rm web odoo -d odoo_test -i unlimited_billiard --test-enable --test-tags /unlimited_billiard --stop-after-init --without-demo=all` |
+| Backup / restore database | `scripts/export_db.sh`, `scripts/import_db.sh` (Windows: `.cmd`) |
 
 Catatan:
 
-- Gunakan `docker compose run --rm web odoo ...`, bukan `exec`: hanya `run` melewati entrypoint yang memasang koneksi database dari `.env`.
-- Perubahan file XML dan Python dimuat ulang otomatis (`--dev=reload,xml`); perubahan model (field baru) tetap perlu **Upgrade modul**.
-- Menjalankan test untuk kedua kalinya pada `odoo_test` yang sama: ganti `-i` dengan `-u`.
-- Backup menyimpan dump database dan filestore ke `dump/` (tidak di-commit). Restore **menimpa** database `ODOO_DB_NAME`; jika restore gagal, skrip berhenti dengan kode error dan `web` dibiarkan mati. Dump harus dipulihkan ke nama database yang sama dengan saat di-export, karena filestore Odoo disimpan per nama database.
+- Gunakan `docker compose run --rm web odoo ...`, bukan `exec`, karena hanya `run` yang memakai koneksi database dari `.env`.
+- Untuk menjalankan test kedua kalinya pada `odoo_test` yang sama, ganti `-i` dengan `-u`. Di Git Bash Windows, awali dengan `MSYS_NO_PATHCONV=1` agar `/unlimited_billiard` tidak diubah menjadi path Windows.
+- Uji coba tanpa menyentuh database kerja: tambahkan `-p <nama_lain>` (mis. `docker compose -p ubuji run --rm web odoo -d ub_uji ...`) supaya volume dan database terpisah.
+- **Upgrade dari 17.0.1.x** (migrasi `migrations/17.0.2.0.0`): akun demo dipindah ke satu grup bisnis (hak berlebih lama, mis. Owner = Inventory/Purchase Administrator, dicabut), ACL lama dihapus, akun demo tanpa email/kata sandi dilengkapi, kata sandi yang sudah ada tidak diubah. Pesanan lunas lama tidak dipotong ulang; pesanan draf lama dipotong bahannya saat disimpan/dibayar berikutnya (jumlahnya tercatat di log upgrade). Nomor ponsel ganda pada data lama ditandai `ub_duplikat_legacy`, tidak digabung otomatis.
 
-## Data: XML untuk tim, dump untuk pribadi
+## Batasan Implementasi
 
-- Data awal atau referensi yang dipakai bersama tim (jenis, kategori, konfigurasi) ditulis sebagai **XML** di modul: `data/` (mis. `noupdate="1"`) dan `demo/` untuk data contoh. XML masuk git, bisa di-review, dan hasilnya sama di setiap mesin. Lihat `custom_addons/starter_cats/data/seed_data.xml`.
-- **Dump database** (`scripts/export_db`) hanya untuk backup pribadi atau memindahkan state sementara. Dump tidak di-commit dan tidak bisa di-review.
+- Berjalan lokal di Docker. Rancangan produksi (VPS, M3 TW-05/AR-02) belum di-*deploy*, jadi QR-03 (POS luring) dan QR-04 (kinerja cetak) belum diuji. Saat luring, POS tidak bisa menyimpan pesanan ke server, sehingga stok tidak dipotong dan tiket tidak dikirim sampai koneksi kembali.
+- Printer Kitchen disimulasikan: tiket disimpan sebagai gambar di **Unlimited Billiard › Operasional › Tiket Kitchen**. Alamat printer diset ke `localhost:8069`; bila `ODOO_PORT` diubah, ubah juga *Proxy IP* Printer Kitchen.
+- Patch JS POS (Simpan Pesanan, tiket, consent pelanggan, tagih ulang sewa) sudah dicek sintaks dan API Odoo 17-nya, tetapi belum diuji lewat *browser tour* otomatis (image Odoo tanpa Chrome); perilaku servernya teruji lewat test otomatis. Uji manual POS ada di handoff QA.
+- Alasan pembatalan butir dari POS dicatat sebagai teks standar ("Dikurangi/dihapus dari pesanan POS") beserta akun dan waktunya; POS bawaan tidak meminta alasan per butir.
+- Kas seharusnya mengikuti rumus Odoo 17: saldo dihitung sesi sebelumnya + transaksi tunai sesi ini; koreksi Manajer adalah catatan kompensasi (tidak membuat jurnal akuntansi baru).
+- Durasi retensi data pelanggan belum ditetapkan: parameter `unlimited_billiard.retensi_bulan` = 0 (nonaktif). Anonimisasi tidak menjangkau backup database/filestore di luar Odoo.
+- Refund pesanan memakai jalur retur stok bawaan Odoo; poin refund dikurangi tanpa membuat saldo negatif.
 
-## Struktur folder
+## Kesimpulan dan Saran
 
-| Path | Isi |
-|---|---|
-| `custom_addons/` | Modul Anda (di-mount ke `/mnt/extras-addons`) |
-| `config/odoo.conf` | Konfigurasi Odoo untuk development |
-| `config/odoo.prod.conf.example` | Contoh konfigurasi deployment (tidak dipakai compose) |
-| `dump/` | Hasil backup (di-ignore git) |
-| `scripts/` | Skrip backup/restore (`.sh` dan `.cmd`) |
-| `docs/` | Daftar bab guide |
-| `DATA.md` | Pemetaan data pribadi untuk sistem Anda |
-| `.env.example` | Contoh variabel lingkungan; salin ke `.env` |
+### Kesimpulan
 
-## Modul starter: `starter_cats`
+1. **Data operasional tidak lagi terputus.** Pesanan meja, sewa meja, parkir, dan pembayaran tercatat dalam satu POS yang memotong stok bahan sesuai resep saat butir disimpan, tepat sekali per butir. Pembelian, penerimaan barang, dan laporan memakai basis data yang sama, sehingga Manajer tidak perlu merekonsiliasi penjualan dengan pemakaian bahan secara manual (PR-03).
+2. **Selisih kas dapat ditelusuri per *shift*.** Setiap sesi kasir mencatat kas awal, kas akhir, dan selisihnya atas nama kasir yang bertugas (FR-10).
+3. **Stok Kitchen menjadi *real-time* dan serah terima menjadi baku.** *Stock opname* dengan validasi Manajer, serah terima *shift* untuk bahan kritis, dan peringatan stok minimum yang langsung membuat draf PO menjawab PR-05.
+4. **Tarif dan keanggotaan berjalan otomatis.** Sesi meja menghitung biaya per menit dan memilih tarif Early Time atau member sendiri, sehingga promo jam siang dan manfaat member konsisten tanpa ubah harga manual (PE-01).
+5. **Hak akses per peran** (Admin, Kitchen, Manajer Operasional, Owner baca-saja) ditegakkan di server, termasuk untuk panggilan RPC, sehingga tindakan sensitif seperti mengubah harga, memvalidasi *stock opname*, menyetujui PO, dan menganonimkan pelanggan tidak bisa dilewati lewat antarmuka.
 
-Contoh modul (domain kucing) berisi model dengan chatter, state machine dengan guard, constraint, group + ACL + record rule, view `<tree>`/form/search, data awal (`noupdate`), data demo, dan test. Pasang dengan perintah **Install modul** di atas; bila modul belum muncul di **Apps**, pilih **Update Apps List**.
+Pendekatan *hybrid* (memakai fitur standar Odoo dan hanya mengustom yang menjawab akar masalah) membuat seluruh FR-01 s.d. FR-14 dapat direalisasikan dengan satu modul kustom. Masalah ketergantungan pada Manajer (PR-01) dan *booking*/daftar tunggu (PR-04) berada di luar lingkup sistem.
 
-## IDE dan lint
+### Saran
 
-Salin source Odoo agar editor bisa autocomplete (hanya file yang dibutuhkan, ±70 MB; folder di-ignore git):
-
-```bash
-mkdir .odoo-src
-docker compose run --rm -T --no-deps --entrypoint tar web cf - -C /usr/lib/python3/dist-packages --exclude=static --exclude=i18n --exclude=i18n_extra --exclude='l10n_*' --exclude='*.po' --exclude='*.pot' --exclude=demo --exclude=__pycache__ odoo | tar xf - -C .odoo-src
-```
-
-Karena `.vscode/` di-ignore, tambahkan sendiri di settings editor, mis. VS Code:
-
-```json
-{ "python.analysis.extraPaths": ["./.odoo-src"] }
-```
-
-Lint (opsional, perlu Python 3.11):
-
-```bash
-python3.11 -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-pylint --rcfile=.pylintrc custom_addons/starter_cats
-```
+1. *Deploy* ke VPS sesuai rancangan produksi dan uji POS luring (QR-03) serta kinerja cetak (QR-04) di perangkat kasir sebenarnya.
+2. Hubungkan printer Kitchen fisik melalui IoT Box atau *proxy* ESC/POS untuk menggantikan tiket yang saat ini disimpan sebagai gambar.
+3. Tetapkan durasi retensi data pelanggan bersama Owner, lalu isi parameter `unlimited_billiard.retensi_bulan`.
+4. Kembangkan modul *booking* meja dan daftar tunggu (PR-04) sebagai tahap berikutnya, memanfaatkan data sesi meja yang sudah ada.
+5. Atur bahasa antarmuka ke Bahasa Indonesia dan format Rupiah tanpa desimal saat *go-live* (sebelum ada transaksi), karena jumlah desimal mata uang tidak bisa dikurangi setelah ada jurnal.
 
 ## Troubleshooting
 
 - **Port 8069 terpakai**: ubah `ODOO_PORT` di `.env`, lalu `docker compose up -d`.
-- **Docker belum menyala**: jalankan Docker Desktop / daemon dulu.
 - **`variable is missing a value`**: `.env` belum dibuat atau belum diisi.
-- **Skrip `.sh` error `Permission denied` atau `\r`**: jalankan `chmod +x scripts/*.sh`; pastikan file memakai LF (`.gitattributes` sudah mengaturnya, clone ulang bila perlu).
-- **Windows**: gunakan skrip `.cmd` dari Command Prompt, atau jalankan `.sh` di WSL.
-- **Modul tidak muncul di Apps**: aktifkan Developer Mode, lalu **Apps → Update Apps List**.
-
-## Keamanan: development vs deployment
-
-Konfigurasi di repository ini untuk development lokal: kredensial dari `.env`, database tidak membuka port ke host, dan `admin_passwd` (master password database manager) sengaja tidak diset. Untuk deployment, mulai dari `config/odoo.prod.conf.example` (set `admin_passwd`, `list_db = False`, `proxy_mode`, worker, batas memori) dan jangan memakai `--dev`.
+- **`Failed to initialize database` saat langkah 2**: `docker compose up -d` sempat dijalankan lebih dulu. Jalankan `docker compose down -v`, lalu ulangi dari langkah 2.
+- **Setelah `git pull`, Odoo kosong / database hilang**: sejak volume Docker diberi awalan nama folder, clone lama masih menyimpan data di volume `odoo-db-data` dan `odoo-web-data`. Pindahkan sekali saja (ganti `if3141-implementasi-k01-g02` dengan nama folder repo dalam huruf kecil, cek dengan `docker volume ls`; di Git Bash awali tiap perintah dengan `MSYS_NO_PATHCONV=1`):
+  ```bash
+  docker compose down
+  docker run --rm -v odoo-db-data:/lama -v if3141-implementasi-k01-g02_odoo-db-data:/baru postgres:16-alpine sh -c "cp -a /lama/. /baru/"
+  docker run --rm -v odoo-web-data:/lama -v if3141-implementasi-k01-g02_odoo-web-data:/baru postgres:16-alpine sh -c "cp -a /lama/. /baru/"
+  docker compose up -d
+  ```
+  Bila data lama tidak diperlukan, cukup ulangi langkah 2–3. Setelah data terverifikasi, volume lama boleh dihapus: `docker volume rm odoo-db-data odoo-web-data`.
+- **Modul tidak muncul**: pastikan langkah 3 dijalankan, atau aktifkan Developer Mode lalu **Apps › Update Apps List**.
+- **Skrip `.sh` error `\r`**: pastikan file memakai LF (`.gitattributes` sudah mengaturnya; clone ulang bila perlu).

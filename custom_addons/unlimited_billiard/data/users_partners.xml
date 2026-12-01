@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Pengguna A-01 s.d. A-04 (Bagian 2). Satu grup bisnis per akun (security/ub_security.xml);
+             grup standar Odoo ikut lewat implied_ids. -->
+        <record id="user_rina" model="res.users">
+            <field name="name">Rina Kartika</field>
+            <field name="login">rina.admin</field>
+            <field name="email">rina.admin@unlimitedbilliard.example</field>
+            <field name="function">Admin shift siang</field>
+            <field name="tz">Asia/Jakarta</field>
+            <field name="groups_id" eval="[(6, 0, [ref('group_ub_admin')])]"/>
+        </record>
+        <record id="user_dimas" model="res.users">
+            <field name="name">Dimas Pratama</field>
+            <field name="login">dimas.admin</field>
+            <field name="email">dimas.admin@unlimitedbilliard.example</field>
+            <field name="function">Admin shift malam</field>
+            <field name="tz">Asia/Jakarta</field>
+            <field name="groups_id" eval="[(6, 0, [ref('group_ub_admin')])]"/>
+        </record>
+        <record id="user_ujang" model="res.users">
+            <field name="name">Ujang Suherman</field>
+            <field name="login">ujang.kitchen</field>
+            <field name="email">ujang.kitchen@unlimitedbilliard.example</field>
+            <field name="function">Kitchen shift siang</field>
+            <field name="tz">Asia/Jakarta</field>
+            <field name="groups_id" eval="[(6, 0, [ref('group_ub_kitchen')])]"/>
+        </record>
+        <record id="user_fajar" model="res.users">
+            <field name="name">Fajar Nugraha</field>
+            <field name="login">fajar.kitchen</field>
+            <field name="email">fajar.kitchen@unlimitedbilliard.example</field>
+            <field name="function">Kitchen shift malam</field>
+            <field name="tz">Asia/Jakarta</field>
+            <field name="groups_id" eval="[(6, 0, [ref('group_ub_kitchen')])]"/>
+        </record>
+        <record id="user_bayu" model="res.users">
+            <field name="name">Bayu Santoso</field>
+            <field name="login">bayu.manajer</field>
+            <field name="email">bayu.manajer@unlimitedbilliard.example</field>
+            <field name="function">Manajer Operasional</field>
+            <field name="tz">Asia/Jakarta</field>
+            <field name="groups_id" eval="[(6, 0, [ref('group_ub_manajer')])]"/>
+        </record>
+        <!-- R-01: Owner baca-saja lewat grup custom group_ub_owner (menu Unlimited Billiard › Laporan). -->
+        <record id="user_hendra" model="res.users">
+            <field name="name">Hendra Wijaya</field>
+            <field name="login">hendra.owner</field>
+            <field name="email">hendra.owner@unlimitedbilliard.example</field>
+            <field name="function">Owner</field>
+            <field name="tz">Asia/Jakarta</field>
+            <field name="groups_id" eval="[(6, 0, [ref('group_ub_owner')])]"/>
+        </record>
+        <record id="user_lina" model="res.users">
+            <field name="name">Lina Marlina</field>
+            <field name="login">lina.admin</field>
+            <field name="email">lina.admin@unlimitedbilliard.example</field>
+            <field name="function">Admin (kontrak berakhir)</field>
+            <field name="tz">Asia/Jakarta</field>
+            <field name="active" eval="False"/>
+            <field name="groups_id" eval="[(6, 0, [ref('base.group_user')])]"/>
+        </record>
+
+        <!-- Pelanggan (Bagian 9). Status member berasal dari ub.keanggotaan (FR-12), tarif member dipilih
+             otomatis oleh ub.sesi.meja (FR-13), jadi semua pelanggan memakai pricelist Reguler. -->
+        <record id="pelanggan_andi" model="res.partner">
+            <field name="name">Andi Saputra</field>
+            <field name="phone">0812-1111-2001</field>
+            <field name="property_product_pricelist" ref="pricelist_reguler"/>
+            <field name="ub_persetujuan_data" eval="True"/>
+            <field name="ub_persetujuan_promosi" eval="True"/>
+        </record>
+        <record id="pelanggan_sinta" model="res.partner">
+            <field name="name">Sinta Maharani</field>
+            <field name="phone">0812-1111-2002</field>
+            <field name="property_product_pricelist" ref="pricelist_reguler"/>
+            <field name="ub_persetujuan_data" eval="True"/>
+            <field name="ub_persetujuan_promosi" eval="False"/>
+        </record>
+        <record id="pelanggan_rizky" model="res.partner">
+            <field name="name">Rizky Ramadhan</field>
+            <field name="phone">0812-1111-2003</field>
+            <field name="property_product_pricelist" ref="pricelist_reguler"/>
+            <field name="ub_persetujuan_data" eval="True"/>
+            <field name="ub_persetujuan_promosi" eval="True"/>
+        </record>
+        <record id="pelanggan_umum" model="res.partner">
+            <field name="name">Pelanggan Umum</field>
+            <field name="property_product_pricelist" ref="pricelist_reguler"/>
+        </record>
+
+        <!-- Tanggal relatif terhadap hari instalasi: Andi selalu aktif (mulai 15 hari lalu),
+             Sinta selalu kedaluwarsa (mulai 2 bulan lalu). -->
+        <record id="keanggotaan_andi" model="ub.keanggotaan">
+            <field name="partner_id" ref="pelanggan_andi"/>
+            <field name="tgl_mulai" eval="(DateTime.today() - relativedelta(days=15)).strftime('%Y-%m-%d')"/>
+        </record>
+        <record id="keanggotaan_sinta" model="ub.keanggotaan">
+            <field name="partner_id" ref="pelanggan_sinta"/>
+            <field name="tgl_mulai" eval="(DateTime.today() - relativedelta(months=2)).strftime('%Y-%m-%d')"/>
+        </record>
+
+        <!-- Kata sandi demo seragam (README), hanya saat instalasi: <function> di blok noupdate tidak dijalankan
+             ulang oleh -u, jadi upgrade tidak mereset kata sandi yang sudah diganti. Hanya untuk lingkungan demo. -->
+        <function model="res.users" name="write"
+                  eval="[[ref('user_rina'), ref('user_dimas'), ref('user_ujang'), ref('user_fajar'), ref('user_bayu'), ref('user_hendra'), ref('user_lina')], {'password': 'unlimited123'}]"/>
+
+        <record id="kartu_andi" model="loyalty.card">
+            <field name="program_id" ref="loyalty_poin_unlimited"/>
+            <field name="partner_id" ref="pelanggan_andi"/>
+            <field name="points">12</field>
+        </record>
+        <record id="kartu_sinta" model="loyalty.card">
+            <field name="program_id" ref="loyalty_poin_unlimited"/>
+            <field name="partner_id" ref="pelanggan_sinta"/>
+            <field name="points">30</field>
+        </record>
+        <record id="kartu_rizky" model="loyalty.card">
+            <field name="program_id" ref="loyalty_poin_unlimited"/>
+            <field name="partner_id" ref="pelanggan_rizky"/>
+            <field name="points">5</field>
+        </record>
+    </data>
+</odoo>

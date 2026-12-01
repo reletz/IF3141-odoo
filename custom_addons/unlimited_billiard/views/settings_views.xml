@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tanpa noupdate: ikut diterapkan ulang saat modul di-upgrade. Record milik data noupdate
+     (base.group_user, printer_kitchen) diubah lewat <function> karena <record> dilewati saat upgrade.
+     Kata sandi demo TIDAK diset di sini lagi (dulu ter-reset setiap upgrade); lihat data/users_partners.xml. -->
+<odoo>
+    <!-- Satuan kg/g/L/ml tampil di produk, BoM, dan stok (Settings › Units of Measure). -->
+    <function model="res.groups" name="write"
+              eval="[[ref('base.group_user')], {'implied_ids': [(4, ref('uom.group_uom'))]}]"/>
+
+    <!-- FR-07 op. (2): semua PO butuh Approve Order Manajer (bawaan hanya di atas nilai tertentu).
+         FR-03 (R-02): stok real-time; pemotongan per butir saat Simpan Pesanan dilakukan modul ini. -->
+    <function model="res.company" name="write"
+              eval="[[ref('base.main_company')], {'po_double_validation': 'two_step', 'po_double_validation_amount': 0, 'point_of_sale_update_stock_quantities': 'real'}]"/>
+
+    <!-- R-04 / FR-07: harga pokok = Average Cost (AVCO) Odoo, diperbarui hanya saat penerimaan tervalidasi.
+         Keputusan pemilik proyek 1 Des 2026. Valuasi tetap manual (tanpa jurnal persediaan otomatis). -->
+    <function model="product.category" name="write"
+              eval="[[ref('product.product_category_all')], {'property_cost_method': 'average'}]"/>
+
+    <!-- Baris Sewa Meja = satu sesi (ub.sesi.meja); untuk DB yang dipasang sebelum produk ini diubah. -->
+    <function model="product.product" name="write"
+              eval="[[ref('sewa_meja')], {'name': 'Sewa Meja', 'uom_id': ref('uom.product_uom_unit'), 'uom_po_id': ref('uom.product_uom_unit')}]"/>
+
+    <!-- FR-13 op. (7): ubah harga dan diskon baris di POS hanya untuk POS Manager (Bayu); server juga menolak. -->
+    <function model="pos.config" name="write"
+              eval="[[ref('pos_config_kasir_admin')], {'restrict_price_control': True}]"/>
+
+    <!-- R-05: nomor ponsel pelanggan unik di DB; duplikat data lama ditandai, tidak digabung otomatis. -->
+    <function model="res.partner" name="_ub_pasang_index_ponsel"/>
+
+    <!-- UC-18: Admin dan Kitchen ikut memantau Replenishment (Kitchen hanya baca; Order Once dijaga di server). -->
+    <record id="stock.menu_reordering_rules_replenish" model="ir.ui.menu">
+        <field name="groups_id" eval="[(4, ref('stock.group_stock_user'))]"/>
+    </record>
+
+    <!-- Printer Kitchen diarahkan ke Odoo sendiri (controllers/kitchen_ticket.py).
+         Harus sama dengan alamat yang dibuka di browser; ubah bila ODOO_PORT bukan 8069. -->
+    <function model="pos.printer" name="write"
+              eval="[[ref('printer_kitchen')], {'proxy_ip': 'localhost:8069'}]"/>
+
+    <!-- pos_self_order (auto-install) menyalakan QR ordering untuk config restoran; tidak dipakai. -->
+    <function model="pos.config" name="write"
+              eval="[[ref('pos_config_kasir_admin')], {'self_ordering_mode': 'nothing'}]"/>
+
+    <!-- Produk contoh modul loyalty (Gift Card, Top-up eWallet) bukan menu Unlimited Billiard. -->
+    <function model="product.product" name="write"
+              eval="[[ref('loyalty.gift_card_product_50'), ref('loyalty.ewallet_product_50')], {'available_in_pos': False}]"/>
+
+    <!-- Poin Unlimited memberi 0,0001 poin per Rp; 2 desimal bawaan menampilkannya sebagai 0.00. -->
+    <record id="loyalty_rule_view_form_digits" model="ir.ui.view">
+        <field name="name">loyalty.rule.form.digits</field>
+        <field name="model">loyalty.rule</field>
+        <field name="inherit_id" ref="loyalty.loyalty_rule_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='reward_point_amount']" position="attributes">
+                <attribute name="digits">[16, 4]</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="loyalty_rule_view_kanban_digits" model="ir.ui.view">
+        <field name="name">loyalty.rule.kanban.digits</field>
+        <field name="model">loyalty.rule</field>
+        <field name="inherit_id" ref="loyalty.loyalty_rule_view_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//p//field[@name='reward_point_amount']" position="attributes">
+                <attribute name="digits">[16, 4]</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>
