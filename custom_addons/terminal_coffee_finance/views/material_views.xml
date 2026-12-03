@@ -10,6 +10,36 @@
       </xpath>
     </field>
   </record>
+  <record id="purchase_kpis_tree_outlet" model="ir.ui.view">
+    <field name="name">purchase.order.kpis.terminal.coffee.tree</field>
+    <field name="model">purchase.order</field>
+    <field name="inherit_id" ref="purchase.purchase_order_kpis_tree"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='partner_id']" position="after">
+        <field name="tc_outlet_id" optional="show" readonly="state in ['cancel', 'done']"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="purchase_view_tree_outlet" model="ir.ui.view">
+    <field name="name">purchase.order.view.terminal.coffee.tree</field>
+    <field name="model">purchase.order</field>
+    <field name="inherit_id" ref="purchase.purchase_order_view_tree"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='partner_id']" position="after">
+        <field name="tc_outlet_id" optional="show" readonly="state in ['cancel', 'done']"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="purchase_tree_outlet" model="ir.ui.view">
+    <field name="name">purchase.order.terminal.coffee.tree</field>
+    <field name="model">purchase.order</field>
+    <field name="inherit_id" ref="purchase.purchase_order_tree"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='partner_id']" position="after">
+        <field name="tc_outlet_id" optional="show" readonly="state in ['cancel', 'done']"/>
+      </xpath>
+    </field>
+  </record>
   <record id="purchase_search_outlet" model="ir.ui.view">
     <field name="name">purchase.order.terminal.coffee.search</field>
     <field name="model">purchase.order</field>
@@ -31,6 +61,19 @@
         <field name="tc_material_purpose" invisible="picking_type_code != 'internal'" readonly="state in ['done', 'cancel']"/>
         <field name="tc_distribution_reference" invisible="tc_material_purpose != 'distribution'" readonly="state in ['done', 'cancel']"/>
         <field name="tc_distribution_bill_id" invisible="tc_material_purpose != 'distribution'" readonly="state in ['done', 'cancel']" options="{'no_create': True}"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="picking_tree_outlet" model="ir.ui.view">
+    <field name="name">stock.picking.terminal.coffee.tree</field>
+    <field name="model">stock.picking</field>
+    <field name="inherit_id" ref="stock.vpicktree"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='location_dest_id']" position="after">
+        <field name="tc_outlet_id" optional="show" readonly="state in ['cancel', 'done']"/>
+      </xpath>
+      <xpath expr="//field[@name='origin']" position="after">
+        <field name="tc_distribution_reference" optional="hide" readonly="state in ['cancel', 'done']"/>
       </xpath>
     </field>
   </record>

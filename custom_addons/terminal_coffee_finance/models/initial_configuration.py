@@ -81,6 +81,9 @@ class TerminalCoffeeInitialConfiguration(models.Model):
             _logger.warning("Terminal Coffee setup: select a warehouse and configure outlet stock locations manually.")
             return
 
+        if warehouses.int_type_id and not warehouses.int_type_id.active:
+            warehouses.int_type_id.active = True
+
         parent = warehouses.lot_stock_id
         internal = company_domain + [("usage", "=", "internal")]
         for outlet, name in outlets:
