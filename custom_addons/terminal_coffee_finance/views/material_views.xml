@@ -198,5 +198,6 @@
     <field name="res_model">res.groups</field>
     <field name="view_mode">tree,form</field>
     <field name="domain" eval="[('category_id', '=', ref('module_category_terminal_coffee'))]"/>
+    <field name="groups_id" eval="[(4, ref('base.group_system'))]"/>
   </record>
 </odoo>
