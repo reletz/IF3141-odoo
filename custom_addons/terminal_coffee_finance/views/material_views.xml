@@ -119,26 +119,32 @@
     <field name="name">terminal.coffee.cost.analysis.form</field>
     <field name="model">terminal.coffee.cost.analysis</field>
     <field name="arch" type="xml">
-      <form class="tc_cost_analysis" create="false" delete="false">
+      <form class="tc_cost_analysis">
+        <header>
+          <button name="action_verify" type="object" string="Verifikasi Hasil" class="btn-primary" invisible="state != 'draft'" groups="terminal_coffee_finance.group_cost_control"/>
+          <button name="action_reset_draft" type="object" string="Buka Verifikasi" invisible="state != 'verified'" groups="terminal_coffee_finance.group_cost_control"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,verified"/>
+        </header>
         <sheet>
           <field name="currency_id" invisible="1"/>
           <field name="company_id" invisible="1"/>
+          <field name="can_verify" invisible="1"/>
           <div class="oe_title">
             <div class="tc_eyebrow">TERMINAL COFFEE / COST CONTROL</div>
             <h1>HPP dan Omzet</h1>
           </div>
           <group col="4">
-            <field name="company_id" groups="base.group_multi_company"/>
-            <field name="outlet_id" options="{'no_create': True}"/>
+            <field name="company_id" groups="base.group_multi_company" readonly="state == 'verified'"/>
+            <field name="outlet_id" options="{'no_create': True}" readonly="state == 'verified'"/>
           </group>
           <group>
             <group string="Periode Analisis">
-              <field name="date_from"/>
-              <field name="date_to"/>
+              <field name="date_from" readonly="state == 'verified'"/>
+              <field name="date_to" readonly="state == 'verified'"/>
             </group>
             <group string="Periode Pembanding">
-              <field name="compare_from"/>
-              <field name="compare_to"/>
+              <field name="compare_from" readonly="state == 'verified'"/>
+              <field name="compare_to" readonly="state == 'verified'"/>
             </group>
           </group>
           <div class="tc_totals">
@@ -201,15 +207,129 @@
             <button name="action_consumption" type="object" string="Pemakaian Bahan" class="btn-secondary" groups="stock.group_stock_user"/>
             <button name="action_journal_items" type="object" string="Jurnal Omzet dan HPP" class="btn-primary"/>
           </div>
+          <group string="Verifikasi Cost Control">
+            <group>
+              <field name="verification_note" readonly="state == 'verified' or not can_verify" placeholder="Catatan hasil pemeriksaan Cost Control..."/>
+            </group>
+            <group>
+              <field name="verified_by_id"/>
+              <field name="verified_at"/>
+            </group>
+          </group>
         </sheet>
+        <div class="oe_chatter">
+          <field name="message_follower_ids"/>
+          <field name="message_ids"/>
+        </div>
       </form>
+    </field>
+  </record>
+  <record id="cost_analysis_tree" model="ir.ui.view">
+    <field name="name">terminal.coffee.cost.analysis.tree</field>
+    <field name="model">terminal.coffee.cost.analysis</field>
+    <field name="arch" type="xml">
+      <tree>
+        <field name="currency_id" column_invisible="True"/>
+        <field name="outlet_id"/>
+        <field name="date_from"/>
+        <field name="date_to"/>
+        <field name="revenue" widget="monetary"/>
+        <field name="cogs" widget="monetary"/>
+        <field name="ratio"/>
+        <field name="state" widget="badge" decoration-success="state == 'verified'" decoration-muted="state == 'draft'"/>
+      </tree>
+    </field>
+  </record>
+  <record id="cost_analysis_search" model="ir.ui.view">
+    <field name="name">terminal.coffee.cost.analysis.search</field>
+    <field name="model">terminal.coffee.cost.analysis</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="outlet_id"/>
+        <field name="verified_by_id"/>
+        <filter name="draft" string="Belum Diverifikasi" domain="[('state', '=', 'draft')]"/>
+        <filter name="verified" string="Terverifikasi" domain="[('state', '=', 'verified')]"/>
+        <filter name="period" string="Periode" date="date_from"/>
+        <group expand="0" string="Kelompokkan">
+          <filter name="outlet" string="Outlet" context="{'group_by': 'outlet_id'}"/>
+          <filter name="status" string="Status Verifikasi" context="{'group_by': 'state'}"/>
+        </group>
+      </search>
     </field>
   </record>
   <record id="action_cost_analysis" model="ir.actions.act_window">
     <field name="name">HPP dan Omzet</field>
     <field name="res_model">terminal.coffee.cost.analysis</field>
-    <field name="view_mode">form</field>
+    <field name="view_mode">tree,form</field>
+    <field name="search_view_id" ref="cost_analysis_search"/>
   </record>
+  <record id="action_report_cost_analysis" model="ir.actions.report">
+    <field name="name">Laporan HPP dan Omzet</field>
+    <field name="model">terminal.coffee.cost.analysis</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">terminal_coffee_finance.report_cost_analysis</field>
+    <field name="report_file">terminal_coffee_finance.report_cost_analysis</field>
+    <field name="print_report_name">'HPP dan Omzet - %s' % (object.outlet_id.name or 'Seluruh Outlet')</field>
+    <field name="binding_model_id" ref="model_terminal_coffee_cost_analysis"/>
+    <field name="binding_type">report</field>
+  </record>
+  <template id="report_cost_analysis">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="doc">
+        <t t-set="company" t-value="doc.company_id"/>
+        <t t-call="web.external_layout">
+          <div class="page">
+            <h2>Laporan Perbandingan HPP dan Omzet</h2>
+            <table class="table table-sm table-borderless mt-3">
+              <tr>
+                <td><strong>Outlet:</strong> <t t-out="doc.outlet_id.name or 'Seluruh Outlet'"/></td>
+                <td><strong>Status Verifikasi:</strong> <t t-out="dict(doc._fields['state'].selection).get(doc.state)"/></td>
+              </tr>
+              <tr>
+                <td><strong>Periode Analisis:</strong> <span t-field="doc.date_from"/> s.d. <span t-field="doc.date_to"/></td>
+                <td><strong>Periode Pembanding:</strong> <span t-field="doc.compare_from"/> s.d. <span t-field="doc.compare_to"/></td>
+              </tr>
+            </table>
+            <table class="table table-sm mt-3">
+              <thead>
+                <tr>
+                  <th>Indikator</th>
+                  <th class="text-end">Periode Analisis</th>
+                  <th class="text-end">Periode Pembanding</th>
+                  <th class="text-end">Perubahan</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Omzet</td>
+                  <td class="text-end"><span t-field="doc.revenue"/></td>
+                  <td class="text-end"><span t-field="doc.previous_revenue"/></td>
+                  <td class="text-end"><span t-field="doc.revenue_change"/></td>
+                </tr>
+                <tr>
+                  <td>HPP</td>
+                  <td class="text-end"><span t-field="doc.cogs"/></td>
+                  <td class="text-end"><span t-field="doc.previous_cogs"/></td>
+                  <td class="text-end"><span t-field="doc.cogs_change"/></td>
+                </tr>
+                <tr>
+                  <td>HPP / Omzet (%)</td>
+                  <td class="text-end"><span t-field="doc.ratio"/> %</td>
+                  <td class="text-end"><span t-field="doc.previous_ratio"/> %</td>
+                  <td class="text-end"><span t-field="doc.ratio_change"/> poin %</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="mt-4">
+              <p><strong>Diverifikasi oleh:</strong> <t t-out="doc.verified_by_id.name or '-'"/></p>
+              <p><strong>Waktu Verifikasi:</strong> <span t-field="doc.verified_at"/></p>
+              <p><strong>Catatan Verifikasi:</strong> <t t-out="doc.verification_note or '-'"/></p>
+            </div>
+          </div>
+        </t>
+      </t>
+    </t>
+  </template>
   <record id="pos_journal_tree" model="ir.ui.view">
     <field name="name">account.move.pos.results.tree</field>
     <field name="model">account.move</field>
