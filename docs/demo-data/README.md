@@ -23,13 +23,14 @@ docker compose run --rm -T --no-deps -e TC_DEMO_PASSWORD web odoo shell -d odoo_
 unset TC_DEMO_PASSWORD
 ```
 
-Set `ODOO_DB_NAME=odoo_demo` di `.env` lokal dan jalankan `docker compose up -d` untuk membukanya lewat browser. Semua akun contoh memakai kata sandi yang kamu isi. Akun yang tersedia adalah `captain.du.demo`, `captain.makmur.demo`, `accounting.demo`, `finance.demo`, `cost.demo`, `support.demo`, `ceo.demo`, dan `developer.demo`. Gunakan admin Odoo untuk pengelolaan pengguna.
+Set `ODOO_DB_NAME=odoo_demo` di `.env` lokal dan jalankan `docker compose up -d` untuk membukanya lewat browser. Semua akun contoh memakai kata sandi yang kamu isi. Akun yang tersedia adalah `captain.du.demo`, `captain.makmur.demo`, `accounting.demo`, `admin.accounting.demo` (administrator fungsional Accounting untuk pengelolaan pengguna dan hak akses), `finance.demo`, `cost.demo`, `support.demo`, `ceo.demo`, dan `developer.demo`.
 
 ## Skenario F-02
 
 | Fitur | Cara mencoba | Hasil yang diharapkan |
 |---|---|---|
 | F-02 Rekonsiliasi | Sebagai Captain DU, buka rekap draf 14 November 2026 dan kirim. Sebagai Accounting, ambil angka dari jurnal POS yang terkait dan tandai kedua sumber telah diperiksa. Minta klarifikasi, tanggapi sebagai Captain DU, lalu isi hasil pemeriksaan dan validasi sebagai Accounting. | Penjualan Rp2.400.000, penerimaan aktual Rp2.375.000, dan selisih −Rp25.000. Rekap terkunci setelah validasi. Captain Makmur tidak dapat membuka rekap DU. |
+| F-08 Hak Akses | Login sebagai `admin.accounting.demo`, buka `Konfigurasi → Pengguna` serta `Peran dan Hak Akses`, kelola identitas/peran/outlet dan uji penolakan konflik peran (SoD). Uji isolasi outlet (`captain.makmur.demo` vs DU), `cost.demo` tidak melihat `Laporan dan Persetujuan`, `support.demo`/`ceo.demo` hanya menulis catatan pada tahapnya, `accounting.demo` ditolak akses pengguna/peran serta URL langsung, penghapusan draf vs dokumen terposting/tervalidasi, lalu cabut peran lewat `Peran Terminal Coffee`. | Pengelolaan user dan peran hanya tersedia bagi administrator fungsional (`admin.accounting.demo`), konflik SoD dan akses lintas outlet/peran/tahap ditolak, dokumen terposting/tervalidasi terkunci dari penghapusan langsung, dan pencabutan peran langsung membersihkan grup turunan beserta menunya. |
 
 ## Menambah demo per fitur
 

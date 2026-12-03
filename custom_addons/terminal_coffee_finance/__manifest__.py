@@ -24,6 +24,7 @@
     "demo": [
         "demo/00_shared.xml",
         "demo/02_reconciliation.xml",
+        "demo/08_access.xml",
     ],
 }
 
