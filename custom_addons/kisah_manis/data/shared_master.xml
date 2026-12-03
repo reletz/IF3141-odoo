@@ -1,0 +1,233 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo noupdate="1">
+  <record id="branch_sunda" model="km.branch">
+    <field name="name">Kisah Manis Sunda</field>
+  </record>
+  <record id="branch_dago" model="km.branch">
+    <field name="name">Kisah Manis Dago</field>
+  </record>
+  <record id="warehouse_sunda" model="km.location">
+    <field name="name">Gudang Sunda</field>
+    <field name="branch_id" ref="branch_sunda" />
+    <field name="kind">warehouse</field>
+  </record>
+  <record id="bar_sunda" model="km.location">
+    <field name="name">Bar Sunda</field>
+    <field name="branch_id" ref="branch_sunda" />
+    <field name="kind">operational</field>
+    <field name="division">bar</field>
+  </record>
+  <record id="kitchen_sunda" model="km.location">
+    <field name="name">Kitchen Sunda</field>
+    <field name="branch_id" ref="branch_sunda" />
+    <field name="kind">operational</field>
+    <field name="division">kitchen</field>
+  </record>
+  <record id="warehouse_dago" model="km.location">
+    <field name="name">Gudang Dago</field>
+    <field name="branch_id" ref="branch_dago" />
+    <field name="kind">warehouse</field>
+  </record>
+  <record id="bar_dago" model="km.location">
+    <field name="name">Bar Dago</field>
+    <field name="branch_id" ref="branch_dago" />
+    <field name="kind">operational</field>
+    <field name="division">bar</field>
+  </record>
+  <record id="kitchen_dago" model="km.location">
+    <field name="name">Kitchen Dago</field>
+    <field name="branch_id" ref="branch_dago" />
+    <field name="kind">operational</field>
+    <field name="division">kitchen</field>
+  </record>
+  <record id="uom_millilitre" model="uom.uom">
+    <field name="name">mL</field>
+    <field name="category_id" ref="uom.product_uom_categ_vol" />
+    <field name="uom_type">smaller</field>
+    <field name="factor" eval="1000.0" />
+    <field name="rounding" eval="0.01" />
+  </record>
+  <record id="ingredient_coffee" model="km.ingredient">
+    <field name="name">Biji Kopi Arabika</field>
+    <field name="branch_id" ref="branch_sunda" />
+    <field name="division">bar</field>
+    <field name="specification">Biji kopi sangrai medium. Kemasan 1 kg. Simpan di wadah kedap udara.</field>
+    <field name="receipt_uom_id" ref="uom.product_uom_kgm" />
+    <field name="usage_uom_id" ref="uom.product_uom_gram" />
+    <field name="state">validated</field>
+    <field name="validator_id" ref="base.user_root" />
+    <field name="validated_at" eval="datetime.utcnow()" />
+  </record>
+  <record id="ingredient_sugar" model="km.ingredient">
+    <field name="name">Gula Aren Bubuk</field>
+    <field name="branch_id" ref="branch_sunda" />
+    <field name="division">bar</field>
+    <field name="specification">Gula aren bubuk tanpa campuran. Kemasan 1 kg. Menunggu peninjauan Head Bar.</field>
+    <field name="receipt_uom_id" ref="uom.product_uom_kgm" />
+    <field name="usage_uom_id" ref="uom.product_uom_gram" />
+  </record>
+  <record id="ingredient_dago" model="km.ingredient">
+    <field name="name">Biji Kopi Arabika Dago</field>
+    <field name="branch_id" ref="branch_dago" />
+    <field name="division">bar</field>
+    <field name="specification">Data pembanding cakupan gerai Dago.</field>
+    <field name="receipt_uom_id" ref="uom.product_uom_kgm" />
+    <field name="usage_uom_id" ref="uom.product_uom_gram" />
+  </record>
+  <record id="ingredient_milk_sunda" model="km.ingredient">
+    <field name="name">Susu UHT</field>
+    <field name="branch_id" ref="branch_sunda" />
+    <field name="division">bar</field>
+    <field name="specification">Susu UHT plain dalam kemasan 1 L.</field>
+    <field name="receipt_uom_id" ref="uom.product_uom_litre" />
+    <field name="usage_uom_id" ref="uom_millilitre" />
+    <field name="state">validated</field>
+    <field name="validator_id" ref="base.user_root" />
+    <field name="validated_at" eval="datetime.utcnow()" />
+  </record>
+  <record id="ingredient_vanilla_sunda" model="km.ingredient">
+    <field name="name">Sirup Vanila</field>
+    <field name="branch_id" ref="branch_sunda" />
+    <field name="division">bar</field>
+    <field name="specification">Sirup vanila untuk minuman dalam botol 1 L.</field>
+    <field name="receipt_uom_id" ref="uom.product_uom_litre" />
+    <field name="usage_uom_id" ref="uom_millilitre" />
+    <field name="state">validated</field>
+    <field name="validator_id" ref="base.user_root" />
+    <field name="validated_at" eval="datetime.utcnow()" />
+  </record>
+  <record id="ingredient_flour_sunda" model="km.ingredient">
+    <field name="name">Tepung Terigu</field>
+    <field name="branch_id" ref="branch_sunda" />
+    <field name="division">kitchen</field>
+    <field name="specification">Tepung protein sedang dalam kemasan 1 kg.</field>
+    <field name="receipt_uom_id" ref="uom.product_uom_kgm" />
+    <field name="usage_uom_id" ref="uom.product_uom_gram" />
+    <field name="state">validated</field>
+    <field name="validator_id" ref="base.user_root" />
+    <field name="validated_at" eval="datetime.utcnow()" />
+  </record>
+  <record id="ingredient_butter_sunda" model="km.ingredient">
+    <field name="name">Mentega Tawar</field>
+    <field name="branch_id" ref="branch_sunda" />
+    <field name="division">kitchen</field>
+    <field name="specification">Mentega tanpa garam dalam kemasan 1 kg.</field>
+    <field name="receipt_uom_id" ref="uom.product_uom_kgm" />
+    <field name="usage_uom_id" ref="uom.product_uom_gram" />
+    <field name="state">validated</field>
+    <field name="validator_id" ref="base.user_root" />
+    <field name="validated_at" eval="datetime.utcnow()" />
+  </record>
+  <record id="ingredient_tea_dago" model="km.ingredient">
+    <field name="name">Teh Hitam</field>
+    <field name="branch_id" ref="branch_dago" />
+    <field name="division">bar</field>
+    <field name="specification">Teh hitam kering dalam kemasan 1 kg.</field>
+    <field name="receipt_uom_id" ref="uom.product_uom_kgm" />
+    <field name="usage_uom_id" ref="uom.product_uom_gram" />
+    <field name="state">validated</field>
+    <field name="validator_id" ref="base.user_root" />
+    <field name="validated_at" eval="datetime.utcnow()" />
+  </record>
+  <record id="ingredient_cocoa_dago" model="km.ingredient">
+    <field name="name">Bubuk Kakao</field>
+    <field name="branch_id" ref="branch_dago" />
+    <field name="division">kitchen</field>
+    <field name="specification">Bubuk kakao tanpa gula dalam kemasan 1 kg.</field>
+    <field name="receipt_uom_id" ref="uom.product_uom_kgm" />
+    <field name="usage_uom_id" ref="uom.product_uom_gram" />
+    <field name="state">validated</field>
+    <field name="validator_id" ref="base.user_root" />
+    <field name="validated_at" eval="datetime.utcnow()" />
+  </record>
+  <record id="ingredient_rice_dago" model="km.ingredient">
+    <field name="name">Beras Putih</field>
+    <field name="branch_id" ref="branch_dago" />
+    <field name="division">kitchen</field>
+    <field name="specification">Beras putih untuk dapur dalam kemasan 1 kg.</field>
+    <field name="receipt_uom_id" ref="uom.product_uom_kgm" />
+    <field name="usage_uom_id" ref="uom.product_uom_gram" />
+    <field name="state">validated</field>
+    <field name="validator_id" ref="base.user_root" />
+    <field name="validated_at" eval="datetime.utcnow()" />
+  </record>
+  <record id="supplier_kopi" model="km.supplier">
+    <field name="name">PT Pemasok Kopi Contoh</field>
+    <field name="contact">pemasok@example.invalid | 022-0000000</field>
+    <field name="branch_id" ref="branch_sunda" />
+  </record>
+  <record id="supplier_baking_sunda" model="km.supplier">
+    <field name="name">CV Bahan Kue Contoh Sunda</field>
+    <field name="contact">bahan-kue@example.invalid</field>
+    <field name="branch_id" ref="branch_sunda" />
+  </record>
+  <record id="supplier_beverage_dago" model="km.supplier">
+    <field name="name">CV Minuman Contoh Dago</field>
+    <field name="contact">minuman-dago@example.invalid</field>
+    <field name="branch_id" ref="branch_dago" />
+  </record>
+  <record id="supplier_kitchen_dago" model="km.supplier">
+    <field name="name">CV Bahan Dapur Contoh Dago</field>
+    <field name="contact">dapur-dago@example.invalid</field>
+    <field name="branch_id" ref="branch_dago" />
+  </record>
+  <record id="supply_kopi" model="km.supply.line">
+    <field name="supplier_id" ref="supplier_kopi" />
+    <field name="ingredient_id" ref="ingredient_coffee" />
+    <field name="specification">Arabika sangrai medium, kemasan 1 kg tersegel.</field>
+    <field name="lead_days">3</field>
+  </record>
+  <record id="supply_milk_sunda" model="km.supply.line">
+    <field name="supplier_id" ref="supplier_kopi" />
+    <field name="ingredient_id" ref="ingredient_milk_sunda" />
+    <field name="specification">Susu UHT plain, 1 L tersegel.</field>
+    <field name="lead_days">2</field>
+  </record>
+  <record id="supply_vanilla_sunda" model="km.supply.line">
+    <field name="supplier_id" ref="supplier_kopi" />
+    <field name="ingredient_id" ref="ingredient_vanilla_sunda" />
+    <field name="specification">Sirup vanila, 1 L tersegel.</field>
+    <field name="lead_days">3</field>
+  </record>
+  <record id="supply_flour_sunda" model="km.supply.line">
+    <field name="supplier_id" ref="supplier_baking_sunda" />
+    <field name="ingredient_id" ref="ingredient_flour_sunda" />
+    <field name="specification">Tepung protein sedang, 1 kg tersegel.</field>
+    <field name="lead_days">2</field>
+  </record>
+  <record id="supply_butter_sunda" model="km.supply.line">
+    <field name="supplier_id" ref="supplier_baking_sunda" />
+    <field name="ingredient_id" ref="ingredient_butter_sunda" />
+    <field name="specification">Mentega tawar, kemasan 1 kg.</field>
+    <field name="lead_days">3</field>
+  </record>
+  <record id="supply_tea_dago" model="km.supply.line">
+    <field name="supplier_id" ref="supplier_beverage_dago" />
+    <field name="ingredient_id" ref="ingredient_tea_dago" />
+    <field name="specification">Teh hitam kering, kemasan 1 kg.</field>
+    <field name="lead_days">4</field>
+  </record>
+  <record id="supply_cocoa_dago" model="km.supply.line">
+    <field name="supplier_id" ref="supplier_kitchen_dago" />
+    <field name="ingredient_id" ref="ingredient_cocoa_dago" />
+    <field name="specification">Bubuk kakao tanpa gula, kemasan 1 kg.</field>
+    <field name="lead_days">3</field>
+  </record>
+  <record id="supply_rice_dago" model="km.supply.line">
+    <field name="supplier_id" ref="supplier_kitchen_dago" />
+    <field name="ingredient_id" ref="ingredient_rice_dago" />
+    <field name="specification">Beras putih, kemasan 1 kg.</field>
+    <field name="lead_days">2</field>
+  </record>
+  <record id="supplier_dairy_farm" model="km.supplier">
+    <field name="name">PT Dairy Farm</field>
+    <field name="contact">dairy-farm@example.invalid</field>
+    <field name="branch_id" ref="branch_sunda"/>
+  </record>
+  <record id="supply_dairy_milk" model="km.supply.line">
+    <field name="supplier_id" ref="supplier_dairy_farm"/>
+    <field name="ingredient_id" ref="ingredient_milk_sunda"/>
+    <field name="specification">Susu UHT, satu kemasan 1 L.</field>
+    <field name="lead_days">2</field>
+  </record>
+</odoo>

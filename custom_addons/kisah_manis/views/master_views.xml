@@ -1,0 +1,89 @@
+<odoo>
+    <record id="ingredient_tree" model="ir.ui.view">
+        <field name="name">km.ingredient.tree</field><field name="model">km.ingredient</field>
+        <field name="arch" type="xml">
+            <tree string="Daftar Acuan Bahan Baku" decoration-success="state == 'validated'">
+            <field name="name"/><field name="branch_id"/><field name="division"/>
+            <field name="receipt_uom_id"/><field name="usage_uom_id"/><field name="conversion_label"/>
+            <field name="state" widget="badge" decoration-warning="state == 'draft'" decoration-success="state == 'validated'"/>
+        </tree></field>
+    </record>
+    <record id="ingredient_search" model="ir.ui.view">
+        <field name="name">km.ingredient.search</field><field name="model">km.ingredient</field>
+        <field name="arch" type="xml">
+            <search><field name="name"/><field name="branch_id"/>
+            <filter name="pending" string="Belum Tervalidasi" domain="[('state','=','draft')]"/>
+            <filter name="validated" string="Tervalidasi" domain="[('state','=','validated')]"/>
+            <group expand="0" string="Kelompokkan"><filter name="branch" string="Gerai" context="{'group_by':'branch_id'}"/></group>
+        </search></field>
+    </record>
+    <record id="ingredient_form" model="ir.ui.view">
+        <field name="name">km.ingredient.form</field><field name="model">km.ingredient</field>
+        <field name="arch" type="xml">
+            <form string="Formulir Acuan Bahan Baku">
+            <header><button name="action_validate" type="object" string="Validasi Acuan" class="oe_highlight" groups="kisah_manis.group_head" invisible="state != 'draft'"/>
+                <field name="state" widget="statusbar"/></header>
+            <sheet>
+                <div class="alert alert-info" role="status">Acuan standar untuk persediaan dan pengadaan. Perubahan acuan atau kebutuhan per porsi memerlukan validasi ulang Head Divisi.</div>
+                <div class="oe_title"><h1><field name="name" placeholder="Nama bahan baku"/></h1></div>
+                <group><group><field name="branch_id" options="{'no_create':True}"/><field name="division"/><field name="specification"/></group>
+                    <group><field name="receipt_uom_id" options="{'no_create':True}"/><field name="usage_uom_id" options="{'no_create':True}"/>
+                        <field name="conversion" readonly="1"/><field name="conversion_label" readonly="1"/>
+                        <field name="validator_id"/><field name="validated_at"/></group></group>
+                <notebook><page string="Kebutuhan Bahan per Menu">
+                    <div class="alert alert-warning" role="status">Jumlah di bawah adalah standar untuk satu porsi menu. Jumlah ini bukan stok aktual dan tidak mengurangi persediaan.</div>
+                    <field name="recipe_ids" context="{'default_ingredient_id':id}"><tree editable="bottom">
+                        <field name="menu_id" domain="[('branch_id','=',parent.branch_id),('division','=',parent.division)]" options="{'no_create':True}"/>
+                        <field name="quantity"/><field name="uom_id" readonly="1"/>
+                    </tree></field>
+                </page></notebook>
+            </sheet><div class="oe_chatter"><field name="message_follower_ids"/><field name="message_ids"/></div>
+        </form></field>
+    </record>
+    <record id="menu_tree" model="ir.ui.view"><field name="name">km.menu.tree</field><field name="model">km.menu</field>
+        <field name="arch" type="xml">
+            <tree string="Kebutuhan Bahan per Menu"><field name="name"/><field name="branch_id"/><field name="division"/></tree></field></record>
+    <record id="menu_form" model="ir.ui.view"><field name="name">km.menu.form</field><field name="model">km.menu</field>
+        <field name="arch" type="xml">
+            <form string="Kebutuhan Bahan per Menu"><sheet>
+            <div class="alert alert-info" role="status">Acuan untuk satu porsi. Pemakaian aktual dicatat pada FR-08 oleh petugas dan tidak dihitung otomatis dari POS.</div>
+            <group><field name="name"/><field name="branch_id" options="{'no_create':True}"/><field name="division"/></group>
+            <field name="recipe_ids"><tree editable="bottom"><field name="ingredient_id" domain="[('branch_id','=',parent.branch_id),('division','=',parent.division)]" options="{'no_create':True}"/><field name="quantity"/><field name="uom_id" readonly="1"/></tree></field>
+        </sheet></form></field></record>
+    <record id="supplier_tree" model="ir.ui.view"><field name="name">km.supplier.tree</field><field name="model">km.supplier</field>
+        <field name="arch" type="xml">
+            <tree string="Pemasok dan Bahan yang Dipasok"><field name="name"/><field name="contact"/><field name="branch_id"/></tree></field></record>
+    <record id="supplier_form" model="ir.ui.view"><field name="name">km.supplier.form</field><field name="model">km.supplier</field>
+        <field name="arch" type="xml">
+            <form string="Formulir Pemasok dan Bahan yang Dipasok"><sheet>
+            <group><field name="name"/><field name="contact"/><field name="branch_id" options="{'no_create':True}"/></group>
+            <notebook><page string="Bahan yang Dipasok"><field name="supply_ids"><tree editable="bottom">
+                <field name="ingredient_id" domain="[('state','=','validated'),('branch_id','=',parent.branch_id)]" options="{'no_create':True}"/>
+                <field name="specification"/><field name="lead_days"/>
+            </tree></field></page></notebook>
+        </sheet></form></field></record>
+    <record id="branch_tree" model="ir.ui.view"><field name="name">km.branch.tree</field><field name="model">km.branch</field>
+        <field name="arch" type="xml">
+            <tree string="Gerai dan Lokasi Persediaan"><field name="name"/></tree></field></record>
+    <record id="branch_form" model="ir.ui.view"><field name="name">km.branch.form</field><field name="model">km.branch</field>
+        <field name="arch" type="xml">
+            <form string="Gerai dan Lokasi Persediaan"><sheet>
+            <group><field name="name"/></group>
+            <notebook><page string="Lokasi Persediaan"><field name="location_ids"><tree editable="bottom"><field name="name"/><field name="kind"/><field name="division" required="kind == 'operational'"/></tree></field></page></notebook>
+        </sheet></form></field></record>
+    <record id="opening_tree" model="ir.ui.view"><field name="name">km.opening.tree</field><field name="model">km.opening</field>
+        <field name="arch" type="xml">
+            <tree string="Pencatatan Stok Awal per Lokasi"><field name="ingredient_id"/><field name="branch_id"/><field name="location_id"/><field name="quantity"/><field name="uom_id"/><field name="state" widget="badge"/></tree></field></record>
+    <record id="opening_form" model="ir.ui.view"><field name="name">km.opening.form</field><field name="model">km.opening</field>
+        <field name="arch" type="xml">
+            <form string="Formulir Pencatatan Stok Awal per Lokasi">
+            <header><button name="action_submit" type="object" string="Catat Stok Awal di Inventory" class="oe_highlight" invisible="state != 'draft'"/><field name="state" widget="statusbar"/></header>
+            <sheet><div class="alert alert-info" role="status">Simpan sebagai draf sebelum mencatat stok. Tindakan pencatatan menggunakan lokasi dan produk Inventory yang terpetakan.</div>
+                <group><group><field name="location_id" options="{'no_create':True}"/><field name="branch_id" readonly="1"/>
+                    <field name="ingredient_id" domain="[('state','=','validated'),('branch_id','=',branch_id)]" options="{'no_create':True}"/></group>
+                    <group><field name="quantity"/><field name="uom_id" options="{'no_create':True}"/></group></group>
+                <group><field name="instruction" readonly="1"/><field name="result" readonly="1"/></group>
+                <group groups="stock.group_stock_user"><field name="stock_move_id" invisible="state != 'posted'"/></group>
+            </sheet>
+        </form></field></record>
+</odoo>

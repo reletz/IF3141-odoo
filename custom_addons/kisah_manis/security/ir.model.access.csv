@@ -1,0 +1,34 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_branch_member,KM branch baca,model_km_branch,group_member,1,0,0,0
+access_branch_manager,KM branch manager,model_km_branch,group_manager,1,1,1,0
+access_branch_system,KM branch pengelola,model_km_branch,group_system,1,1,1,0
+access_location_member,KM location baca,model_km_location,group_member,1,0,0,0
+access_location_manager,KM location manager,model_km_location,group_manager,1,1,1,0
+access_location_system,KM location pengelola,model_km_location,group_system,1,1,1,0
+access_ingredient_member,KM ingredient baca,model_km_ingredient,group_member,1,0,0,0
+access_ingredient_operations,KM ingredient operations,model_km_ingredient,group_operations,1,1,1,1
+access_ingredient_head,KM ingredient head,model_km_ingredient,group_head,0,1,0,0
+access_ingredient_system,KM ingredient pengelola,model_km_ingredient,group_system,1,1,1,1
+access_menu_member,KM menu baca,model_km_menu,group_member,1,0,0,0
+access_menu_operations,KM menu operations,model_km_menu,group_operations,1,1,1,0
+access_menu_system,KM menu pengelola,model_km_menu,group_system,1,1,1,0
+access_recipe_line_member,KM recipe.line baca,model_km_recipe_line,group_member,1,0,0,0
+access_recipe_line_operations,KM recipe.line operations,model_km_recipe_line,group_operations,1,1,1,1
+access_recipe_line_system,KM recipe.line pengelola,model_km_recipe_line,group_system,1,1,1,1
+access_supplier_member,KM supplier baca,model_km_supplier,group_member,1,0,0,0
+access_supplier_purchasing,KM supplier purchasing,model_km_supplier,group_purchasing,1,1,1,0
+access_supplier_system,KM supplier pengelola,model_km_supplier,group_system,1,1,1,0
+access_supply_line_member,KM supply.line baca,model_km_supply_line,group_member,1,0,0,0
+access_supply_line_purchasing,KM supply.line purchasing,model_km_supply_line,group_purchasing,1,1,1,0
+access_supply_line_system,KM supply.line pengelola,model_km_supply_line,group_system,1,1,1,0
+access_opening_member,KM opening baca,model_km_opening,group_member,1,0,0,0
+access_opening_operations,KM opening operations,model_km_opening,group_operations,1,1,1,1
+access_opening_keeper,KM opening keeper,model_km_opening,group_keeper,1,1,1,1
+access_opening_system,KM opening pengelola,model_km_opening,group_system,1,1,1,0
+access_config_member,KM config baca,model_km_config,group_member,1,0,0,0
+access_config_system,KM config pengelola,model_km_config,group_system,1,1,1,0
+access_account_wizard,KM account_wizard,model_km_account_wizard,group_system,1,1,1,1
+access_access_wizard,KM access_wizard,model_km_access_wizard,group_system,1,1,1,1
+access_res_users_read,KM res_users baca,base.model_res_users,group_system,1,0,0,0
+access_ir_model_access_read,KM ir_model_access baca,base.model_ir_model_access,group_system,1,0,0,0
+access_ir_model_read,KM nama model data master baca,base.model_ir_model,group_system,1,0,0,0

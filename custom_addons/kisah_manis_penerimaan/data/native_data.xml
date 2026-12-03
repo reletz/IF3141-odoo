@@ -1,0 +1,17 @@
+<odoo noupdate="1">
+  <!-- Hanya Potongan B membuat Susu dan PT Dairy Farm sebagai record native Odoo. -->
+  <record id="partner_dairy_native" model="res.partner">
+    <field name="name">PT Dairy Farm (Purchase)</field>
+    <field name="is_company" eval="True"/>
+    <field name="supplier_rank">1</field>
+    <field name="email">dairy@example.invalid</field>
+  </record>
+  <record id="product_milk_native" model="product.product">
+    <field name="name">Susu UHT (Purchase 1 L)</field>
+    <field name="detailed_type">product</field>
+    <field name="uom_id" ref="uom.product_uom_litre"/>
+    <field name="uom_po_id" ref="uom.product_uom_litre"/>
+    <field name="purchase_ok" eval="True"/>
+    <field name="route_ids" eval="[(6, 0, [ref('purchase_stock.route_warehouse0_buy')])]"/>
+  </record>
+</odoo>

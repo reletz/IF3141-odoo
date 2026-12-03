@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo noupdate="1">
+  <record id="user_operations" model="res.users">
+    <field name="name">Operasional Bar Sunda</field>
+    <field name="login">km_operations</field>
+    <field name="km_managed" eval="True" />
+    <field name="km_division">bar</field>
+    <field name="km_branch_ids" eval="[(6,0,[ref('branch_sunda')])]" />
+    <field name="groups_id" eval="[(6,0,[ref('base.group_user'),ref('group_operations')])]" />
+    <field name="tz">Asia/Jakarta</field>
+    <field name="km_policy">Data fiktif untuk demonstrasi FR-01 dan FR-02. Cakupan sesuai tugas gerai.</field>
+  </record>
+  <record id="user_head" model="res.users">
+    <field name="name">Head Bar Sunda</field>
+    <field name="login">km_head</field>
+    <field name="km_managed" eval="True" />
+    <field name="km_division">bar</field>
+    <field name="km_branch_ids" eval="[(6,0,[ref('branch_sunda')])]" />
+    <field name="groups_id" eval="[(6,0,[ref('base.group_user'),ref('group_head')])]" />
+    <field name="tz">Asia/Jakarta</field>
+    <field name="km_policy">Data fiktif untuk demonstrasi FR-01 dan FR-02. Cakupan sesuai tugas gerai.</field>
+  </record>
+  <record id="user_keeper" model="res.users">
+    <field name="name">Stock Keeper Sunda</field>
+    <field name="login">km_keeper</field>
+    <field name="km_managed" eval="True" />
+    <field name="km_division">bar</field>
+    <field name="km_branch_ids" eval="[(6,0,[ref('branch_sunda')])]" />
+    <field name="groups_id" eval="[(6,0,[ref('base.group_user'),ref('group_keeper')])]" />
+    <field name="tz">Asia/Jakarta</field>
+    <field name="km_policy">Data fiktif untuk demonstrasi FR-01 dan FR-02. Cakupan sesuai tugas gerai.</field>
+  </record>
+  <record id="user_purchasing" model="res.users">
+    <field name="name">Purchasing Sunda</field>
+    <field name="login">km_purchasing</field>
+    <field name="km_managed" eval="True" />
+    <field name="km_division">bar</field>
+    <field name="km_branch_ids" eval="[(6,0,[ref('branch_sunda')])]" />
+    <field name="groups_id" eval="[(6,0,[ref('base.group_user'),ref('group_purchasing')])]" />
+    <field name="tz">Asia/Jakarta</field>
+    <field name="km_policy">Data fiktif untuk demonstrasi FR-01 dan FR-02. Cakupan sesuai tugas gerai.</field>
+  </record>
+  <record id="user_manager" model="res.users">
+    <field name="name">Store Manager Sunda dan Dago</field>
+    <field name="login">km_manager</field>
+    <field name="km_managed" eval="True" />
+    <field name="km_division">bar</field>
+    <field name="km_branch_ids" eval="[(6,0,[ref('branch_sunda'),ref('branch_dago')])]" />
+    <field name="groups_id" eval="[(6,0,[ref('base.group_user'),ref('group_manager')])]" />
+    <field name="tz">Asia/Jakarta</field>
+    <field name="km_policy">Data fiktif untuk demonstrasi FR-01 dan FR-02. Cakupan sesuai tugas gerai.</field>
+  </record>
+  <record id="user_system" model="res.users">
+    <field name="name">Pengelola Sistem Demo</field>
+    <field name="login">km_system</field>
+    <field name="km_managed" eval="True" />
+    <field name="km_division">bar</field>
+    <field name="km_branch_ids" eval="[(6,0,[ref('branch_sunda'),ref('branch_dago')])]" />
+    <field name="groups_id" eval="[(6,0,[ref('base.group_user'),ref('group_system')])]" />
+    <field name="tz">Asia/Jakarta</field>
+    <field name="km_policy">Data fiktif untuk demonstrasi FR-01 dan FR-02. Cakupan sesuai tugas gerai.</field>
+  </record>
+  <record id="user_dago" model="res.users">
+    <field name="name">Operasional Bar Dago</field>
+    <field name="login">km_dago</field>
+    <field name="km_managed" eval="True" />
+    <field name="km_division">bar</field>
+    <field name="km_branch_ids" eval="[(6,0,[ref('branch_dago')])]" />
+    <field name="groups_id" eval="[(6,0,[ref('base.group_user'),ref('group_operations')])]" />
+    <field name="tz">Asia/Jakarta</field>
+    <field name="km_policy">Data fiktif untuk demonstrasi FR-01 dan FR-02. Cakupan sesuai tugas gerai.</field>
+  </record>
+  <record id="user_kitchen" model="res.users">
+    <field name="name">Head Kitchen Sunda</field>
+    <field name="login">km_kitchen</field>
+    <field name="km_managed" eval="True" />
+    <field name="km_division">kitchen</field>
+    <field name="km_branch_ids" eval="[(6,0,[ref('branch_sunda')])]" />
+    <field name="groups_id" eval="[(6,0,[ref('base.group_user'),ref('group_head')])]" />
+    <field name="tz">Asia/Jakarta</field>
+    <field name="km_policy">Data fiktif untuk demonstrasi FR-01 dan FR-02. Cakupan sesuai tugas gerai.</field>
+  </record>
+  <record id="menu_kopi" model="km.menu">
+    <field name="name">Kopi Hitam Arabika</field>
+    <field name="branch_id" ref="branch_sunda" />
+    <field name="division">bar</field>
+  </record>
+  <record id="recipe_kopi" model="km.recipe.line">
+    <field name="menu_id" ref="menu_kopi" />
+    <field name="ingredient_id" ref="ingredient_coffee" />
+    <field name="quantity">18</field>
+  </record>
+  <!-- The practice recipe invalidates the coffee reference. Validate it before loading the opening drafts. -->
+  <function model="km.ingredient" name="action_validate" eval="[[ref('ingredient_coffee')]]" />
+  <record id="opening_warehouse" model="km.opening">
+    <field name="ingredient_id" ref="ingredient_coffee" />
+    <field name="location_id" ref="warehouse_sunda" />
+    <field name="quantity">5</field>
+    <field name="uom_id" ref="uom.product_uom_kgm" />
+  </record>
+  <record id="opening_bar" model="km.opening">
+    <field name="ingredient_id" ref="ingredient_coffee" />
+    <field name="location_id" ref="bar_sunda" />
+    <field name="quantity">250</field>
+    <field name="uom_id" ref="uom.product_uom_gram" />
+  </record>
+</odoo>

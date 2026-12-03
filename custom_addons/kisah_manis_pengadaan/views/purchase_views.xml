@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- inherit_id dan xpath menempelkan perubahan pada tampilan bawaan tanpa menyalin seluruhnya -->
+    <record id="purchase_order_form_finance" model="ir.ui.view">
+        <field name="name">purchase.order.form.km.finance</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <!-- priority 99 agar diterapkan setelah purchase_stock menambahkan tombol Receipt -->
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <!-- tombol Receipt ikut ditampilkan untuk Finance (skenario 6.5) -->
+            <xpath expr="//div[hasclass('oe_button_box')]/button[@name='action_view_picking']" position="attributes">
+                <attribute name="groups">stock.group_stock_user,kisah_manis.group_finance</attribute>
+            </xpath>
+            <!-- semua tombol yang mengubah pesanan hanya muncul untuk pengguna Purchase -->
+            <xpath expr="//header/button[@id='draft_confirm']" position="attributes">
+                <attribute name="groups">purchase.group_purchase_user</attribute>
+            </xpath>
+            <xpath expr="//header/button[@id='bid_confirm']" position="attributes">
+                <attribute name="groups">purchase.group_purchase_user</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='button_cancel']" position="attributes">
+                <attribute name="groups">purchase.group_purchase_user</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='button_done']" position="attributes">
+                <attribute name="groups">purchase.group_purchase_user</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='button_draft']" position="attributes">
+                <attribute name="groups">purchase.group_purchase_user</attribute>
+            </xpath>
+            <!-- angka [1] sampai [3] dipakai karena ada beberapa tombol bernama sama untuk status berbeda -->
+            <xpath expr="//header/button[@name='action_rfq_send'][1]" position="attributes">
+                <attribute name="groups">purchase.group_purchase_user</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_rfq_send'][2]" position="attributes">
+                <attribute name="groups">purchase.group_purchase_user</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_rfq_send'][3]" position="attributes">
+                <attribute name="groups">purchase.group_purchase_user</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_create_invoice'][1]" position="attributes">
+                <attribute name="groups">purchase.group_purchase_user</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_create_invoice'][2]" position="attributes">
+                <attribute name="groups">purchase.group_purchase_user</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- tombol Return pada penerimaan disembunyikan dari Finance -->
+    <record id="picking_form_finance" model="ir.ui.view">
+        <field name="name">stock.picking.form.km.finance</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='%(stock.act_stock_return_picking)d']" position="attributes">
+                <attribute name="groups">stock.group_stock_user</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

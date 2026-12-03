@@ -1,0 +1,49 @@
+<odoo>
+    <record id="users_tree" model="ir.ui.view"><field name="name">km.users.tree</field><field name="model">res.users</field>
+        <field name="arch" type="xml">
+            <tree string="Daftar Akun Pengguna" create="0" edit="0" delete="0">
+            <field name="name"/><field name="login"/><field name="km_division"/><field name="km_branch_ids" widget="many2many_tags"/><field name="active"/>
+            <button name="action_km_edit" type="object" string="Ubah Akun" icon="fa-pencil"/>
+        </tree></field></record>
+    <record id="users_form" model="ir.ui.view"><field name="name">km.users.form</field><field name="model">res.users</field>
+        <field name="arch" type="xml">
+            <form string="Akun Pengguna" create="0" edit="0" delete="0">
+            <header><button name="action_km_edit" type="object" string="Ubah Akun" class="oe_highlight"/></header>
+            <sheet><group><field name="name"/><field name="login"/><field name="km_division"/><field name="km_branch_ids" widget="many2many_tags"/><field name="groups_id" widget="many2many_tags"/><field name="active"/></group></sheet>
+        </form></field></record>
+    <record id="account_wizard_form" model="ir.ui.view"><field name="name">km.account.wizard.form</field><field name="model">km.account.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Formulir Akun Pengguna">
+            <div class="alert alert-info" role="status">Manajemen menetapkan kewenangan. Pengelola Sistem menerapkan peran dan cakupan gerai pada akun Odoo.</div>
+            <group><group><field name="user_id" invisible="1"/><field name="name"/><field name="login"/><field name="password" password="True" required="not user_id"/><field name="active_user"/></group>
+                <group><field name="role"/><field name="division" required="role in ['operations','head']"/><field name="branch_ids" widget="many2many_tags" options="{'no_create':True}"/></group></group>
+            <group><field name="policy" placeholder="Acuan penetapan kewenangan oleh Manajemen"/></group>
+            <footer><button name="action_save" type="object" string="Simpan Akun dan Akses" class="oe_highlight"/><button string="Batal" special="cancel"/></footer>
+        </form></field></record>
+    <record id="access_tree" model="ir.ui.view"><field name="name">km.access.tree</field><field name="model">ir.model.access</field>
+        <field name="arch" type="xml">
+            <tree string="Pengaturan Hak Akses" create="0" edit="0" delete="0">
+            <field name="group_id"/><field name="model_id"/><field name="perm_create" string="Buat"/><field name="perm_read" string="Baca"/><field name="perm_write" string="Ubah"/><field name="perm_unlink" string="Hapus"/>
+            <button name="action_km_edit" type="object" string="Ubah Izin" icon="fa-pencil"/>
+        </tree></field></record>
+    <record id="access_form" model="ir.ui.view"><field name="name">km.access.form</field><field name="model">ir.model.access</field>
+        <field name="arch" type="xml">
+            <form string="Pengaturan Hak Akses" create="0" edit="0" delete="0"><header><button name="action_km_edit" type="object" string="Ubah Izin" class="oe_highlight"/></header>
+            <sheet><div class="alert alert-info" role="status">Izin pada layar ini berlaku untuk model data master Kisah Manis. Hak efektif adalah gabungan semua grup pengguna, lalu dibatasi aturan gerai, divisi, dan status. Integrasi izin pada modul anggota lain belum tersedia.</div>
+                <group><field name="name"/><field name="group_id"/><field name="model_id"/><field name="perm_create" string="Buat"/><field name="perm_read" string="Baca"/><field name="perm_write" string="Ubah"/><field name="perm_unlink" string="Hapus"/><field name="km_policy"/></group>
+            </sheet></form></field></record>
+    <record id="access_wizard_form" model="ir.ui.view"><field name="name">km.access.wizard.form</field><field name="model">km.access.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Ubah Izin Data Master"><group><field name="access_id"/><field name="perm_create"/><field name="perm_read"/><field name="perm_write"/><field name="perm_unlink"/><field name="policy"/></group>
+            <footer><button name="action_save" type="object" string="Terapkan Izin" class="oe_highlight"/><button string="Batal" special="cancel"/></footer>
+        </form></field></record>
+    <record id="config_tree" model="ir.ui.view"><field name="name">km.config.tree</field><field name="model">km.config</field>
+        <field name="arch" type="xml">
+            <tree string="Konfigurasi Sistem" create="0" delete="0"><field name="name"/><field name="key"/><field name="value"/><field name="write_date"/></tree></field></record>
+    <record id="config_form" model="ir.ui.view"><field name="name">km.config.form</field><field name="model">km.config</field>
+        <field name="arch" type="xml">
+            <form string="Konfigurasi Sistem" create="0" delete="0"><sheet>
+            <div class="alert alert-info" role="status">Nilai yang disimpan digunakan pada petunjuk formulir stok awal. Konfigurasi deployment dan modul anggota lain tidak dikelola melalui layar ini.</div>
+            <group><field name="name" readonly="1"/><field name="key" readonly="1"/><field name="value"/><field name="write_uid" readonly="1"/><field name="write_date" readonly="1"/></group>
+        </sheet></form></field></record>
+</odoo>

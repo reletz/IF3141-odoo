@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Purchasing mendapat menu Replenishment -->
+    <record id="stock.menu_reordering_rules_replenish" model="ir.ui.menu">
+        <field name="groups_id" eval="[(4, ref('kisah_manis.group_purchasing'))]"/>
+    </record>
+    <!-- Finance mendapat menu Purchase -->
+    <record id="purchase.menu_purchase_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[(4, ref('kisah_manis.group_finance'))]"/>
+    </record>
+</odoo>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- noupdate="1": data dimuat sekali saat install dan tidak ditimpa saat upgrade -->
+<odoo noupdate="1">
+    <!-- data uji karangan untuk FR-05 dan FR-06, sengaja tanpa pesanan pembelian -->
+    <record id="supplier_gula_uji" model="res.partner">
+        <field name="name">CV Pemasok Gula Uji</field>
+        <field name="is_company" eval="True"/>
+        <field name="supplier_rank">1</field>
+        <field name="email">gula-uji@example.invalid</field>
+    </record>
+
+    <!-- bahan utama demo, aturan pemesanannya dibuat lewat layar pada skenario 5.1 -->
+    <record id="product_gula_uji" model="product.product">
+        <field name="name">Gula Uji</field>
+        <!-- product = barang yang stoknya dilacak -->
+        <field name="detailed_type">product</field>
+        <field name="uom_id" ref="uom.product_uom_kgm"/>
+        <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+        <field name="purchase_ok" eval="True"/>
+        <!-- route Buy: stok yang kurang dipenuhi dengan membeli -->
+        <field name="route_ids" eval="[(6, 0, [ref('purchase_stock.route_warehouse0_buy')])]"/>
+        <!-- (5,0,0) mengosongkan daftar pemasok lalu (0,0,...) menambah satu pemasok berwaktu tunggu 3 hari -->
+        <field name="seller_ids" eval="[(5, 0, 0), (0, 0, {
+            'partner_id': ref('supplier_gula_uji'), 'delay': 3, 'price': 0.0})]"/>
+    </record>
+
+    <!-- stok awal 3 kg di WH/Stock diisi seperti penyesuaian persediaan -->
+    <record id="quant_gula_uji" model="stock.quant">
+        <field name="product_id" ref="product_gula_uji"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity">3</field>
+    </record>
+    <!-- function menerapkan penyesuaian itu agar benar-benar menjadi stok -->
+    <function model="stock.quant" name="action_apply_inventory" eval="[[ref('quant_gula_uji')]]"/>
+
+    <!-- bahan tanpa pemasok untuk memunculkan peringatan pada skenario 5.6 -->
+    <record id="product_tanpa_pemasok" model="product.product">
+        <field name="name">Bahan Tanpa Pemasok Uji</field>
+        <field name="detailed_type">product</field>
+        <field name="uom_id" ref="uom.product_uom_kgm"/>
+        <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="route_ids" eval="[(6, 0, [ref('purchase_stock.route_warehouse0_buy')])]"/>
+    </record>
+
+    <!-- stoknya 0 dan minimumnya 5, jadi langsung muncul di Replenishment dengan usulan 10 -->
+    <record id="orderpoint_tanpa_pemasok" model="stock.warehouse.orderpoint">
+        <field name="product_id" ref="product_tanpa_pemasok"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="product_min_qty">5</field>
+        <field name="product_max_qty">10</field>
+        <field name="trigger">manual</field>
+    </record>
+</odoo>

@@ -1,0 +1,11 @@
+<odoo>
+  <!-- Potongan A memiliki menu akar; Potongan B membuat submenu miliknya sendiri. -->
+  <menuitem id="menu_b" name="Permintaan dan Penerimaan" parent="kisah_manis.menu_root" sequence="35"
+            groups="kisah_manis.group_operations,kisah_manis.group_keeper,kisah_manis.group_purchasing,kisah_manis.group_system"/>
+  <menuitem id="menu_requests" name="Permintaan Bahan" parent="menu_b" action="action_requests"
+            sequence="10" groups="kisah_manis.group_operations,kisah_manis.group_keeper,kisah_manis.group_purchasing,kisah_manis.group_system"/>
+  <menuitem id="menu_inspections" name="Penerimaan dan Pemeriksaan" parent="menu_b" action="action_inspections"
+            sequence="20" groups="kisah_manis.group_keeper,kisah_manis.group_purchasing,kisah_manis.group_system"/>
+  <menuitem id="menu_returns" name="Ketidaksesuaian dan Retur" parent="menu_b" action="action_returns"
+            sequence="30" groups="kisah_manis.group_keeper,kisah_manis.group_purchasing,kisah_manis.group_system"/>
+</odoo>

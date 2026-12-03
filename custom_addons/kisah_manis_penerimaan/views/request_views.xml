@@ -1,0 +1,53 @@
+<odoo>
+  <record id="view_request_tree" model="ir.ui.view">
+    <field name="name">km.material.request.tree</field><field name="model">km.material.request</field>
+    <field name="arch" type="xml">
+      <tree string="Permintaan Bahan">
+      <field name="name"/><field name="branch_id"/><field name="requester_id"/>
+      <field name="request_type"/><field name="required_at"/><field name="state"/>
+      <field name="fulfillment_state"/>
+    </tree></field>
+  </record>
+  <record id="view_request_form" model="ir.ui.view">
+    <field name="name">km.material.request.form</field><field name="model">km.material.request</field>
+    <field name="arch" type="xml">
+      <form string="Permintaan Bahan">
+      <header>
+        <button name="action_submit" type="object" string="Ajukan Permintaan" class="btn-primary" invisible="state != 'draft'"/>
+        <button name="action_cancel" type="object" string="Batalkan" invisible="state != 'draft' and state != 'submitted'"/>
+        <button name="action_reset_draft" type="object" string="Kembali ke Draf" invisible="state != 'cancel'"/>
+        <field name="state" widget="statusbar" statusbar_visible="draft,submitted,cancel"/>
+      </header>
+      <sheet>
+        <h1><field name="name" readonly="1"/></h1>
+        <group><group>
+          <field name="branch_id" readonly="state != 'draft'"/>
+          <field name="request_type" readonly="state != 'draft'"/>
+          <field name="destination_id" domain="[('branch_id','=',branch_id),('kind','=','operational')]" invisible="request_type != 'operational'" required="request_type == 'operational'" readonly="state != 'draft'"/>
+        </group><group>
+          <field name="requester_id" readonly="state != 'draft'"/>
+          <field name="required_at" readonly="state != 'draft'"/>
+          <field name="fulfillment_state" readonly="1"/>
+        </group></group>
+        <notebook>
+          <page string="Rincian Bahan">
+            <field name="line_ids" readonly="state != 'draft'">
+              <tree editable="bottom"><field name="ingredient_id" domain="[('branch_id','=',parent.branch_id),('state','=','validated')]"/>
+                <field name="quantity"/><field name="uom_id" readonly="1"/>
+              </tree>
+            </field>
+          </page>
+          <page string="Pemenuhan dan Referensi">
+            <group><field name="purchase_order_ids" widget="many2many_tags" invisible="request_type != 'procurement'" groups="kisah_manis.group_purchasing,kisah_manis.group_system"/>
+              <field name="picking_ids" widget="many2many_tags" invisible="request_type != 'operational'" groups="kisah_manis.group_keeper,kisah_manis.group_system"/>
+            </group>
+          </page>
+          <page string="Keterangan"><field name="note"/></page>
+        </notebook>
+      </sheet><div class="oe_chatter"><field name="message_follower_ids"/><field name="activity_ids"/><field name="message_ids"/></div>
+    </form></field>
+  </record>
+  <record id="action_requests" model="ir.actions.act_window">
+    <field name="name">Permintaan Bahan</field><field name="res_model">km.material.request</field><field name="view_mode">tree,form</field>
+  </record>
+</odoo>

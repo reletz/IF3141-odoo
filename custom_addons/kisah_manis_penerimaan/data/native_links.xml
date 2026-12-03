@@ -1,0 +1,10 @@
+<odoo>
+  <!-- Pemetaan tidak menimpa referensi yang sudah diisi pada database lama. -->
+  <function model="km.branch" name="_seed_native_links">
+    <value eval="[
+      ('ingredient_milk_sunda', 'product_id', 'kisah_manis_penerimaan.product_milk_native'),
+      ('supplier_dairy_farm', 'partner_id', 'kisah_manis_penerimaan.partner_dairy_native'),
+      ('supply_dairy_milk', 'supplierinfo_id', 'kisah_manis_penerimaan.supplierinfo_dairy_native'),
+    ]"/>
+  </function>
+</odoo>

@@ -1,0 +1,11 @@
+<odoo noupdate="1">
+    <record id="user_finance" model="res.users">
+        <field name="name">Finance Sunda</field>
+        <field name="login">km_finance</field>
+        <field name="km_managed" eval="True"/>
+        <field name="km_branch_ids" eval="[Command.set([ref('branch_sunda')])]"/>
+        <field name="groups_id" eval="[Command.set([ref('group_finance')])]"/>
+        <field name="tz">Asia/Jakarta</field>
+        <field name="km_policy">Finance demo membaca pesanan pembelian dan penerimaan Gerai Sunda.</field>
+    </record>
+</odoo>

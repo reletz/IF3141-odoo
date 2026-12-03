@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- record rule = saringan baris data yang boleh dibaca atau diubah (FR-06, Finance hanya baca) -->
+<!-- domain kosong [] artinya pengguna selain Finance tidak ikut dibatasi -->
+<odoo>
+    <!-- bagian 1: Finance hanya membaca dokumen di gudang gerai milik akunnya -->
+    <record id="finance_scope_purchase_order" model="ir.rule">
+        <field name="name">KM Finance: pesanan pada gerai</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="domain_force">[('picking_type_id.warehouse_id', 'in', user.sudo().km_branch_ids.stock_warehouse_id.ids)] if user.has_group('kisah_manis.group_finance') else []</field>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="finance_scope_purchase_order_line" model="ir.rule">
+        <field name="name">KM Finance: rincian pesanan pada gerai</field>
+        <field name="model_id" ref="purchase.model_purchase_order_line"/>
+        <field name="domain_force">[('order_id.picking_type_id.warehouse_id', 'in', user.sudo().km_branch_ids.stock_warehouse_id.ids)] if user.has_group('kisah_manis.group_finance') else []</field>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <!-- penerimaan = transfer masuk (incoming) yang berasal dari pesanan pembelian -->
+    <record id="finance_scope_picking" model="ir.rule">
+        <field name="name">KM Finance: penerimaan pembelian pada gerai</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="domain_force">[('picking_type_id.code', '=', 'incoming'), ('picking_type_id.warehouse_id', 'in', user.sudo().km_branch_ids.stock_warehouse_id.ids), ('move_ids.purchase_line_id', '!=', False)] if user.has_group('kisah_manis.group_finance') else []</field>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="finance_scope_move" model="ir.rule">
+        <field name="name">KM Finance: baris penerimaan pada gerai</field>
+        <field name="model_id" ref="stock.model_stock_move"/>
+        <field name="domain_force">[('purchase_line_id.order_id.picking_type_id.warehouse_id', 'in', user.sudo().km_branch_ids.stock_warehouse_id.ids)] if user.has_group('kisah_manis.group_finance') else []</field>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="finance_scope_move_line" model="ir.rule">
+        <field name="name">KM Finance: rincian operasi penerimaan pada gerai</field>
+        <field name="model_id" ref="stock.model_stock_move_line"/>
+        <field name="domain_force">[('move_id.purchase_line_id.order_id.picking_type_id.warehouse_id', 'in', user.sudo().km_branch_ids.stock_warehouse_id.ids)] if user.has_group('kisah_manis.group_finance') else []</field>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- bagian 2: id = False tidak cocok dengan data apa pun, jadi tulis, buat, dan hapus selalu ditolak -->
+    <record id="finance_no_change_purchase_order" model="ir.rule">
+        <field name="name">KM Finance: pesanan tidak dapat diubah</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="domain_force">[('id', '=', False)] if user.has_group('kisah_manis.group_finance') else []</field>
+        <!-- perm_read False: aturan larangan ini tidak mengganggu hak baca -->
+        <field name="perm_read" eval="False"/>
+    </record>
+    <record id="finance_no_change_purchase_order_line" model="ir.rule">
+        <field name="name">KM Finance: rincian pesanan tidak dapat diubah</field>
+        <field name="model_id" ref="purchase.model_purchase_order_line"/>
+        <field name="domain_force">[('id', '=', False)] if user.has_group('kisah_manis.group_finance') else []</field>
+        <field name="perm_read" eval="False"/>
+    </record>
+    <record id="finance_no_change_picking" model="ir.rule">
+        <field name="name">KM Finance: penerimaan tidak dapat diubah</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="domain_force">[('id', '=', False)] if user.has_group('kisah_manis.group_finance') else []</field>
+        <field name="perm_read" eval="False"/>
+    </record>
+    <record id="finance_no_change_move" model="ir.rule">
+        <field name="name">KM Finance: baris penerimaan tidak dapat diubah</field>
+        <field name="model_id" ref="stock.model_stock_move"/>
+        <field name="domain_force">[('id', '=', False)] if user.has_group('kisah_manis.group_finance') else []</field>
+        <field name="perm_read" eval="False"/>
+    </record>
+    <record id="finance_no_change_move_line" model="ir.rule">
+        <field name="name">KM Finance: rincian operasi tidak dapat diubah</field>
+        <field name="model_id" ref="stock.model_stock_move_line"/>
+        <field name="domain_force">[('id', '=', False)] if user.has_group('kisah_manis.group_finance') else []</field>
+        <field name="perm_read" eval="False"/>
+    </record>
+
+    <!-- bagian 3: formulir pesanan perlu mengenal model jurnal, tapi isinya dikosongkan untuk Finance -->
+    <record id="finance_no_account_move" model="ir.rule">
+        <field name="name">KM Finance: tanpa data jurnal</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="domain_force">[('id', '=', False)] if user.has_group('kisah_manis.group_finance') else []</field>
+    </record>
+    <record id="finance_no_account_move_line" model="ir.rule">
+        <field name="name">KM Finance: tanpa data baris jurnal</field>
+        <field name="model_id" ref="account.model_account_move_line"/>
+        <field name="domain_force">[('id', '=', False)] if user.has_group('kisah_manis.group_finance') else []</field>
+    </record>
+</odoo>

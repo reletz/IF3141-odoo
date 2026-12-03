@@ -1,0 +1,15 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_orderpoint_purchasing,orderpoint purchasing,stock.model_stock_warehouse_orderpoint,kisah_manis.group_purchasing,1,1,1,1
+access_replenishment_info_purchasing,replenishment info purchasing,stock.model_stock_replenishment_info,kisah_manis.group_purchasing,1,1,1,0
+access_finance_purchase_order,finance purchase.order,purchase.model_purchase_order,kisah_manis.group_finance,1,0,0,0
+access_finance_purchase_order_line,finance purchase.order.line,purchase.model_purchase_order_line,kisah_manis.group_finance,1,0,0,0
+access_finance_picking,finance stock.picking,stock.model_stock_picking,kisah_manis.group_finance,1,0,0,0
+access_finance_picking_type,finance stock.picking.type,stock.model_stock_picking_type,kisah_manis.group_finance,1,0,0,0
+access_finance_move,finance stock.move,stock.model_stock_move,kisah_manis.group_finance,1,0,0,0
+access_finance_move_line,finance stock.move.line,stock.model_stock_move_line,kisah_manis.group_finance,1,0,0,0
+access_finance_location,finance stock.location,stock.model_stock_location,kisah_manis.group_finance,1,0,0,0
+access_finance_warehouse,finance stock.warehouse,stock.model_stock_warehouse,kisah_manis.group_finance,1,0,0,0
+access_finance_account_move,finance account.move,account.model_account_move,kisah_manis.group_finance,1,0,0,0
+access_finance_account_move_line,finance account.move.line,account.model_account_move_line,kisah_manis.group_finance,1,0,0,0
+access_finance_account_tax,finance account.tax,account.model_account_tax,kisah_manis.group_finance,1,0,0,0
+access_finance_fiscal_position,finance account.fiscal.position,account.model_account_fiscal_position,kisah_manis.group_finance,1,0,0,0

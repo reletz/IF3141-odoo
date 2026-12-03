@@ -1,0 +1,10 @@
+<odoo>
+  <!-- Pemasok produk tersedia sejak modul dipasang, tanpa harus menjalankan seed PO. -->
+  <record id="supplierinfo_dairy_native" model="product.supplierinfo">
+    <field name="partner_id" ref="partner_dairy_native"/>
+    <field name="product_tmpl_id" search="[('name', '=', 'Susu UHT (Purchase 1 L)')]"/>
+    <field name="product_id" ref="product_milk_native"/>
+    <field name="delay">2</field>
+    <field name="price">18000.0</field>
+  </record>
+</odoo>

@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <function model="km.branch" name="_seed_native_links">
+    <value eval="[
+      ('branch_sunda', 'stock_warehouse_id', 'stock.warehouse0'),
+      ('warehouse_sunda', 'stock_location_id', 'stock.stock_location_stock'),
+    ]" />
+  </function>
+</odoo>

@@ -1,0 +1,48 @@
+<odoo>
+  <record id="view_inspection_tree" model="ir.ui.view">
+    <field name="name">km.receipt.inspection.tree</field><field name="model">km.receipt.inspection</field>
+    <field name="arch" type="xml">
+      <tree>
+      <field name="name"/><field name="branch_id"/><field name="purchase_id"/><field name="picking_id"/>
+      <field name="inspector_id"/><field name="inspection_date"/><field name="state"/>
+    </tree></field>
+  </record>
+  <record id="view_inspection_form" model="ir.ui.view">
+    <field name="name">km.receipt.inspection.form</field><field name="model">km.receipt.inspection</field>
+    <field name="arch" type="xml">
+      <form string="Pemeriksaan Penerimaan">
+      <header>
+        <button name="action_check" type="object" string="Selesaikan Pemeriksaan" class="btn-primary" invisible="state != 'draft'"/>
+        <button name="action_open_picking" type="object" string="Buka Penerimaan Odoo" invisible="not picking_id"/>
+        <button name="action_finalize" type="object" string="Konfirmasi Setelah Done" class="btn-primary" invisible="state != 'checked'"/>
+        <field name="state" widget="statusbar" statusbar_visible="draft,checked,validated"/>
+      </header>
+      <sheet><h1><field name="name" readonly="1"/></h1><group><group>
+        <field name="branch_id" readonly="state != 'draft'"/>
+        <field name="purchase_id" domain="[('state','in',['purchase','done'])]" readonly="state != 'draft'"/>
+        <field name="picking_id" readonly="state != 'draft'"/>
+      </group><group><field name="inspector_id" readonly="state != 'draft'"/>
+        <field name="inspection_date" readonly="state != 'draft'"/>
+      </group></group>
+      <notebook><page string="Hasil Pemeriksaan">
+        <field name="line_ids" readonly="state != 'draft'">
+          <tree editable="bottom">
+            <field name="purchase_line_id" domain="[('order_id','=',parent.purchase_id)]"/>
+            <field name="product_id" readonly="1"/><field name="received_qty"/>
+            <field name="accepted_qty"/><field name="rejected_qty"/>
+            <field name="discrepancy_note"/>
+          </tree>
+        </field></page>
+        <page string="Koordinasi Pemasok"><field name="note"/></page>
+        <page string="Retur"><field name="return_ids" readonly="1"><tree>
+          <field name="name"/><field name="product_id"/><field name="returned_qty"/><field name="state"/>
+        </tree></field></page>
+      </notebook></sheet>
+      <div class="oe_chatter"><field name="message_follower_ids"/><field name="activity_ids"/><field name="message_ids"/></div>
+    </form></field>
+  </record>
+  <record id="action_inspections" model="ir.actions.act_window">
+    <field name="name">Penerimaan dan Pemeriksaan</field>
+    <field name="res_model">km.receipt.inspection</field><field name="view_mode">tree,form</field>
+  </record>
+</odoo>

@@ -1,0 +1,1 @@
+<odoo noupdate="1"><record id="config_opening" model="km.config"><field name="name">Petunjuk Pencatatan Stok Awal</field><field name="key">opening_instruction</field><field name="value">Pilih bahan tervalidasi dan lokasi sesuai kewenangan. Isi jumlah aktual beserta satuannya. Draf tidak menambah saldo persediaan.</field></record></odoo>

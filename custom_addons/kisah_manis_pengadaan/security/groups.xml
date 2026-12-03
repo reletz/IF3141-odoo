@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- implied_ids: akun berperan Purchasing otomatis ikut mendapat hak Odoo di bawah ini -->
+    <record id="kisah_manis.group_purchasing" model="res.groups">
+        <!-- Purchase Administrator agar bisa mengubah pemasok di produk, Inventory cukup pengguna biasa -->
+        <field name="implied_ids" eval="[(4, ref('purchase.group_purchase_manager')), (4, ref('stock.group_stock_user'))]"/>
+    </record>
+</odoo>

@@ -1,0 +1,9 @@
+<odoo>
+  <!-- Grup dibuat oleh Potongan A; hanya melengkapi hak native Inventory/Purchase. -->
+  <record id="kisah_manis.group_keeper" model="res.groups">
+    <field name="implied_ids" eval="[(4, ref('stock.group_stock_user'))]"/>
+  </record>
+  <record id="kisah_manis.group_purchasing" model="res.groups">
+    <field name="implied_ids" eval="[(4, ref('purchase.group_purchase_user')), (4, ref('stock.group_stock_user'))]"/>
+  </record>
+</odoo>
