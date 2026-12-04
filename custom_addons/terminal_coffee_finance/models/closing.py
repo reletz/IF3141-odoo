@@ -118,10 +118,14 @@ class TerminalCoffeeClosing(models.Model):
             if {"name", "date_from", "date_to", "outlet_id", "company_id"} & set(vals):
                 if not self.env.user.has_group(ACCT) or any(rec.state not in ("draft", "revision") for rec in self):
                     raise AccessError(_("Periode hanya dapat diubah Accounting saat penyusunan atau revisi."))
-            if "review_note" in vals and not self.env.user.has_group(SUPPORT):
-                raise AccessError(_("Catatan pemeriksaan diisi Business Support."))
-            if "decision_note" in vals and not self.env.user.has_group(CEO):
-                raise AccessError(_("Catatan keputusan diisi CEO."))
+            if "review_note" in vals and (
+                not self.env.user.has_group(SUPPORT) or any(rec.state != "review" for rec in self)
+            ):
+                raise AccessError(_("Catatan pemeriksaan hanya dapat diisi Business Support saat tahap pemeriksaan."))
+            if "decision_note" in vals and (
+                not self.env.user.has_group(CEO) or any(rec.state != "ceo" for rec in self)
+            ):
+                raise AccessError(_("Catatan keputusan hanya dapat diisi CEO saat tahap keputusan CEO."))
         return super().write(vals)
 
     @api.model_create_multi
