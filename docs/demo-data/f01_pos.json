@@ -1,0 +1,18 @@
+{
+  "transactions": [
+    {"transaction_id": "DU-20261201-001", "date": "2026-12-01", "outlet_code": "DU", "amount": 500000, "payment_method": "cash"},
+    {"transaction_id": "DU-20261201-002", "date": "2026-12-01", "outlet_code": "DU", "amount": 500000, "payment_method": "cash"},
+    {"transaction_id": "DU-20261201-003", "date": "2026-12-01", "outlet_code": "DU", "amount": 500000, "payment_method": "cash"},
+    {"transaction_id": "DU-20261201-004", "date": "2026-12-01", "outlet_code": "DU", "amount": 500000, "payment_method": "cash"},
+    {"transaction_id": "DU-20261201-005", "date": "2026-12-01", "outlet_code": "DU", "amount": 500000, "payment_method": "qris"},
+    {"transaction_id": "DU-20261201-006", "date": "2026-12-01", "outlet_code": "DU", "amount": 500000, "payment_method": "qris"},
+    {"transaction_id": "DU-20261201-007", "date": "2026-12-01", "outlet_code": "DU", "amount": 500000, "payment_method": "card"},
+    {"transaction_id": "DU-20261201-008", "date": "2026-12-01", "outlet_code": "DU", "amount": 500000, "payment_method": "card"},
+    {"transaction_id": "DU-20261201-009", "date": "2026-12-01", "outlet_code": "DU", "amount": 500000, "payment_method": "transfer"},
+    {"transaction_id": "DU-20261201-010", "date": "2026-12-01", "outlet_code": "DU", "amount": 500000, "payment_method": "transfer"},
+    {"transaction_id": "MK-20261201-001", "date": "2026-12-01", "outlet_code": "MAKMUR", "amount": 900000, "payment_method": "cash"},
+    {"transaction_id": "MK-20261201-002", "date": "2026-12-01", "outlet_code": "MAKMUR", "amount": 1500000, "payment_method": "qris"},
+    {"transaction_id": "DU-20261202-001", "date": "2026-12-02", "outlet_code": "DU", "amount": 500000, "payment_method": "cash"},
+    {"transaction_id": "DU-20261202-002", "date": "2026-12-02", "outlet_code": "DU", "amount": 1000000, "payment_method": "qris"}
+  ]
+}
