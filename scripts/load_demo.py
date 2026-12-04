@@ -37,7 +37,7 @@ def load_terminal_coffee_demo(env, password):
     identities = env["ir.model.data"].search([
         ("module", "=", MODULE),
         ("model", "=", "res.users"),
-        ("name", "=like", "demo_shared_user_%"),
+        ("name", "=like", "demo_%_user_%"),
     ])
     users = env["res.users"].browse(identities.mapped("res_id")).exists()
     users.write({"password": password})
