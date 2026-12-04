@@ -1,7 +1,7 @@
 {
     "name": "Terminal Coffee Operations",
     "summary": "Odoo native untuk keuangan dan pengadaan; rekonsiliasi serta persetujuan khusus Terminal Coffee",
-    "version": "17.0.4.1.0",
+    "version": "17.0.4.2.0",
     "author": "IF3141 K01 G01",
     "license": "LGPL-3",
     "category": "Accounting",
@@ -25,6 +25,7 @@
         "demo/00_shared.xml",
         "demo/02_reconciliation.xml",
         "demo/08_access.xml",
+        "demo/04_cost_analysis.xml",
     ],
 }
 
