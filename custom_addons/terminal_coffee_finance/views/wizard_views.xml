@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="pos_import_form" model="ir.ui.view">
+    <field name="name">terminal.coffee.pos.import.form</field>
+    <field name="model">terminal.coffee.pos.import</field>
+    <field name="arch" type="xml">
+      <form string="Pemetaan Rekap POS">
+        <field name="company_id" invisible="1"/>
+        <sheet>
+          <div class="oe_title">
+            <h1>Impor Rekap POS Eksternal</h1>
+            <p class="text-muted">Unggah rekap harian untuk membuat jurnal draf Odoo. Accounting memeriksa sebelum posting.</p>
+          </div>
+          <group>
+            <group string="Sumber Penjualan">
+              <field name="company_id" groups="base.group_multi_company"/>
+              <field name="outlet_id"/>
+              <field name="file_name" invisible="1"/>
+              <field name="file_data" filename="file_name"/>
+            </group>
+            <group string="Pemetaan ke Akuntansi Odoo">
+              <field name="journal_id"/>
+              <field name="sales_account_id"/>
+              <field name="cash_account_id"/>
+              <field name="bank_account_id"/>
+            </group>
+          </group>
+          <field name="result_note" invisible="not result_note"/>
+          <button name="action_import" type="object" string="Buat Jurnal Draf" class="btn-primary"/>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="action_pos_import" model="ir.actions.act_window">
+    <field name="name">Impor Rekap POS</field>
+    <field name="res_model">terminal.coffee.pos.import</field>
+    <field name="view_mode">form</field>
+    <field name="target">current</field>
+  </record>
+  <record id="ledger_form" model="ir.ui.view">
+    <field name="name">terminal.coffee.ledger.form</field>
+    <field name="model">terminal.coffee.ledger</field>
+    <field name="arch" type="xml">
+      <form string="Buku Besar" class="tc_ledger">
+        <field name="company_id" invisible="1"/>
+        <sheet>
+          <field name="currency_id" invisible="1"/>
+          <div class="oe_title">
+            <h1>Buku Besar</h1>
+            <p class="text-muted">Saldo dan mutasi dari journal items Odoo yang sudah diposting.</p>
+          </div>
+          <group>
+            <group>
+              <field name="company_id" groups="base.group_multi_company"/>
+              <field name="account_id"/>
+            </group>
+            <group>
+              <field name="date_from"/>
+              <field name="date_to"/>
+            </group>
+          </group>
+          <button name="action_show" string="Tampilkan Mutasi" type="object" class="btn-primary mb-3"/>
+          <div class="tc_totals">
+            <div class="tc_total">
+              <span>Saldo Awal</span>
+              <field name="opening_balance"/>
+            </div>
+            <div class="tc_total">
+              <span>Saldo Akhir</span>
+              <field name="closing_balance"/>
+            </div>
+          </div>
+          <field name="line_ids" class="mt-4">
+            <tree create="false" edit="false" delete="false">
+              <field name="currency_id" column_invisible="True"/>
+              <field name="date" width="110px"/>
+              <field name="reference" width="150px"/>
+              <field name="label" width="220px"/>
+              <field name="debit" sum="Total Debit" width="150px"/>
+              <field name="credit" sum="Total Kredit" width="150px"/>
+              <field name="balance" width="160px"/>
+              <button name="action_open_source" string="Jurnal Sumber" type="object" icon="fa-external-link"/>
+            </tree>
+          </field>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="action_ledger" model="ir.actions.act_window">
+    <field name="name">Buku Besar</field>
+    <field name="res_model">terminal.coffee.ledger</field>
+    <field name="view_mode">form</field>
+  </record>
+</odoo>

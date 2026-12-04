@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+  <function model="terminal.coffee.outlet" name="_check_demo_database"/>
+
+  <record id="demo_shared_user_captain_du" model="res.users">
+    <field name="name">Captain DU (Demo)</field>
+    <field name="login">captain.du.demo</field>
+    <field name="company_id" ref="base.main_company"/>
+    <field name="company_ids" eval="[Command.set([ref('base.main_company')])]"/>
+    <field name="groups_id" eval="[Command.set([ref('group_reconciliation_captain')])]"/>
+    <field name="tc_outlet_ids" model="terminal.coffee.outlet"
+           search="[('company_id', '=', ref('base.main_company')), ('code', '=', 'DU')]"/>
+  </record>
+
+  <record id="demo_shared_user_captain_makmur" model="res.users">
+    <field name="name">Captain Makmur (Demo)</field>
+    <field name="login">captain.makmur.demo</field>
+    <field name="company_id" ref="base.main_company"/>
+    <field name="company_ids" eval="[Command.set([ref('base.main_company')])]"/>
+    <field name="groups_id" eval="[Command.set([ref('group_reconciliation_captain')])]"/>
+    <field name="tc_outlet_ids" model="terminal.coffee.outlet"
+           search="[('company_id', '=', ref('base.main_company')), ('code', '=', 'MAKMUR')]"/>
+  </record>
+
+  <record id="demo_shared_user_accounting" model="res.users">
+    <field name="name">Accounting (Demo)</field>
+    <field name="login">accounting.demo</field>
+    <field name="company_id" ref="base.main_company"/>
+    <field name="company_ids" eval="[Command.set([ref('base.main_company')])]"/>
+    <field name="groups_id" eval="[Command.set([ref('group_reconciliation_accounting')])]"/>
+  </record>
+
+  <record id="demo_shared_user_finance" model="res.users">
+    <field name="name">Finance (Demo)</field>
+    <field name="login">finance.demo</field>
+    <field name="company_id" ref="base.main_company"/>
+    <field name="company_ids" eval="[Command.set([ref('base.main_company')])]"/>
+    <field name="groups_id" eval="[Command.set([ref('group_finance')])]"/>
+  </record>
+
+  <record id="demo_shared_user_cost_control" model="res.users">
+    <field name="name">Cost Control (Demo)</field>
+    <field name="login">cost.demo</field>
+    <field name="company_id" ref="base.main_company"/>
+    <field name="company_ids" eval="[Command.set([ref('base.main_company')])]"/>
+    <field name="groups_id" eval="[Command.set([ref('group_cost_control')])]"/>
+  </record>
+
+  <record id="demo_shared_user_business_support" model="res.users">
+    <field name="name">Business Support (Demo)</field>
+    <field name="login">support.demo</field>
+    <field name="company_id" ref="base.main_company"/>
+    <field name="company_ids" eval="[Command.set([ref('base.main_company')])]"/>
+    <field name="groups_id" eval="[Command.set([ref('group_business_support')])]"/>
+  </record>
+
+  <record id="demo_shared_user_ceo" model="res.users">
+    <field name="name">CEO (Demo)</field>
+    <field name="login">ceo.demo</field>
+    <field name="company_id" ref="base.main_company"/>
+    <field name="company_ids" eval="[Command.set([ref('base.main_company')])]"/>
+    <field name="groups_id" eval="[Command.set([ref('group_ceo')])]"/>
+  </record>
+
+  <record id="demo_shared_user_developer" model="res.users">
+    <field name="name">System Developer (Demo)</field>
+    <field name="login">developer.demo</field>
+    <field name="company_id" ref="base.main_company"/>
+    <field name="company_ids" eval="[Command.set([ref('base.main_company')])]"/>
+    <field name="groups_id" eval="[Command.set([ref('group_developer')])]"/>
+  </record>
+
+  <record id="demo_shared_account_cash_du" model="account.account">
+    <field name="company_id" ref="base.main_company"/>
+    <field name="code">TCDEMO001</field>
+    <field name="name">Kas DU (Demo)</field>
+    <field name="account_type">asset_cash</field>
+  </record>
+
+  <record id="demo_shared_account_cash_makmur" model="account.account">
+    <field name="company_id" ref="base.main_company"/>
+    <field name="code">TCDEMO002</field>
+    <field name="name">Kas Makmur (Demo)</field>
+    <field name="account_type">asset_cash</field>
+  </record>
+
+  <record id="demo_shared_account_bank" model="account.account">
+    <field name="company_id" ref="base.main_company"/>
+    <field name="code">TCDEMO003</field>
+    <field name="name">Bank Penerimaan (Demo)</field>
+    <field name="account_type">asset_cash</field>
+  </record>
+
+  <record id="demo_shared_account_income" model="account.account">
+    <field name="company_id" ref="base.main_company"/>
+    <field name="code">TCDEMO004</field>
+    <field name="name">Pendapatan POS (Demo)</field>
+    <field name="account_type">income</field>
+  </record>
+
+  <function model="terminal.coffee.outlet" name="_set_demo_pos_accounts"
+            eval="[ref('demo_shared_account_cash_du'), ref('demo_shared_account_cash_makmur'),
+                   ref('demo_shared_account_bank'), ref('demo_shared_account_income')]"/>
+</odoo>

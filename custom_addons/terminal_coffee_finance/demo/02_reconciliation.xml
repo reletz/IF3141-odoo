@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+  <record id="demo_f02_pos_du" model="account.move">
+    <field name="company_id" ref="base.main_company"/>
+    <field name="move_type">entry</field>
+    <field name="date">2026-11-14</field>
+    <field name="journal_id" model="account.journal"
+           search="[('company_id', '=', ref('base.main_company')), ('code', '=', 'TCPOS'), ('type', '=', 'general')]"/>
+    <field name="tc_outlet_id" model="terminal.coffee.outlet"
+           search="[('company_id', '=', ref('base.main_company')), ('code', '=', 'DU')]"/>
+    <field name="ref">DEMO-F02-DU-001</field>
+    <field name="tc_pos_reference">DU/DEMO-F02-DU-001</field>
+    <field name="line_ids" eval="[
+        Command.create({'name': 'Kas POS DU', 'account_id': ref('demo_shared_account_cash_du'), 'debit': 900000}),
+        Command.create({'name': 'Nontunai POS DU', 'account_id': ref('demo_shared_account_bank'), 'debit': 1500000}),
+        Command.create({'name': 'Penjualan POS DU', 'account_id': ref('demo_shared_account_income'), 'credit': 2400000}),
+    ]"/>
+  </record>
+  <function model="account.move" name="action_post" eval="[[ref('demo_f02_pos_du')]]"/>
+
+  <record id="demo_f02_recap_du" model="terminal.coffee.reconciliation">
+    <field name="date">2026-11-14</field>
+    <field name="outlet_id" model="terminal.coffee.outlet"
+           search="[('company_id', '=', ref('base.main_company')), ('code', '=', 'DU')]"/>
+    <field name="is_sample" eval="True"/>
+    <field name="cash_amount" eval="900000"/>
+    <field name="cash_note">Kas aktual pada akhir hari.</field>
+    <field name="pos_move_id" ref="demo_f02_pos_du"/>
+    <field name="pos_sales_amount" eval="2400000"/>
+    <field name="pos_reference">DU/DEMO-F02-DU-001</field>
+  </record>
+  <record id="demo_f02_qris_du" model="terminal.coffee.payment">
+    <field name="reconciliation_id" ref="demo_f02_recap_du"/>
+    <field name="method">qris</field>
+    <field name="reference">DEMO-F02-QRIS-DU</field>
+    <field name="amount" eval="1475000"/>
+  </record>
+</odoo>

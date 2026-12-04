@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="terminal_coffee_finance.DashboardScorecard"
+       t-inherit="spreadsheet.o-spreadsheet-ScorecardChart" t-inherit-mode="extension" owl="1">
+        <xpath expr="//canvas" position="attributes">
+            <attribute name="t-att-class">{'tc_scorecard_canvas': env.isDashboard()}</attribute>
+            <attribute name="t-att-aria-hidden">env.isDashboard() ? 'true' : undefined</attribute>
+        </xpath>
+        <xpath expr="//canvas" position="after">
+            <div t-if="env.isDashboard()" class="tc_dashboard_scorecard"
+                 t-att-style="'background-color: ' + (runtime.background || '#f8f9fa')">
+                <div class="tc_dashboard_scorecard_title" t-esc="runtime.title"/>
+                <div class="tc_dashboard_scorecard_value" t-esc="runtime.keyValue"/>
+                <div class="tc_dashboard_scorecard_comparison">
+                    <span t-if="runtime.baselineDisplay" class="tc_dashboard_scorecard_baseline"
+                          t-att-style="'color: ' + (runtime.baselineColor || '#647067')">
+                        <i t-if="runtime.baselineArrow === 'up'" class="fa fa-arrow-up" aria-hidden="true"/>
+                        <i t-if="runtime.baselineArrow === 'down'" class="fa fa-arrow-down" aria-hidden="true"/>
+                        <t t-esc="runtime.baselineDisplay"/>
+                    </span>
+                    <span t-if="runtime.baselineDescr" t-esc="runtime.baselineDescr"/>
+                </div>
+            </div>
+        </xpath>
+    </t>
+</templates>
+

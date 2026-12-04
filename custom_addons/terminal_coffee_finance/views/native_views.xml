@@ -1,0 +1,120 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="reconciliation_view_kanban" model="ir.ui.view">
+    <field name="name">terminal.coffee.reconciliation.kanban</field>
+    <field name="model">terminal.coffee.reconciliation</field>
+    <field name="arch" type="xml">
+      <kanban default_group_by="state" records_draggable="false" group_create="false" quick_create="false" create="false" class="tc_board">
+        <field name="name"/>
+        <field name="date"/>
+        <field name="outlet_id"/>
+        <field name="state"/>
+        <field name="currency_id"/>
+        <field name="difference_amount"/>
+        <field name="pos_sales_amount"/>
+        <field name="pos_source_status"/>
+        <field name="has_difference"/>
+        <templates>
+          <t t-name="kanban-box">
+            <div class="oe_kanban_global_click tc_recon_card">
+              <div class="tc_card_kicker">
+                <field name="outlet_id"/>
+              </div>
+              <strong>
+                <field name="name"/>
+              </strong>
+              <div class="text-muted mt-1">
+                <field name="date"/>
+              </div>
+              <t t-if="record.pos_source_status.raw_value === 'ready'">
+                <div class="mt-3">Penjualan POS <strong class="float-end">
+                    <field name="pos_sales_amount" widget="monetary"/>
+                  </strong>
+                </div>
+                <div t-att-class="record.has_difference.raw_value ? 'mt-2 text-danger' : 'mt-2 text-success'">Selisih <strong class="float-end">
+                    <field name="difference_amount" widget="monetary"/>
+                  </strong>
+                </div>
+              </t>
+              <div t-else="" class="mt-3 text-muted">Menunggu sumber POS</div>
+            </div>
+          </t>
+        </templates>
+      </kanban>
+    </field>
+  </record>
+  <record id="action_reconciliation_kanban" model="ir.actions.act_window.view">
+    <field name="sequence">0</field>
+    <field name="view_mode">kanban</field>
+    <field name="view_id" ref="reconciliation_view_kanban"/>
+    <field name="act_window_id" ref="action_reconciliation"/>
+  </record>
+  <record id="account_move_form_terminal_coffee" model="ir.ui.view">
+    <field name="name">account.move.terminal.coffee</field>
+    <field name="model">account.move</field>
+    <field name="inherit_id" ref="account.view_move_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='journal_div']" position="after">
+        <field name="tc_outlet_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+        <field name="tc_pos_reference" readonly="1" invisible="move_type != 'entry' or not tc_pos_reference"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="account_move_line_search_terminal_coffee" model="ir.ui.view">
+    <field name="name">account.move.line.outlet.search</field>
+    <field name="model">account.move.line</field>
+    <field name="inherit_id" ref="account.view_account_move_line_filter"/>
+    <field name="arch" type="xml">
+      <xpath expr="//search" position="inside">
+        <field name="tc_outlet_id"/>
+        <filter name="tc_outlet_group" string="Outlet" context="{'group_by':'tc_outlet_id'}"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="users_form_terminal_coffee" model="ir.ui.view">
+    <field name="name">res.users.terminal.coffee</field>
+    <field name="model">res.users</field>
+    <field name="inherit_id" ref="base.view_users_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//notebook" position="inside">
+        <page string="Terminal Coffee" groups="base.group_system">
+          <group>
+            <field name="tc_role_ids" widget="many2many_tags" options="{'no_create': True}" domain="[('category_id','=',%(module_category_terminal_coffee)d)]"/>
+            <field name="tc_outlet_ids" widget="many2many_tags" options="{'no_create': True}"/>
+          </group>
+        </page>
+      </xpath>
+    </field>
+  </record>
+  <record id="action_pos_journals" model="ir.actions.act_window">
+    <field name="name">Hasil Integrasi POS</field>
+    <field name="res_model">account.move</field>
+    <field name="view_mode">tree,form</field>
+    <field name="domain">[('tc_pos_reference','!=',False)]</field>
+    <field name="context">{'default_move_type':'entry'}</field>
+    <field name="help" type="html"><p>Jurnal penjualan POS per tanggal dan outlet.</p></field>
+  </record>
+  <record id="action_material_cost" model="ir.actions.act_window">
+    <field name="name">Analisis HPP per Outlet</field>
+    <field name="res_model">account.move.line</field>
+    <field name="view_mode">graph,pivot,tree,form</field>
+    <field name="domain">[('parent_state','=','posted'),('account_id.account_type','=','expense_direct_cost')]</field>
+    <field name="context">{'group_by':['tc_outlet_id','date:month'],'graph_measure':'balance'}</field>
+  </record>
+  <record id="native_cost_graph" model="ir.ui.view">
+    <field name="name">account.move.line.tc.cost.graph</field>
+    <field name="model">account.move.line</field>
+    <field name="arch" type="xml">
+      <graph string="HPP per Outlet" type="bar">
+        <field name="tc_outlet_id"/>
+        <field name="date" interval="month"/>
+        <field name="balance" type="measure"/>
+      </graph>
+    </field>
+  </record>
+  <record id="action_material_cost_graph" model="ir.actions.act_window.view">
+    <field name="view_mode">graph</field>
+    <field name="view_id" ref="native_cost_graph"/>
+    <field name="act_window_id" ref="action_material_cost"/>
+  </record>
+</odoo>
