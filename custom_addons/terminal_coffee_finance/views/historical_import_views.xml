@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="company_form_history_policy" model="ir.ui.view">
+    <field name="name">res.company.tc.history.policy</field><field name="model">res.company</field>
+    <field name="inherit_id" ref="base.view_company_form"/>
+    <field name="arch" type="xml"><xpath expr="//notebook" position="inside">
+      <page string="Migrasi Terminal Coffee" groups="base.group_system">
+        <group><field name="tc_history_opening_date"/><field name="tc_history_cutoff_date"/></group>
+        <p>Tetapkan sebelum impor. Saldo awal tepat pada tanggal saldo awal;
+          transaksi historis setelahnya sampai batas migrasi. POS dimulai setelah batas migrasi.</p>
+      </page>
+    </xpath></field>
+  </record>
+  <record id="account_move_form_history_source" model="ir.ui.view">
+    <field name="name">account.move.tc.history.source</field><field name="model">account.move</field>
+    <field name="inherit_id" ref="account_move_form_terminal_coffee"/>
+    <field name="arch" type="xml"><xpath expr="//field[@name='tc_outlet_id']" position="after">
+      <field name="tc_history_kind" readonly="state != 'draft'"/>
+    </xpath></field>
+  </record>
+  <record id="action_historical_import" model="ir.actions.client">
+    <field name="params" eval="{'model': 'account.move', 'context': {'default_move_type': 'entry', 'tc_history_import': True}}"/>
+  </record>
+</odoo>

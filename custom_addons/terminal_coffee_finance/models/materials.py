@@ -38,6 +38,14 @@ class StockPicking(models.Model):
     @api.onchange("location_id", "location_dest_id", "tc_material_purpose")
     def _onchange_tc_outlet(self):
         for rec in self:
+            if rec.tc_material_purpose == "consumption" and rec.location_dest_id.usage not in ("inventory", "production"):
+                company = rec.company_id or self.env.company
+                base_domain = [("company_id", "=", company.id), ("usage", "in", ("inventory", "production"))]
+                destination = self.env["stock.location"].search(
+                    base_domain + [("name", "=ilike", "Pemakaian Bahan")], limit=1
+                ) or self.env["stock.location"].search(base_domain, limit=1)
+                if destination:
+                    rec.location_dest_id = destination
             location = rec.location_id if rec.tc_material_purpose == "consumption" else rec.location_dest_id
             if location.tc_outlet_id:
                 rec.tc_outlet_id = location.tc_outlet_id
@@ -53,7 +61,15 @@ class StockPicking(models.Model):
                 raise ValidationError(_("Outlet dokumen distribusi harus sesuai dengan outlet operasi."))
             if rec.location_id.usage != "internal":
                 raise ValidationError(_("Lokasi asal bahan harus berupa lokasi internal."))
-            if rec.tc_material_purpose == "distribution" and rec.location_dest_id.usage != "internal":
-                raise ValidationError(_("Distribusi memindahkan bahan ke lokasi internal outlet."))
-            if rec.tc_material_purpose == "consumption" and rec.location_dest_id.usage not in ("inventory", "production"):
-                raise ValidationError(_("Pemakaian bahan harus menuju lokasi pemakaian, bukan lokasi penyimpanan."))
+            if rec.tc_material_purpose == "distribution":
+                if rec.location_dest_id.usage != "internal":
+                    raise ValidationError(_("Distribusi memindahkan bahan ke lokasi internal outlet."))
+                if rec.location_id == rec.location_dest_id:
+                    raise ValidationError(_("Lokasi tujuan distribusi harus berbeda dari lokasi asal."))
+                if rec.location_dest_id.tc_outlet_id and rec.location_dest_id.tc_outlet_id != rec.tc_outlet_id:
+                    raise ValidationError(_("Outlet lokasi tujuan distribusi harus sesuai dengan outlet operasi."))
+            if rec.tc_material_purpose == "consumption":
+                if rec.location_dest_id.usage not in ("inventory", "production"):
+                    raise ValidationError(_("Pemakaian bahan harus menuju lokasi pemakaian, bukan lokasi penyimpanan."))
+                if rec.location_id.tc_outlet_id and rec.location_id.tc_outlet_id != rec.tc_outlet_id:
+                    raise ValidationError(_("Outlet lokasi asal pemakaian harus sesuai dengan outlet operasi."))

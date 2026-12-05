@@ -173,7 +173,7 @@ class TestNativeIntegration(TransactionCase):
             arch=self.env['terminal.coffee.cost.analysis'].with_user(user).get_view(view.id,'form')['arch']
             return {button.get('name') for button in etree.fromstring(arch).iter('button')}
         self.assertEqual(buttons(self.accountant),{'action_journal_items'})
-        self.assertEqual(buttons(self.cost_control),{'action_purchases','action_distribution','action_consumption','action_journal_items'})
+        self.assertEqual(buttons(self.cost_control),{'action_verify','action_reset_draft','action_purchases','action_distribution','action_consumption','action_journal_items'})
 
     def test_source_periods_use_local_calendar_boundaries(self):
         vendor=self.env['res.partner'].create({'name':'TC period supplier'})

@@ -1,0 +1,8 @@
+{
+  "transactions": [
+    {"transaction_id": "INVALID-OUTLET", "date": "2026-12-01", "outlet_code": "UNKNOWN", "amount": 100000, "payment_method": "cash"},
+    {"transaction_id": "INVALID-AMOUNT", "date": "2026-12-01", "outlet_code": "DU", "amount": -100000, "payment_method": "cash"},
+    {"transaction_id": "INVALID-METHOD", "date": "2026-12-01", "outlet_code": "DU", "amount": 100000, "payment_method": "crypto"},
+    {"transaction_id": "INCOMPLETE", "date": "2026-12-01", "outlet_code": "DU", "payment_method": "qris"}
+  ]
+}

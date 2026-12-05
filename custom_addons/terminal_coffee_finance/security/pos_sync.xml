@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="rule_pos_connector_company" model="ir.rule">
+    <field name="name">Koneksi POS: perusahaan aktif</field>
+    <field name="model_id" ref="model_terminal_coffee_pos_connector"/>
+    <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+  </record>
+  <record id="rule_pos_transaction_company" model="ir.rule">
+    <field name="name">Transaksi POS: perusahaan aktif</field>
+    <field name="model_id" ref="model_terminal_coffee_pos_transaction"/>
+    <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+  </record>
+  <record id="rule_pos_run_company" model="ir.rule">
+    <field name="name">Riwayat POS: perusahaan aktif</field>
+    <field name="model_id" ref="model_terminal_coffee_pos_sync_run"/>
+    <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+  </record>
+</odoo>

@@ -59,6 +59,9 @@ Catatan:
 
 ## Modul starter: `starter_cats`
 
+Modul proyek Terminal Coffee berada di [`custom_addons/terminal_coffee_finance`](custom_addons/terminal_coffee_finance/README.md).
+Untuk API POS, integrasi otomatis F-01, dan impor historis F-07, ikuti [panduan implementasi dan demo](docs/f01-f07.md).
+
 Contoh modul (domain kucing) berisi model dengan chatter, state machine dengan guard, constraint, group + ACL + record rule, view `<tree>`/form/search, data awal (`noupdate`), data demo, dan test. Pasang dengan perintah **Install modul** di atas; bila modul belum muncul di **Apps**, pilih **Update Apps List**.
 
 ## IDE dan lint

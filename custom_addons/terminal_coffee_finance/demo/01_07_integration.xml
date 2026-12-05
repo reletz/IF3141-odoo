@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+  <function model="terminal.coffee.outlet" name="_check_demo_database"/>
+  <record id="demo_shared_user_accounting" model="res.users">
+    <field name="email">accounting.demo@example.test</field>
+  </record>
+  <!-- Only configuration is loaded. API/CSV ingestion remains part of the demo. -->
+  <record id="demo_f01_connector" model="terminal.coffee.pos.connector">
+    <field name="name">Mock POS F-01 (aktifkan untuk demo)</field>
+    <field name="company_id" ref="base.main_company"/><field name="source_key">mock-pos</field>
+    <field name="base_url">http://mock-pos:8080</field><field name="date_from">2026-12-01</field>
+    <field name="date_to">2026-12-02</field><field name="active" eval="False"/>
+  </record>
+  <record id="base.main_company" model="res.company">
+    <field name="tc_history_opening_date">2026-09-30</field><field name="tc_history_cutoff_date">2026-10-31</field>
+  </record>
+  <!-- Separate outlet/accounts keep DU's F-02/F-04 figures unchanged. -->
+  <record id="demo_f07_outlet" model="terminal.coffee.outlet">
+    <field name="name">Migrasi Historis (Demo)</field><field name="code">MIGRATION</field>
+    <field name="company_id" ref="base.main_company"/><field name="currency_id" ref="base.IDR"/>
+  </record>
+  <record id="demo_f07_cash" model="account.account">
+    <field name="name">Kas Migrasi (Demo)</field><field name="code">TCDEMO701</field>
+    <field name="account_type">asset_cash</field><field name="company_id" ref="base.main_company"/>
+  </record>
+  <record id="demo_f07_capital" model="account.account">
+    <field name="name">Modal Migrasi (Demo)</field><field name="code">TCDEMO702</field>
+    <field name="account_type">equity</field><field name="company_id" ref="base.main_company"/>
+  </record>
+  <record id="demo_f07_income" model="account.account">
+    <field name="name">Pendapatan Historis (Demo)</field><field name="code">TCDEMO703</field>
+    <field name="account_type">income</field><field name="company_id" ref="base.main_company"/>
+  </record>
+  <record id="demo_f07_journal" model="account.journal">
+    <field name="name">Migrasi Historis (Demo)</field><field name="code">TCHIS</field>
+    <field name="type">general</field><field name="company_id" ref="base.main_company"/>
+  </record>
+</odoo>

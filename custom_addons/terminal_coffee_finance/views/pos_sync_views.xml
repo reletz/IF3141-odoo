@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="pos_connector_tree" model="ir.ui.view">
+    <field name="name">terminal.coffee.pos.connector.tree</field>
+    <field name="model">terminal.coffee.pos.connector</field>
+    <field name="arch" type="xml">
+      <tree><field name="name"/><field name="source_key"/><field name="active"/>
+        <field name="date_from"/><field name="date_to"/><field name="last_sync"/>
+        <field name="company_id" groups="base.group_multi_company"/>
+      </tree>
+    </field>
+  </record>
+  <record id="pos_connector_form" model="ir.ui.view">
+    <field name="name">terminal.coffee.pos.connector.form</field>
+    <field name="model">terminal.coffee.pos.connector</field>
+    <field name="arch" type="xml">
+      <form string="Koneksi POS">
+        <header><button name="action_sync" type="object" string="Sinkronkan Sekarang" class="oe_highlight"
+          groups="terminal_coffee_finance.group_reconciliation_accounting" invisible="not active"/></header>
+        <sheet>
+          <group><group><field name="name"/><field name="company_id"/><field name="source_key"/><field name="active"/></group>
+            <group><field name="base_url"/><field name="date_from"/><field name="date_to"/><field name="last_sync"/></group></group>
+          <p class="text-muted">Sinkronisasi terjadwal setiap 15 menit mengambil ulang periode lengkap sampai kemarin (Asia/Jakarta).
+            Jurnal harian tetap draf untuk diperiksa Accounting. Transaksi terlambat pada jurnal terposting tetap tertunda.</p>
+          <field name="last_result"/>
+          <notebook>
+            <page string="Transaksi Sumber"><field name="transaction_ids">
+              <tree create="false" edit="false" delete="false" decoration-warning="not move_id">
+                <field name="external_id"/><field name="date"/><field name="outlet_id"/>
+                <field name="payment_method"/><field name="currency_id" column_invisible="True"/>
+                <field name="amount" sum="Total"/><field name="move_id"/>
+              </tree>
+            </field></page>
+            <page string="Riwayat Sinkronisasi"><field name="run_ids">
+              <tree create="false" edit="false" delete="false" decoration-danger="status == 'error'" decoration-warning="status == 'partial'">
+                <field name="create_date"/><field name="status"/><field name="received"/>
+                <field name="duplicates"/><field name="generated"/><field name="error_count"/><field name="detail"/>
+              </tree>
+            </field></page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="pos_transaction_tree" model="ir.ui.view">
+    <field name="name">terminal.coffee.pos.transaction.tree</field>
+    <field name="model">terminal.coffee.pos.transaction</field>
+    <field name="arch" type="xml"><tree create="false" edit="false" delete="false" decoration-warning="not move_id">
+      <field name="external_id"/><field name="connector_id"/><field name="date"/><field name="outlet_id"/>
+      <field name="payment_method"/><field name="currency_id" column_invisible="True"/><field name="amount" sum="Total"/>
+      <field name="move_id"/><field name="company_id" groups="base.group_multi_company"/>
+    </tree></field>
+  </record>
+  <record id="pos_transaction_search" model="ir.ui.view">
+    <field name="name">terminal.coffee.pos.transaction.search</field>
+    <field name="model">terminal.coffee.pos.transaction</field>
+    <field name="arch" type="xml"><search><field name="external_id"/><field name="outlet_id"/><field name="connector_id"/>
+      <filter name="pending" string="Tertunda" domain="[('move_id', '=', False)]"/>
+      <filter name="outlet" string="Outlet" context="{'group_by': 'outlet_id'}"/>
+      <filter name="day" string="Tanggal" context="{'group_by': 'date:day'}"/>
+    </search></field>
+  </record>
+  <record id="action_pos_connectors" model="ir.actions.act_window">
+    <field name="name">Koneksi dan Riwayat POS</field><field name="res_model">terminal.coffee.pos.connector</field>
+    <field name="view_mode">tree,form</field><field name="context">{'active_test': False}</field>
+  </record>
+  <record id="action_pos_transactions" model="ir.actions.act_window">
+    <field name="name">Transaksi Sumber POS</field><field name="res_model">terminal.coffee.pos.transaction</field>
+    <field name="view_mode">tree,form</field>
+  </record>
+  <record id="account_move_form_pos_source" model="ir.ui.view">
+    <field name="name">account.move.pos.source</field><field name="model">account.move</field>
+    <field name="inherit_id" ref="account.view_move_form"/>
+    <field name="arch" type="xml"><xpath expr="//notebook" position="inside">
+      <page string="Transaksi POS" invisible="not tc_pos_connector_id" groups="terminal_coffee_finance.group_reconciliation_accounting,terminal_coffee_finance.group_developer">
+        <field name="tc_pos_connector_id"/>
+        <field name="tc_pos_transaction_ids"><tree create="false" edit="false" delete="false">
+          <field name="external_id"/><field name="date"/><field name="outlet_id"/><field name="payment_method"/>
+          <field name="currency_id" column_invisible="True"/><field name="amount" sum="Total"/>
+        </tree></field>
+      </page>
+    </xpath></field>
+  </record>
+  <menuitem id="menu_pos_connectors" name="Koneksi dan Riwayat POS" parent="menu_configuration" action="action_pos_connectors"
+    sequence="5" groups="group_reconciliation_accounting,group_developer"/>
+  <menuitem id="menu_pos_transactions" name="Transaksi Sumber POS" parent="menu_daily" action="action_pos_transactions"
+    sequence="4" groups="group_reconciliation_accounting,group_developer"/>
+</odoo>

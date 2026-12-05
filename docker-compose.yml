@@ -1,4 +1,19 @@
 services:
+  mock-pos:
+    profiles: ["pos"]
+    build:
+      context: .
+      dockerfile: scripts/mock_pos.Dockerfile
+    ports:
+      - "127.0.0.1:${MOCK_POS_PORT:-8081}:8080"
+    volumes:
+      - ./docs/demo-data/f01_pos.json:/data/transactions.json:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
   db:
     image: postgres:16-alpine
     environment:
