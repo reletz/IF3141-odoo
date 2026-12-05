@@ -29,7 +29,9 @@ Set `ODOO_DB_NAME=odoo_demo` di `.env` lokal dan jalankan `docker compose up -d`
 
 | Fitur | Cara mencoba | Hasil yang diharapkan |
 |---|---|---|
-| F-02 Rekonsiliasi | Sebagai Captain DU, buka rekap draf 14 November 2026 dan kirim. Sebagai Accounting, ambil angka dari jurnal POS yang terkait dan tandai kedua sumber telah diperiksa. Minta klarifikasi, tanggapi sebagai Captain DU, lalu isi hasil pemeriksaan dan validasi sebagai Accounting. | Penjualan Rp2.400.000, penerimaan aktual Rp2.375.000, dan selisih −Rp25.000. Rekap terkunci setelah validasi. Captain Makmur tidak dapat membuka rekap DU. |
+| F-02 Rekonsiliasi | Sebagai Captain DU, buka rekap draf 14 November 2026 dan kirim. Sebagai Accounting, ambil angka dari jurnal POS yang terkited dan tandai kedua sumber telah diperiksa. Minta klarifikasi, tanggapi sebagai Captain DU, lalu isi hasil pemeriksaan dan validasi sebagai Accounting. | Penjualan Rp2.400.000, penerimaan aktual Rp2.375.000, dan selisih −Rp25.000. Rekap terkunci setelah validasi. Captain Makmur tidak dapat membuka rekap DU. |
+
+| F-03 Rekap Kas | Sebagai Captain Makmur, buka menu `Rekap Kas Saya`, buat rekap draf tanggal 14 November 2026 dengan kas 775.000, kirim ke Accounting. Sebagai Accounting, tambah pembayaran nontunai QRIS 1.600.000 beserta referensi pembayaran, lalu validasi. Lakukan uji kasus nominal negatif dan data wajib kosong, pastikan ditolak dengan pesan kesalahan. | Total penerimaan Rp2.375.000 (775.000 + 1.600.000); rekap terkunci setelah validasi; Captain Makmur tidak dapat mengakses rekap outlet lain (isolasi peran FR-13). |
 
 ## Menambah demo per fitur
 
