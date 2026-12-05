@@ -23,9 +23,9 @@
     },
     "demo": [
         "demo/00_shared.xml",
-        "demo/02_reconciliation.xml",
         "demo/03_cash_recap.xml",
         "demo/05_transactions.xml",
+        "demo/02_reconciliation.xml",
     ],
 }
 
