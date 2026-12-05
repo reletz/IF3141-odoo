@@ -56,9 +56,15 @@ Koneksi demo F-01 dimuat nonaktif; jurnal F-01/F-07 baru terbentuk ketika API di
 2. Sebagai `accounting.demo`, buka rekap yang sama di `Papan Rekonsiliasi`. Tambahkan pembayaran nontunai dengan metode QRIS, referensi `DEMO-F03-QRIS-MK`, dan nominal Rp1.600.000. Simpan dan periksa total penerimaan Rp2.375.000.
 3. Untuk menguji penolakan kas negatif, buat draf baru pada tanggal lain dan coba simpan kas −Rp100.000. Odoo harus menolak penyimpanan. Uji ini tidak memerlukan rekap negatif di data demo.
 
-### F-05 Pemasukan non-POS
+### F-03 Pemasukan non-POS dan pengeluaran
 
-1. Sebagai `finance.demo` atau `accounting.demo`, buka `Pendapatan Non-POS` dan cari invoice draf dengan referensi `DEMO-F05-SEM-001`. Periksa pelanggan Panitia Seminar Kampus, outlet DU, dan tanggal invoice 14 November 2026.
-2. Periksa baris Paket Coffee Break. Kuantitas 50 dan harga satuan Rp25.000 tanpa pajak menghasilkan total Rp1.250.000 pada akun `TCF05INC` (Pendapatan Non-POS Demo).
-3. Saat mendemokan konfirmasi invoice, periksa jurnal yang terbentuk. Debit piutang dan kredit pendapatan masing-masing Rp1.250.000. Invoice dibiarkan draf saat pemuatan demo, sehingga baru masuk ke pembukuan setelah dikonfirmasi.
-4. Untuk menguji penolakan, coba konfirmasi invoice baru tanpa pelanggan. Hapus draf uji setelah memeriksa pesan validasi.
+1. Sebagai `finance.demo` atau `accounting.demo`, buka `Pendapatan Non-POS` dan periksa invoice `DEMO-F03-SEM-001` (sudah terposting saat demo dimuat). Pelanggan Panitia Seminar Kampus, outlet DU, tanggal 14 November 2026.
+2. Periksa baris Paket Coffee Break: kuantitas 50, harga satuan Rp25.000 tanpa pajak, akun `TCDEMO010` (Pendapatan Non-POS Demo) sehingga total Rp1.250.000. Jurnal yang terbentuk: debit `TCDEMO014` (Piutang Non-POS) Rp1.250.000 dan kredit `TCDEMO010` Rp1.250.000.
+3. Buka `Tagihan dan Pengeluaran` dan periksa vendor bill `DEMO-F03-RENT-001` untuk `Kantor Sewa Makmur`, outlet Makmur, Rp1.500.000 pada akun `TCDEMO011` (Biaya Sewa). Jurnal: debit `TCDEMO011` Rp1.500.000 dan kredit `TCDEMO015` (Utang Usaha Sewa) Rp1.500.000.
+4. Untuk menguji penolakan, coba konfirmasi invoice baru tanpa pelanggan atau tanpa outlet lalu periksa pesan validasinya. Hapus draf uji setelah diperiksa.
+
+### F-05 Buku Besar
+
+1. Sebagai `accounting.demo`, buka `Buku Besar`, pilih akun `Kas Buku Besar (Demo)` (`TCDEMO012`), periode 1–30 November 2026, lalu klik **Tampilkan Mutasi**.
+2. Hasil: saldo awal Rp2.500.000 (jurnal 31 Oktober 2026), mutasi debit Rp1.250.000 (14 November) dan kredit Rp750.000 (20 November), saldo berjalan Rp3.750.000 lalu Rp3.000.000, saldo akhir Rp3.000.000.
+3. Jurnal draf tidak memengaruhi hasil. Tanggal awal setelah tanggal akhir ditolak dengan pesan "Periksa periode dan perusahaan akun."
