@@ -17,7 +17,7 @@
     <field name="is_sample" eval="True"/>
     <field name="cash_amount" eval="775000"/>
     <field name="cash_note">Penerimaan kas tunai.</field>
-    <field name="state">submitted"/>
+    <field name="state">submitted</field>
   </record>
 
   <!-- F-03: Pembayaran nontunai QRIS yang ditambahkan Accounting -->
@@ -26,16 +26,6 @@
     <field name="method">qris</field>
     <field name="reference">DEMO-F03-QRIS-MC</field>
     <field name="amount" eval="1600000"/>
-  </record>
-
-  <!-- F-03: Skenario rejeksi - nominal negatif cash amount -->
-  <record id="demo_f03_recap_negatif" model="terminal.coffee.reconciliation">
-    <field name="date">2026-11-14</field>
-    <field name="outlet_id" model="terminal.coffee.outlet"
-           search="[('company_id', '=', ref('base.main_company')), ('code', '=', 'MC')]"/>
-    <field name="is_sample" eval="True"/>
-    <field name="cash_amount" eval="-100000"/>
-    <field name="cash_note">Catatan negatif.</field>
   </record>
 
   <!-- F-03: Skenario rejeksi - tanggal salah -->
@@ -55,6 +45,6 @@
     <field name="is_sample" eval="True"/>
     <field name="cash_amount" eval="800000"/>
     <field name="cash_note">Rekap kas awal November.</field>
-    <field name="state">draft"/>
+    <field name="state">draft</field>
   </record>
 </odoo>
