@@ -1,4 +1,5 @@
-from odoo import api, fields, models, Command
+from odoo import _, api, fields, models, Command
+from odoo.exceptions import UserError, ValidationError
 
 
 class TerminalCoffeeOutletAnalytic(models.Model):
@@ -26,6 +27,27 @@ class AccountMove(models.Model):
         ("tc_pos_company_unique", "unique(company_id, tc_pos_reference)",
          "Referensi penjualan POS ini sudah dicatat pada perusahaan yang sama."),
     ]
+
+    @api.constrains("move_type", "line_ids", "company_id")
+    def _check_no_duplicate_pos_invoice(self):
+        """Invoice non-POS tidak boleh memakai akun pendapatan POS milik outlet mana pun."""
+        invoices = self.filtered(lambda move: move.move_type == "out_invoice")
+        if not invoices:
+            return
+        outlets = self.env["terminal.coffee.outlet"].sudo().search([("company_id", "in", invoices.company_id.ids)])
+        for move in invoices:
+            pos_accounts = outlets.filtered(lambda o: o.company_id == move.company_id).pos_income_account_id
+            if move.line_ids.account_id & pos_accounts:
+                raise ValidationError(_("Invoice non-POS tidak boleh memakai akun pendapatan POS. "
+                                        "Penjualan POS dicatat lewat integrasi POS."))
+
+    def _post(self, soft=True):
+        invoices = self.filtered(lambda move: move.move_type in ("out_invoice", "in_invoice"))
+        if invoices.filtered(lambda move: move.move_type == "out_invoice" and not move.tc_outlet_id):
+            raise ValidationError(_("Outlet wajib diisi untuk pendapatan non-POS."))
+        if invoices.filtered(lambda move: move.currency_id.is_zero(move.amount_total)):
+            raise ValidationError(_("Nilai harus lebih besar dari nol."))
+        return super()._post(soft=soft)
 
 
 class AccountMoveLine(models.Model):
