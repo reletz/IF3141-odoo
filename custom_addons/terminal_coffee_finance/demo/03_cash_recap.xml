@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+  <record id="demo_f03_recap_makmur_14nov" model="terminal.coffee.reconciliation">
+    <field name="date">2026-11-14</field>
+    <field name="outlet_id" model="terminal.coffee.outlet"
+           search="[('company_id', '=', ref('base.main_company')), ('code', '=', 'MAKMUR')]"/>
+    <field name="is_sample" eval="True"/>
+    <field name="cash_amount" eval="775000"/>
+    <field name="cash_note">Penerimaan kas tunai.</field>
+  </record>
+</odoo>
