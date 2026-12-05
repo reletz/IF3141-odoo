@@ -1,0 +1,3 @@
+id,date,ref,move_type,journal_id/id,tc_outlet_id/id,tc_history_kind,line_ids/id,line_ids/name,line_ids/account_id/id,line_ids/debit,line_ids/credit
+tc_f07_bad_account,2026-10-16,F07-INVALID-ACCOUNT,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_bad_account_cash,Akun tidak dikenal,__import__.ACCOUNT_DOES_NOT_EXIST,100000,0
+,,,,,,,tc_f07_bad_account_income,Pendapatan,terminal_coffee_finance.demo_f07_income,0,100000

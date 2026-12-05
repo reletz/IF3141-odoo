@@ -1,0 +1,201 @@
+id,date,ref,move_type,journal_id/id,tc_outlet_id/id,tc_history_kind,line_ids/id,line_ids/name,line_ids/account_id/id,line_ids/debit,line_ids/credit
+tc_f07_october,2026-10-15,F07-HIST-20261015,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_cash,Penjualan Oktober,terminal_coffee_finance.demo_f07_cash,100000,0
+,,,,,,,tc_f07_october_income,Penjualan Oktober,terminal_coffee_finance.demo_f07_income,0,100000
+tc_f07_october_002,2026-10-01,F07-HIST-20261001-002,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_002_cash,Penjualan Kopi susu 1 porsi - GS-HIST-002,terminal_coffee_finance.demo_f07_cash,22000,0
+,,,,,,,tc_f07_october_002_income,Penjualan Kopi susu 1 porsi - GS-HIST-002,terminal_coffee_finance.demo_f07_income,0,22000
+tc_f07_october_003,2026-10-01,F07-HIST-20261001-003,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_003_cash,Penjualan Americano 1 porsi - GS-HIST-003,terminal_coffee_finance.demo_f07_cash,18000,0
+,,,,,,,tc_f07_october_003_income,Penjualan Americano 1 porsi - GS-HIST-003,terminal_coffee_finance.demo_f07_income,0,18000
+tc_f07_october_004,2026-10-01,F07-HIST-20261001-004,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_004_cash,Penjualan Latte 1 porsi - GS-HIST-004,terminal_coffee_finance.demo_f07_cash,25000,0
+,,,,,,,tc_f07_october_004_income,Penjualan Latte 1 porsi - GS-HIST-004,terminal_coffee_finance.demo_f07_income,0,25000
+tc_f07_october_005,2026-10-01,F07-HIST-20261001-005,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_005_cash,Penjualan Cappuccino 1 porsi - GS-HIST-005,terminal_coffee_finance.demo_f07_cash,25000,0
+,,,,,,,tc_f07_october_005_income,Penjualan Cappuccino 1 porsi - GS-HIST-005,terminal_coffee_finance.demo_f07_income,0,25000
+tc_f07_october_006,2026-10-02,F07-HIST-20261002-006,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_006_cash,Penjualan Matcha 1 porsi - GS-HIST-006,terminal_coffee_finance.demo_f07_cash,28000,0
+,,,,,,,tc_f07_october_006_income,Penjualan Matcha 1 porsi - GS-HIST-006,terminal_coffee_finance.demo_f07_income,0,28000
+tc_f07_october_007,2026-10-02,F07-HIST-20261002-007,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_007_cash,Penjualan Chocolate 1 porsi - GS-HIST-007,terminal_coffee_finance.demo_f07_cash,26000,0
+,,,,,,,tc_f07_october_007_income,Penjualan Chocolate 1 porsi - GS-HIST-007,terminal_coffee_finance.demo_f07_income,0,26000
+tc_f07_october_008,2026-10-02,F07-HIST-20261002-008,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_008_cash,Penjualan Teh 1 porsi - GS-HIST-008,terminal_coffee_finance.demo_f07_cash,12000,0
+,,,,,,,tc_f07_october_008_income,Penjualan Teh 1 porsi - GS-HIST-008,terminal_coffee_finance.demo_f07_income,0,12000
+tc_f07_october_009,2026-10-03,F07-HIST-20261003-009,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_009_cash,Penjualan Roti bakar 1 porsi - GS-HIST-009,terminal_coffee_finance.demo_f07_cash,20000,0
+,,,,,,,tc_f07_october_009_income,Penjualan Roti bakar 1 porsi - GS-HIST-009,terminal_coffee_finance.demo_f07_income,0,20000
+tc_f07_october_010,2026-10-03,F07-HIST-20261003-010,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_010_cash,Penjualan Kopi susu 2 porsi - GS-HIST-010,terminal_coffee_finance.demo_f07_cash,44000,0
+,,,,,,,tc_f07_october_010_income,Penjualan Kopi susu 2 porsi - GS-HIST-010,terminal_coffee_finance.demo_f07_income,0,44000
+tc_f07_october_011,2026-10-03,F07-HIST-20261003-011,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_011_cash,Penjualan Americano 2 porsi - GS-HIST-011,terminal_coffee_finance.demo_f07_cash,36000,0
+,,,,,,,tc_f07_october_011_income,Penjualan Americano 2 porsi - GS-HIST-011,terminal_coffee_finance.demo_f07_income,0,36000
+tc_f07_october_012,2026-10-04,F07-HIST-20261004-012,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_012_cash,Penjualan Latte 2 porsi - GS-HIST-012,terminal_coffee_finance.demo_f07_cash,50000,0
+,,,,,,,tc_f07_october_012_income,Penjualan Latte 2 porsi - GS-HIST-012,terminal_coffee_finance.demo_f07_income,0,50000
+tc_f07_october_013,2026-10-04,F07-HIST-20261004-013,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_013_cash,Penjualan Cappuccino 2 porsi - GS-HIST-013,terminal_coffee_finance.demo_f07_cash,50000,0
+,,,,,,,tc_f07_october_013_income,Penjualan Cappuccino 2 porsi - GS-HIST-013,terminal_coffee_finance.demo_f07_income,0,50000
+tc_f07_october_014,2026-10-04,F07-HIST-20261004-014,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_014_cash,Penjualan Matcha 2 porsi - GS-HIST-014,terminal_coffee_finance.demo_f07_cash,56000,0
+,,,,,,,tc_f07_october_014_income,Penjualan Matcha 2 porsi - GS-HIST-014,terminal_coffee_finance.demo_f07_income,0,56000
+tc_f07_october_015,2026-10-05,F07-HIST-20261005-015,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_015_cash,Penjualan Chocolate 2 porsi - GS-HIST-015,terminal_coffee_finance.demo_f07_cash,52000,0
+,,,,,,,tc_f07_october_015_income,Penjualan Chocolate 2 porsi - GS-HIST-015,terminal_coffee_finance.demo_f07_income,0,52000
+tc_f07_october_016,2026-10-05,F07-HIST-20261005-016,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_016_cash,Penjualan Teh 2 porsi - GS-HIST-016,terminal_coffee_finance.demo_f07_cash,24000,0
+,,,,,,,tc_f07_october_016_income,Penjualan Teh 2 porsi - GS-HIST-016,terminal_coffee_finance.demo_f07_income,0,24000
+tc_f07_october_017,2026-10-05,F07-HIST-20261005-017,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_017_cash,Penjualan Roti bakar 2 porsi - GS-HIST-017,terminal_coffee_finance.demo_f07_cash,40000,0
+,,,,,,,tc_f07_october_017_income,Penjualan Roti bakar 2 porsi - GS-HIST-017,terminal_coffee_finance.demo_f07_income,0,40000
+tc_f07_october_018,2026-10-06,F07-HIST-20261006-018,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_018_cash,Penjualan Kopi susu 3 porsi - GS-HIST-018,terminal_coffee_finance.demo_f07_cash,66000,0
+,,,,,,,tc_f07_october_018_income,Penjualan Kopi susu 3 porsi - GS-HIST-018,terminal_coffee_finance.demo_f07_income,0,66000
+tc_f07_october_019,2026-10-06,F07-HIST-20261006-019,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_019_cash,Penjualan Americano 3 porsi - GS-HIST-019,terminal_coffee_finance.demo_f07_cash,54000,0
+,,,,,,,tc_f07_october_019_income,Penjualan Americano 3 porsi - GS-HIST-019,terminal_coffee_finance.demo_f07_income,0,54000
+tc_f07_october_020,2026-10-06,F07-HIST-20261006-020,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_020_cash,Penjualan Latte 3 porsi - GS-HIST-020,terminal_coffee_finance.demo_f07_cash,75000,0
+,,,,,,,tc_f07_october_020_income,Penjualan Latte 3 porsi - GS-HIST-020,terminal_coffee_finance.demo_f07_income,0,75000
+tc_f07_october_021,2026-10-06,F07-HIST-20261006-021,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_021_cash,Penjualan Cappuccino 3 porsi - GS-HIST-021,terminal_coffee_finance.demo_f07_cash,75000,0
+,,,,,,,tc_f07_october_021_income,Penjualan Cappuccino 3 porsi - GS-HIST-021,terminal_coffee_finance.demo_f07_income,0,75000
+tc_f07_october_022,2026-10-07,F07-HIST-20261007-022,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_022_cash,Penjualan Matcha 3 porsi - GS-HIST-022,terminal_coffee_finance.demo_f07_cash,84000,0
+,,,,,,,tc_f07_october_022_income,Penjualan Matcha 3 porsi - GS-HIST-022,terminal_coffee_finance.demo_f07_income,0,84000
+tc_f07_october_023,2026-10-07,F07-HIST-20261007-023,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_023_cash,Penjualan Chocolate 3 porsi - GS-HIST-023,terminal_coffee_finance.demo_f07_cash,78000,0
+,,,,,,,tc_f07_october_023_income,Penjualan Chocolate 3 porsi - GS-HIST-023,terminal_coffee_finance.demo_f07_income,0,78000
+tc_f07_october_024,2026-10-07,F07-HIST-20261007-024,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_024_cash,Penjualan Teh 3 porsi - GS-HIST-024,terminal_coffee_finance.demo_f07_cash,36000,0
+,,,,,,,tc_f07_october_024_income,Penjualan Teh 3 porsi - GS-HIST-024,terminal_coffee_finance.demo_f07_income,0,36000
+tc_f07_october_025,2026-10-08,F07-HIST-20261008-025,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_025_cash,Penjualan Roti bakar 3 porsi - GS-HIST-025,terminal_coffee_finance.demo_f07_cash,60000,0
+,,,,,,,tc_f07_october_025_income,Penjualan Roti bakar 3 porsi - GS-HIST-025,terminal_coffee_finance.demo_f07_income,0,60000
+tc_f07_october_026,2026-10-08,F07-HIST-20261008-026,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_026_cash,Penjualan Kopi susu 4 porsi - GS-HIST-026,terminal_coffee_finance.demo_f07_cash,88000,0
+,,,,,,,tc_f07_october_026_income,Penjualan Kopi susu 4 porsi - GS-HIST-026,terminal_coffee_finance.demo_f07_income,0,88000
+tc_f07_october_027,2026-10-08,F07-HIST-20261008-027,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_027_cash,Penjualan Americano 4 porsi - GS-HIST-027,terminal_coffee_finance.demo_f07_cash,72000,0
+,,,,,,,tc_f07_october_027_income,Penjualan Americano 4 porsi - GS-HIST-027,terminal_coffee_finance.demo_f07_income,0,72000
+tc_f07_october_028,2026-10-09,F07-HIST-20261009-028,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_028_cash,Penjualan Latte 4 porsi - GS-HIST-028,terminal_coffee_finance.demo_f07_cash,100000,0
+,,,,,,,tc_f07_october_028_income,Penjualan Latte 4 porsi - GS-HIST-028,terminal_coffee_finance.demo_f07_income,0,100000
+tc_f07_october_029,2026-10-09,F07-HIST-20261009-029,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_029_cash,Penjualan Cappuccino 4 porsi - GS-HIST-029,terminal_coffee_finance.demo_f07_cash,100000,0
+,,,,,,,tc_f07_october_029_income,Penjualan Cappuccino 4 porsi - GS-HIST-029,terminal_coffee_finance.demo_f07_income,0,100000
+tc_f07_october_030,2026-10-09,F07-HIST-20261009-030,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_030_cash,Penjualan Matcha 4 porsi - GS-HIST-030,terminal_coffee_finance.demo_f07_cash,112000,0
+,,,,,,,tc_f07_october_030_income,Penjualan Matcha 4 porsi - GS-HIST-030,terminal_coffee_finance.demo_f07_income,0,112000
+tc_f07_october_031,2026-10-10,F07-HIST-20261010-031,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_031_cash,Penjualan Chocolate 4 porsi - GS-HIST-031,terminal_coffee_finance.demo_f07_cash,104000,0
+,,,,,,,tc_f07_october_031_income,Penjualan Chocolate 4 porsi - GS-HIST-031,terminal_coffee_finance.demo_f07_income,0,104000
+tc_f07_october_032,2026-10-10,F07-HIST-20261010-032,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_032_cash,Penjualan Teh 4 porsi - GS-HIST-032,terminal_coffee_finance.demo_f07_cash,48000,0
+,,,,,,,tc_f07_october_032_income,Penjualan Teh 4 porsi - GS-HIST-032,terminal_coffee_finance.demo_f07_income,0,48000
+tc_f07_october_033,2026-10-10,F07-HIST-20261010-033,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_033_cash,Penjualan Roti bakar 4 porsi - GS-HIST-033,terminal_coffee_finance.demo_f07_cash,80000,0
+,,,,,,,tc_f07_october_033_income,Penjualan Roti bakar 4 porsi - GS-HIST-033,terminal_coffee_finance.demo_f07_income,0,80000
+tc_f07_october_034,2026-10-11,F07-HIST-20261011-034,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_034_cash,Penjualan Kopi susu 1 porsi - GS-HIST-034,terminal_coffee_finance.demo_f07_cash,22000,0
+,,,,,,,tc_f07_october_034_income,Penjualan Kopi susu 1 porsi - GS-HIST-034,terminal_coffee_finance.demo_f07_income,0,22000
+tc_f07_october_035,2026-10-11,F07-HIST-20261011-035,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_035_cash,Penjualan Americano 1 porsi - GS-HIST-035,terminal_coffee_finance.demo_f07_cash,18000,0
+,,,,,,,tc_f07_october_035_income,Penjualan Americano 1 porsi - GS-HIST-035,terminal_coffee_finance.demo_f07_income,0,18000
+tc_f07_october_036,2026-10-11,F07-HIST-20261011-036,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_036_cash,Penjualan Latte 1 porsi - GS-HIST-036,terminal_coffee_finance.demo_f07_cash,25000,0
+,,,,,,,tc_f07_october_036_income,Penjualan Latte 1 porsi - GS-HIST-036,terminal_coffee_finance.demo_f07_income,0,25000
+tc_f07_october_037,2026-10-11,F07-HIST-20261011-037,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_037_cash,Penjualan Cappuccino 1 porsi - GS-HIST-037,terminal_coffee_finance.demo_f07_cash,25000,0
+,,,,,,,tc_f07_october_037_income,Penjualan Cappuccino 1 porsi - GS-HIST-037,terminal_coffee_finance.demo_f07_income,0,25000
+tc_f07_october_038,2026-10-12,F07-HIST-20261012-038,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_038_cash,Penjualan Matcha 1 porsi - GS-HIST-038,terminal_coffee_finance.demo_f07_cash,28000,0
+,,,,,,,tc_f07_october_038_income,Penjualan Matcha 1 porsi - GS-HIST-038,terminal_coffee_finance.demo_f07_income,0,28000
+tc_f07_october_039,2026-10-12,F07-HIST-20261012-039,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_039_cash,Penjualan Chocolate 1 porsi - GS-HIST-039,terminal_coffee_finance.demo_f07_cash,26000,0
+,,,,,,,tc_f07_october_039_income,Penjualan Chocolate 1 porsi - GS-HIST-039,terminal_coffee_finance.demo_f07_income,0,26000
+tc_f07_october_040,2026-10-12,F07-HIST-20261012-040,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_040_cash,Penjualan Teh 1 porsi - GS-HIST-040,terminal_coffee_finance.demo_f07_cash,12000,0
+,,,,,,,tc_f07_october_040_income,Penjualan Teh 1 porsi - GS-HIST-040,terminal_coffee_finance.demo_f07_income,0,12000
+tc_f07_october_041,2026-10-13,F07-HIST-20261013-041,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_041_cash,Penjualan Roti bakar 1 porsi - GS-HIST-041,terminal_coffee_finance.demo_f07_cash,20000,0
+,,,,,,,tc_f07_october_041_income,Penjualan Roti bakar 1 porsi - GS-HIST-041,terminal_coffee_finance.demo_f07_income,0,20000
+tc_f07_october_042,2026-10-13,F07-HIST-20261013-042,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_042_cash,Penjualan Kopi susu 2 porsi - GS-HIST-042,terminal_coffee_finance.demo_f07_cash,44000,0
+,,,,,,,tc_f07_october_042_income,Penjualan Kopi susu 2 porsi - GS-HIST-042,terminal_coffee_finance.demo_f07_income,0,44000
+tc_f07_october_043,2026-10-13,F07-HIST-20261013-043,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_043_cash,Penjualan Americano 2 porsi - GS-HIST-043,terminal_coffee_finance.demo_f07_cash,36000,0
+,,,,,,,tc_f07_october_043_income,Penjualan Americano 2 porsi - GS-HIST-043,terminal_coffee_finance.demo_f07_income,0,36000
+tc_f07_october_044,2026-10-14,F07-HIST-20261014-044,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_044_cash,Penjualan Latte 2 porsi - GS-HIST-044,terminal_coffee_finance.demo_f07_cash,50000,0
+,,,,,,,tc_f07_october_044_income,Penjualan Latte 2 porsi - GS-HIST-044,terminal_coffee_finance.demo_f07_income,0,50000
+tc_f07_october_045,2026-10-14,F07-HIST-20261014-045,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_045_cash,Penjualan Cappuccino 2 porsi - GS-HIST-045,terminal_coffee_finance.demo_f07_cash,50000,0
+,,,,,,,tc_f07_october_045_income,Penjualan Cappuccino 2 porsi - GS-HIST-045,terminal_coffee_finance.demo_f07_income,0,50000
+tc_f07_october_046,2026-10-14,F07-HIST-20261014-046,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_046_cash,Penjualan Matcha 2 porsi - GS-HIST-046,terminal_coffee_finance.demo_f07_cash,56000,0
+,,,,,,,tc_f07_october_046_income,Penjualan Matcha 2 porsi - GS-HIST-046,terminal_coffee_finance.demo_f07_income,0,56000
+tc_f07_october_047,2026-10-15,F07-HIST-20261015-047,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_047_cash,Penjualan Chocolate 2 porsi - GS-HIST-047,terminal_coffee_finance.demo_f07_cash,52000,0
+,,,,,,,tc_f07_october_047_income,Penjualan Chocolate 2 porsi - GS-HIST-047,terminal_coffee_finance.demo_f07_income,0,52000
+tc_f07_october_048,2026-10-15,F07-HIST-20261015-048,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_048_cash,Penjualan Teh 2 porsi - GS-HIST-048,terminal_coffee_finance.demo_f07_cash,24000,0
+,,,,,,,tc_f07_october_048_income,Penjualan Teh 2 porsi - GS-HIST-048,terminal_coffee_finance.demo_f07_income,0,24000
+tc_f07_october_049,2026-10-15,F07-HIST-20261015-049,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_049_cash,Penjualan Roti bakar 2 porsi - GS-HIST-049,terminal_coffee_finance.demo_f07_cash,40000,0
+,,,,,,,tc_f07_october_049_income,Penjualan Roti bakar 2 porsi - GS-HIST-049,terminal_coffee_finance.demo_f07_income,0,40000
+tc_f07_october_050,2026-10-16,F07-HIST-20261016-050,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_050_cash,Penjualan Kopi susu 3 porsi - GS-HIST-050,terminal_coffee_finance.demo_f07_cash,66000,0
+,,,,,,,tc_f07_october_050_income,Penjualan Kopi susu 3 porsi - GS-HIST-050,terminal_coffee_finance.demo_f07_income,0,66000
+tc_f07_october_051,2026-10-16,F07-HIST-20261016-051,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_051_cash,Penjualan Americano 3 porsi - GS-HIST-051,terminal_coffee_finance.demo_f07_cash,54000,0
+,,,,,,,tc_f07_october_051_income,Penjualan Americano 3 porsi - GS-HIST-051,terminal_coffee_finance.demo_f07_income,0,54000
+tc_f07_october_052,2026-10-16,F07-HIST-20261016-052,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_052_cash,Penjualan Latte 3 porsi - GS-HIST-052,terminal_coffee_finance.demo_f07_cash,75000,0
+,,,,,,,tc_f07_october_052_income,Penjualan Latte 3 porsi - GS-HIST-052,terminal_coffee_finance.demo_f07_income,0,75000
+tc_f07_october_053,2026-10-16,F07-HIST-20261016-053,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_053_cash,Penjualan Cappuccino 3 porsi - GS-HIST-053,terminal_coffee_finance.demo_f07_cash,75000,0
+,,,,,,,tc_f07_october_053_income,Penjualan Cappuccino 3 porsi - GS-HIST-053,terminal_coffee_finance.demo_f07_income,0,75000
+tc_f07_october_054,2026-10-17,F07-HIST-20261017-054,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_054_cash,Penjualan Matcha 3 porsi - GS-HIST-054,terminal_coffee_finance.demo_f07_cash,84000,0
+,,,,,,,tc_f07_october_054_income,Penjualan Matcha 3 porsi - GS-HIST-054,terminal_coffee_finance.demo_f07_income,0,84000
+tc_f07_october_055,2026-10-17,F07-HIST-20261017-055,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_055_cash,Penjualan Chocolate 3 porsi - GS-HIST-055,terminal_coffee_finance.demo_f07_cash,78000,0
+,,,,,,,tc_f07_october_055_income,Penjualan Chocolate 3 porsi - GS-HIST-055,terminal_coffee_finance.demo_f07_income,0,78000
+tc_f07_october_056,2026-10-17,F07-HIST-20261017-056,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_056_cash,Penjualan Teh 3 porsi - GS-HIST-056,terminal_coffee_finance.demo_f07_cash,36000,0
+,,,,,,,tc_f07_october_056_income,Penjualan Teh 3 porsi - GS-HIST-056,terminal_coffee_finance.demo_f07_income,0,36000
+tc_f07_october_057,2026-10-18,F07-HIST-20261018-057,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_057_cash,Penjualan Roti bakar 3 porsi - GS-HIST-057,terminal_coffee_finance.demo_f07_cash,60000,0
+,,,,,,,tc_f07_october_057_income,Penjualan Roti bakar 3 porsi - GS-HIST-057,terminal_coffee_finance.demo_f07_income,0,60000
+tc_f07_october_058,2026-10-18,F07-HIST-20261018-058,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_058_cash,Penjualan Kopi susu 4 porsi - GS-HIST-058,terminal_coffee_finance.demo_f07_cash,88000,0
+,,,,,,,tc_f07_october_058_income,Penjualan Kopi susu 4 porsi - GS-HIST-058,terminal_coffee_finance.demo_f07_income,0,88000
+tc_f07_october_059,2026-10-18,F07-HIST-20261018-059,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_059_cash,Penjualan Americano 4 porsi - GS-HIST-059,terminal_coffee_finance.demo_f07_cash,72000,0
+,,,,,,,tc_f07_october_059_income,Penjualan Americano 4 porsi - GS-HIST-059,terminal_coffee_finance.demo_f07_income,0,72000
+tc_f07_october_060,2026-10-19,F07-HIST-20261019-060,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_060_cash,Penjualan Latte 4 porsi - GS-HIST-060,terminal_coffee_finance.demo_f07_cash,100000,0
+,,,,,,,tc_f07_october_060_income,Penjualan Latte 4 porsi - GS-HIST-060,terminal_coffee_finance.demo_f07_income,0,100000
+tc_f07_october_061,2026-10-19,F07-HIST-20261019-061,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_061_cash,Penjualan Cappuccino 4 porsi - GS-HIST-061,terminal_coffee_finance.demo_f07_cash,100000,0
+,,,,,,,tc_f07_october_061_income,Penjualan Cappuccino 4 porsi - GS-HIST-061,terminal_coffee_finance.demo_f07_income,0,100000
+tc_f07_october_062,2026-10-19,F07-HIST-20261019-062,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_062_cash,Penjualan Matcha 4 porsi - GS-HIST-062,terminal_coffee_finance.demo_f07_cash,112000,0
+,,,,,,,tc_f07_october_062_income,Penjualan Matcha 4 porsi - GS-HIST-062,terminal_coffee_finance.demo_f07_income,0,112000
+tc_f07_october_063,2026-10-20,F07-HIST-20261020-063,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_063_cash,Penjualan Chocolate 4 porsi - GS-HIST-063,terminal_coffee_finance.demo_f07_cash,104000,0
+,,,,,,,tc_f07_october_063_income,Penjualan Chocolate 4 porsi - GS-HIST-063,terminal_coffee_finance.demo_f07_income,0,104000
+tc_f07_october_064,2026-10-20,F07-HIST-20261020-064,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_064_cash,Penjualan Teh 4 porsi - GS-HIST-064,terminal_coffee_finance.demo_f07_cash,48000,0
+,,,,,,,tc_f07_october_064_income,Penjualan Teh 4 porsi - GS-HIST-064,terminal_coffee_finance.demo_f07_income,0,48000
+tc_f07_october_065,2026-10-20,F07-HIST-20261020-065,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_065_cash,Penjualan Roti bakar 4 porsi - GS-HIST-065,terminal_coffee_finance.demo_f07_cash,80000,0
+,,,,,,,tc_f07_october_065_income,Penjualan Roti bakar 4 porsi - GS-HIST-065,terminal_coffee_finance.demo_f07_income,0,80000
+tc_f07_october_066,2026-10-21,F07-HIST-20261021-066,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_066_cash,Penjualan Kopi susu 1 porsi - GS-HIST-066,terminal_coffee_finance.demo_f07_cash,22000,0
+,,,,,,,tc_f07_october_066_income,Penjualan Kopi susu 1 porsi - GS-HIST-066,terminal_coffee_finance.demo_f07_income,0,22000
+tc_f07_october_067,2026-10-21,F07-HIST-20261021-067,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_067_cash,Penjualan Americano 1 porsi - GS-HIST-067,terminal_coffee_finance.demo_f07_cash,18000,0
+,,,,,,,tc_f07_october_067_income,Penjualan Americano 1 porsi - GS-HIST-067,terminal_coffee_finance.demo_f07_income,0,18000
+tc_f07_october_068,2026-10-21,F07-HIST-20261021-068,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_068_cash,Penjualan Latte 1 porsi - GS-HIST-068,terminal_coffee_finance.demo_f07_cash,25000,0
+,,,,,,,tc_f07_october_068_income,Penjualan Latte 1 porsi - GS-HIST-068,terminal_coffee_finance.demo_f07_income,0,25000
+tc_f07_october_069,2026-10-21,F07-HIST-20261021-069,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_069_cash,Penjualan Cappuccino 1 porsi - GS-HIST-069,terminal_coffee_finance.demo_f07_cash,25000,0
+,,,,,,,tc_f07_october_069_income,Penjualan Cappuccino 1 porsi - GS-HIST-069,terminal_coffee_finance.demo_f07_income,0,25000
+tc_f07_october_070,2026-10-22,F07-HIST-20261022-070,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_070_cash,Penjualan Matcha 1 porsi - GS-HIST-070,terminal_coffee_finance.demo_f07_cash,28000,0
+,,,,,,,tc_f07_october_070_income,Penjualan Matcha 1 porsi - GS-HIST-070,terminal_coffee_finance.demo_f07_income,0,28000
+tc_f07_october_071,2026-10-22,F07-HIST-20261022-071,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_071_cash,Penjualan Chocolate 1 porsi - GS-HIST-071,terminal_coffee_finance.demo_f07_cash,26000,0
+,,,,,,,tc_f07_october_071_income,Penjualan Chocolate 1 porsi - GS-HIST-071,terminal_coffee_finance.demo_f07_income,0,26000
+tc_f07_october_072,2026-10-22,F07-HIST-20261022-072,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_072_cash,Penjualan Teh 1 porsi - GS-HIST-072,terminal_coffee_finance.demo_f07_cash,12000,0
+,,,,,,,tc_f07_october_072_income,Penjualan Teh 1 porsi - GS-HIST-072,terminal_coffee_finance.demo_f07_income,0,12000
+tc_f07_october_073,2026-10-23,F07-HIST-20261023-073,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_073_cash,Penjualan Roti bakar 1 porsi - GS-HIST-073,terminal_coffee_finance.demo_f07_cash,20000,0
+,,,,,,,tc_f07_october_073_income,Penjualan Roti bakar 1 porsi - GS-HIST-073,terminal_coffee_finance.demo_f07_income,0,20000
+tc_f07_october_074,2026-10-23,F07-HIST-20261023-074,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_074_cash,Penjualan Kopi susu 2 porsi - GS-HIST-074,terminal_coffee_finance.demo_f07_cash,44000,0
+,,,,,,,tc_f07_october_074_income,Penjualan Kopi susu 2 porsi - GS-HIST-074,terminal_coffee_finance.demo_f07_income,0,44000
+tc_f07_october_075,2026-10-23,F07-HIST-20261023-075,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_075_cash,Penjualan Americano 2 porsi - GS-HIST-075,terminal_coffee_finance.demo_f07_cash,36000,0
+,,,,,,,tc_f07_october_075_income,Penjualan Americano 2 porsi - GS-HIST-075,terminal_coffee_finance.demo_f07_income,0,36000
+tc_f07_october_076,2026-10-24,F07-HIST-20261024-076,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_076_cash,Penjualan Latte 2 porsi - GS-HIST-076,terminal_coffee_finance.demo_f07_cash,50000,0
+,,,,,,,tc_f07_october_076_income,Penjualan Latte 2 porsi - GS-HIST-076,terminal_coffee_finance.demo_f07_income,0,50000
+tc_f07_october_077,2026-10-24,F07-HIST-20261024-077,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_077_cash,Penjualan Cappuccino 2 porsi - GS-HIST-077,terminal_coffee_finance.demo_f07_cash,50000,0
+,,,,,,,tc_f07_october_077_income,Penjualan Cappuccino 2 porsi - GS-HIST-077,terminal_coffee_finance.demo_f07_income,0,50000
+tc_f07_october_078,2026-10-24,F07-HIST-20261024-078,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_078_cash,Penjualan Matcha 2 porsi - GS-HIST-078,terminal_coffee_finance.demo_f07_cash,56000,0
+,,,,,,,tc_f07_october_078_income,Penjualan Matcha 2 porsi - GS-HIST-078,terminal_coffee_finance.demo_f07_income,0,56000
+tc_f07_october_079,2026-10-25,F07-HIST-20261025-079,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_079_cash,Penjualan Chocolate 2 porsi - GS-HIST-079,terminal_coffee_finance.demo_f07_cash,52000,0
+,,,,,,,tc_f07_october_079_income,Penjualan Chocolate 2 porsi - GS-HIST-079,terminal_coffee_finance.demo_f07_income,0,52000
+tc_f07_october_080,2026-10-25,F07-HIST-20261025-080,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_080_cash,Penjualan Teh 2 porsi - GS-HIST-080,terminal_coffee_finance.demo_f07_cash,24000,0
+,,,,,,,tc_f07_october_080_income,Penjualan Teh 2 porsi - GS-HIST-080,terminal_coffee_finance.demo_f07_income,0,24000
+tc_f07_october_081,2026-10-25,F07-HIST-20261025-081,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_081_cash,Penjualan Roti bakar 2 porsi - GS-HIST-081,terminal_coffee_finance.demo_f07_cash,40000,0
+,,,,,,,tc_f07_october_081_income,Penjualan Roti bakar 2 porsi - GS-HIST-081,terminal_coffee_finance.demo_f07_income,0,40000
+tc_f07_october_082,2026-10-26,F07-HIST-20261026-082,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_082_cash,Penjualan Kopi susu 3 porsi - GS-HIST-082,terminal_coffee_finance.demo_f07_cash,66000,0
+,,,,,,,tc_f07_october_082_income,Penjualan Kopi susu 3 porsi - GS-HIST-082,terminal_coffee_finance.demo_f07_income,0,66000
+tc_f07_october_083,2026-10-26,F07-HIST-20261026-083,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_083_cash,Penjualan Americano 3 porsi - GS-HIST-083,terminal_coffee_finance.demo_f07_cash,54000,0
+,,,,,,,tc_f07_october_083_income,Penjualan Americano 3 porsi - GS-HIST-083,terminal_coffee_finance.demo_f07_income,0,54000
+tc_f07_october_084,2026-10-26,F07-HIST-20261026-084,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_084_cash,Penjualan Latte 3 porsi - GS-HIST-084,terminal_coffee_finance.demo_f07_cash,75000,0
+,,,,,,,tc_f07_october_084_income,Penjualan Latte 3 porsi - GS-HIST-084,terminal_coffee_finance.demo_f07_income,0,75000
+tc_f07_october_085,2026-10-26,F07-HIST-20261026-085,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_085_cash,Penjualan Cappuccino 3 porsi - GS-HIST-085,terminal_coffee_finance.demo_f07_cash,75000,0
+,,,,,,,tc_f07_october_085_income,Penjualan Cappuccino 3 porsi - GS-HIST-085,terminal_coffee_finance.demo_f07_income,0,75000
+tc_f07_october_086,2026-10-27,F07-HIST-20261027-086,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_086_cash,Penjualan Matcha 3 porsi - GS-HIST-086,terminal_coffee_finance.demo_f07_cash,84000,0
+,,,,,,,tc_f07_october_086_income,Penjualan Matcha 3 porsi - GS-HIST-086,terminal_coffee_finance.demo_f07_income,0,84000
+tc_f07_october_087,2026-10-27,F07-HIST-20261027-087,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_087_cash,Penjualan Chocolate 3 porsi - GS-HIST-087,terminal_coffee_finance.demo_f07_cash,78000,0
+,,,,,,,tc_f07_october_087_income,Penjualan Chocolate 3 porsi - GS-HIST-087,terminal_coffee_finance.demo_f07_income,0,78000
+tc_f07_october_088,2026-10-27,F07-HIST-20261027-088,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_088_cash,Penjualan Teh 3 porsi - GS-HIST-088,terminal_coffee_finance.demo_f07_cash,36000,0
+,,,,,,,tc_f07_october_088_income,Penjualan Teh 3 porsi - GS-HIST-088,terminal_coffee_finance.demo_f07_income,0,36000
+tc_f07_october_089,2026-10-28,F07-HIST-20261028-089,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_089_cash,Penjualan Roti bakar 3 porsi - GS-HIST-089,terminal_coffee_finance.demo_f07_cash,60000,0
+,,,,,,,tc_f07_october_089_income,Penjualan Roti bakar 3 porsi - GS-HIST-089,terminal_coffee_finance.demo_f07_income,0,60000
+tc_f07_october_090,2026-10-28,F07-HIST-20261028-090,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_090_cash,Penjualan Kopi susu 4 porsi - GS-HIST-090,terminal_coffee_finance.demo_f07_cash,88000,0
+,,,,,,,tc_f07_october_090_income,Penjualan Kopi susu 4 porsi - GS-HIST-090,terminal_coffee_finance.demo_f07_income,0,88000
+tc_f07_october_091,2026-10-28,F07-HIST-20261028-091,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_091_cash,Penjualan Americano 4 porsi - GS-HIST-091,terminal_coffee_finance.demo_f07_cash,72000,0
+,,,,,,,tc_f07_october_091_income,Penjualan Americano 4 porsi - GS-HIST-091,terminal_coffee_finance.demo_f07_income,0,72000
+tc_f07_october_092,2026-10-29,F07-HIST-20261029-092,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_092_cash,Penjualan Latte 4 porsi - GS-HIST-092,terminal_coffee_finance.demo_f07_cash,100000,0
+,,,,,,,tc_f07_october_092_income,Penjualan Latte 4 porsi - GS-HIST-092,terminal_coffee_finance.demo_f07_income,0,100000
+tc_f07_october_093,2026-10-29,F07-HIST-20261029-093,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_093_cash,Penjualan Cappuccino 4 porsi - GS-HIST-093,terminal_coffee_finance.demo_f07_cash,100000,0
+,,,,,,,tc_f07_october_093_income,Penjualan Cappuccino 4 porsi - GS-HIST-093,terminal_coffee_finance.demo_f07_income,0,100000
+tc_f07_october_094,2026-10-29,F07-HIST-20261029-094,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_094_cash,Penjualan Matcha 4 porsi - GS-HIST-094,terminal_coffee_finance.demo_f07_cash,112000,0
+,,,,,,,tc_f07_october_094_income,Penjualan Matcha 4 porsi - GS-HIST-094,terminal_coffee_finance.demo_f07_income,0,112000
+tc_f07_october_095,2026-10-30,F07-HIST-20261030-095,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_095_cash,Penjualan Chocolate 4 porsi - GS-HIST-095,terminal_coffee_finance.demo_f07_cash,104000,0
+,,,,,,,tc_f07_october_095_income,Penjualan Chocolate 4 porsi - GS-HIST-095,terminal_coffee_finance.demo_f07_income,0,104000
+tc_f07_october_096,2026-10-30,F07-HIST-20261030-096,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_096_cash,Penjualan Teh 4 porsi - GS-HIST-096,terminal_coffee_finance.demo_f07_cash,48000,0
+,,,,,,,tc_f07_october_096_income,Penjualan Teh 4 porsi - GS-HIST-096,terminal_coffee_finance.demo_f07_income,0,48000
+tc_f07_october_097,2026-10-30,F07-HIST-20261030-097,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_097_cash,Penjualan Roti bakar 4 porsi - GS-HIST-097,terminal_coffee_finance.demo_f07_cash,80000,0
+,,,,,,,tc_f07_october_097_income,Penjualan Roti bakar 4 porsi - GS-HIST-097,terminal_coffee_finance.demo_f07_income,0,80000
+tc_f07_october_098,2026-10-31,F07-HIST-20261031-098,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_098_cash,Penjualan Kopi susu 1 porsi - GS-HIST-098,terminal_coffee_finance.demo_f07_cash,22000,0
+,,,,,,,tc_f07_october_098_income,Penjualan Kopi susu 1 porsi - GS-HIST-098,terminal_coffee_finance.demo_f07_income,0,22000
+tc_f07_october_099,2026-10-31,F07-HIST-20261031-099,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_099_cash,Penjualan Americano 1 porsi - GS-HIST-099,terminal_coffee_finance.demo_f07_cash,18000,0
+,,,,,,,tc_f07_october_099_income,Penjualan Americano 1 porsi - GS-HIST-099,terminal_coffee_finance.demo_f07_income,0,18000
+tc_f07_october_100,2026-10-31,F07-HIST-20261031-100,entry,terminal_coffee_finance.demo_f07_journal,terminal_coffee_finance.demo_f07_outlet,transaction,tc_f07_october_100_cash,Penjualan Latte 1 porsi - GS-HIST-100,terminal_coffee_finance.demo_f07_cash,25000,0
+,,,,,,,tc_f07_october_100_income,Penjualan Latte 1 porsi - GS-HIST-100,terminal_coffee_finance.demo_f07_income,0,25000

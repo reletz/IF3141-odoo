@@ -1,5 +1,7 @@
 # Guide
 
+- [F-01 Integrasi POS dan F-07 Migrasi Historis](f01-f07.md): konfigurasi API, sinkronisasi otomatis, data CSV, demo, dan tes.
+
 Daftar bab guide yang akan ditulis (placeholder):
 
 1. Pengenalan Odoo dan arsitektur template

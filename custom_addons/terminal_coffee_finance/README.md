@@ -34,13 +34,13 @@ Pemasangan add-on menyiapkan outlet **DU** dan **Makmur**, jurnal umum **Penjual
 
 | Fitur | Yang perlu dicoba dulu |
 |---|---|
-| **F-01 Integrasi POS** | Impor CSV manual dengan outlet dan pemetaan akun yang benar. Cek jurnal draf dan hasil saat berkas diimpor ulang. Sinkronisasi otomatis dari POS masih perlu dilengkapi sesuai kebutuhan fitur. |
+| **F-01 Integrasi POS** | Jalankan mock API, aktifkan koneksi dan sinkronisasi tiap 15 menit. Periksa transaksi sumber, jurnal draf harian, duplikasi, dan riwayat kesalahan. [Panduan F-01/F-07](../../docs/f01-f07.md). |
 | **F-02 Rekonsiliasi harian** | Coba alur Captain mengirim rekap, Accounting memeriksa selisih, lalu klarifikasi dan validasi. Gunakan contoh yang sudah tersedia di `odoo_demo`. |
 | **F-03 Pemasukan dan pengeluaran** | Sebagai Finance atau Accounting, coba *Customer Invoice* untuk pendapatan non-POS dan *Vendor Bill* untuk pengeluaran. Cek outlet, jurnal hasil konfirmasi, dan kemungkinan pencatatan ganda dengan penjualan POS. |
 | **F-04 HPP dan omzet** | Sebagai Cost Control, coba pembelian, distribusi, dan pemakaian bahan. Cocokkan hasil analisis dua periode dengan jurnal terposting dan cek apakah data sumber serta hasil pemeriksaan dapat ditelusuri. |
 | **F-05 Buku besar** | Sebagai Accounting, pilih akun dan periode, lalu cek saldo awal, mutasi, saldo berjalan, saldo akhir, dan tautan ke jurnal sumber. |
 | **F-06 Laporan bulanan** | Cocokkan laba rugi dan arus kas dengan jurnal sumber. Jalankan pemeriksaan dan revisi bersama Business Support, lalu catat keputusan dengan akun CEO. |
-| **F-07 Impor historis** | Siapkan berkas untuk menu **Impor Saldo Awal dan Historis**. Cek saldo awal, tanggal batas migrasi, dan hasil impor ulang, termasuk jumlah baris serta nominal. |
+| **F-07 Impor historis** | Gunakan dua CSV contoh berisi masing-masing 200 baris melalui impor native, periksa cutoff dan External ID jurnal/baris, posting setelah verifikasi, lalu cocokkan saldo kas Rp19.410.000. Skenario acuan kecil Rp2.500.000 tersedia dari dua baris pertama setiap berkas. [Panduan F-01/F-07](../../docs/f01-f07.md). |
 | **F-08 Pengguna dan hak akses** | Atur pengguna serta perannya, lalu masuk dengan akun tersebut. Cek menu dan tindakan yang boleh dilakukan, termasuk akses Captain ke outlet penugasannya. |
 
 ## Isi demo untuk fitur masing-masing
