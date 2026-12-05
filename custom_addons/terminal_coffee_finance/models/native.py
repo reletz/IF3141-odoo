@@ -1,5 +1,5 @@
 from odoo import _, api, fields, models, Command
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import ValidationError
 
 
 class TerminalCoffeeOutletAnalytic(models.Model):
@@ -72,8 +72,47 @@ class ResUsers(models.Model):
 
     def _inverse_tc_roles(self):
         category = self.env.ref("terminal_coffee_finance.module_category_terminal_coffee")
+        base_user = self.env.ref("base.group_user")
         for user in self:
             old = user.groups_id.filtered(lambda group: group.category_id == category)
             requested = user.tc_role_ids.filtered(lambda group: group.category_id == category)
-            user.groups_id = [Command.unlink(group.id) for group in old - requested] + [
-                Command.link(group.id) for group in requested - old]
+            removed = old - requested
+            to_remove = removed
+            if removed:
+                removed_implied = removed.trans_implied_ids
+                retained = (user.groups_id - removed - removed_implied) | requested | base_user
+                to_remove = removed | (removed_implied - (retained | retained.trans_implied_ids))
+            commands = [Command.unlink(group.id) for group in to_remove] + [
+                Command.link(group.id) for group in requested - old
+            ]
+            if commands:
+                user.groups_id = commands
+
+    @api.constrains("groups_id", "tc_outlet_ids", "company_ids")
+    def _check_tc_access_restrictions(self):
+        system_group = self.env.ref("base.group_system", raise_if_not_found=False)
+        captain = self.env.ref("terminal_coffee_finance.group_reconciliation_captain", raise_if_not_found=False)
+        accounting = self.env.ref("terminal_coffee_finance.group_reconciliation_accounting", raise_if_not_found=False)
+        support = self.env.ref("terminal_coffee_finance.group_business_support", raise_if_not_found=False)
+        ceo = self.env.ref("terminal_coffee_finance.group_ceo", raise_if_not_found=False)
+        closing_roles = self.env["res.groups"].union(*(group for group in (accounting, support, ceo) if group))
+        for user in self:
+            user_sudo = user.sudo()
+            invalid_outlets = user_sudo.tc_outlet_ids.filtered(
+                lambda outlet: outlet.company_id not in user_sudo.company_ids
+            )
+            if invalid_outlets:
+                raise ValidationError(_("Outlet penugasan harus termasuk dalam perusahaan yang diizinkan bagi pengguna."))
+            user_groups = user_sudo.groups_id
+            is_system = bool(system_group and system_group in (user_groups | user_groups.trans_implied_ids))
+            if is_system or user_sudo.share:
+                continue
+            if len(user_groups & closing_roles) > 1:
+                raise ValidationError(_(
+                    "Pemisahan tugas: pengguna tidak boleh merangkap lebih dari satu peran antara "
+                    "Accounting, Kepala Business Support, dan CEO."
+                ))
+            if captain and accounting and captain in user_groups and accounting in user_groups:
+                raise ValidationError(_(
+                    "Pemisahan tugas: pengguna tidak boleh merangkap peran Captain dan Accounting."
+                ))

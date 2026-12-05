@@ -1,50 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo noupdate="1">
-  <!-- F-03: Demo data untuk Pencatatan Rekapitulasi Kas dan Pembayaran Nontunai Harian -->
-  <!-- Skenario: Captain Makmur, 14 November 2026, kas 775.000, QRIS 1.600.000 -->
-
-  <record id="demo_f03_outlet_makmur" model="terminal.coffee.outlet">
-    <field name="name">Terminal Coffee Makmur</field>
-    <field name="code">MC</field>
-    <field name="company_id" ref="base.main_company"/>
-  </record>
-
-  <!-- F-03: Rekap kas harian yang sudah disubmit -->
   <record id="demo_f03_recap_makmur_14nov" model="terminal.coffee.reconciliation">
     <field name="date">2026-11-14</field>
     <field name="outlet_id" model="terminal.coffee.outlet"
-           search="[('company_id', '=', ref('base.main_company')), ('code', '=', 'MC')]"/>
+           search="[('company_id', '=', ref('base.main_company')), ('code', '=', 'MAKMUR')]"/>
     <field name="is_sample" eval="True"/>
     <field name="cash_amount" eval="775000"/>
     <field name="cash_note">Penerimaan kas tunai.</field>
-    <field name="state">submitted</field>
-  </record>
-
-  <!-- F-03: Pembayaran nontunai QRIS yang ditambahkan Accounting -->
-  <record id="demo_f03_qris_makmur_14nov" model="terminal.coffee.payment">
-    <field name="reconciliation_id" ref="demo_f03_recap_makmur_14nov"/>
-    <field name="method">qris</field>
-    <field name="reference">DEMO-F03-QRIS-MC</field>
-    <field name="amount" eval="1600000"/>
-  </record>
-
-  <!-- F-03: Skenario rejeksi - tanggal salah -->
-  <record id="demo_f03_recap_salah_tanggal" model="terminal.coffee.reconciliation">
-    <field name="date">2026-11-15</field>
-    <field name="outlet_id" model="terminal.coffee.outlet"
-           search="[('company_id', '=', ref('base.main_company')), ('code', '=', 'MC')]"/>
-    <field name="is_sample" eval="True"/>
-    <field name="cash_amount" eval="500000"/>
-  </record>
-
-  <!-- F-03: Additional recap for Makmur on different date -->
-  <record id="demo_f03_recap_makmur_10nov" model="terminal.coffee.reconciliation">
-    <field name="date">2026-11-10</field>
-    <field name="outlet_id" model="terminal.coffee.outlet"
-           search="[('company_id', '=', ref('base.main_company')), ('code', '=', 'MC')]"/>
-    <field name="is_sample" eval="True"/>
-    <field name="cash_amount" eval="800000"/>
-    <field name="cash_note">Rekap kas awal November.</field>
-    <field name="state">draft</field>
   </record>
 </odoo>

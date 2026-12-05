@@ -2,7 +2,7 @@ import base64
 import csv
 import io
 import math
-from odoo import api, fields, models, Command, _
+from odoo import api, fields, models, _
 from odoo.exceptions import UserError
 
 
@@ -61,19 +61,17 @@ class TerminalCoffeePOSImport(models.TransientModel):
         created, duplicates = self.env["account.move"], 0
         with self.env.cr.savepoint():
             for reference, date, cash, non_cash in parsed:
+                if self.env["terminal.coffee.pos.transaction"].search_count([
+                    ("company_id", "=", self.company_id.id), ("outlet_id", "=", self.outlet_id.id), ("date", "=", date)]):
+                    raise UserError(_("Transaksi API sudah diterima pada outlet/tanggal ini. Gunakan sinkronisasi API untuk mencegah pendapatan ganda."))
                 key = "%s/%s" % (self.outlet_id.code, reference)
                 if self.env["account.move"].search_count([("company_id", "=", self.company_id.id), ("tc_pos_reference", "=", key)]):
                     duplicates += 1
                     continue
-                commands = []
-                for account, value in [(self.cash_account_id, cash), (self.bank_account_id, non_cash)]:
-                    if value:
-                        commands.append(Command.create({"account_id": account.id, "name": reference, "debit": value}))
-                commands.append(Command.create({"account_id": self.sales_account_id.id,
-                    "name": "Penjualan POS " + reference, "credit": cash + non_cash}))
-                created |= self.env["account.move"].create({"move_type": "entry", "date": date,
-                    "company_id": self.company_id.id, "journal_id": self.journal_id.id,
-                    "tc_outlet_id": self.outlet_id.id, "tc_pos_reference": key, "ref": reference, "line_ids": commands})
+                values = self.outlet_id._pos_move_values(date, key, cash, non_cash, mapping=(
+                    self.journal_id, self.sales_account_id, self.cash_account_id, self.bank_account_id))
+                values["ref"] = reference
+                created |= self.env["account.move"].create(values)
         self.result_note = _("%s jurnal draf Odoo dibuat; %s rekap duplikat dilewati. Jurnal diperiksa Accounting sebelum posting.", len(created), duplicates)
         action = self.env["ir.actions.actions"]._for_xml_id("account.action_move_journal_line")
         action.update(domain=[("id", "in", created.ids)] if created else [("company_id", "=", self.company_id.id),

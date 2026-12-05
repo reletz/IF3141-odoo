@@ -5,3 +5,6 @@ from . import materials
 from . import closing
 from . import initial_configuration
 from . import demo
+from . import pos_accounting
+from . import pos_sync
+from . import historical_import

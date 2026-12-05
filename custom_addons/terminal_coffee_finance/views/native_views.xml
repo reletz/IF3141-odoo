@@ -80,7 +80,7 @@
         <page string="Terminal Coffee" groups="base.group_system">
           <group>
             <field name="tc_role_ids" widget="many2many_tags" options="{'no_create': True}" domain="[('category_id','=',%(module_category_terminal_coffee)d)]"/>
-            <field name="tc_outlet_ids" widget="many2many_tags" options="{'no_create': True}"/>
+            <field name="tc_outlet_ids" widget="many2many_tags" options="{'no_create': True}" domain="[('company_id', 'in', company_ids)]"/>
           </group>
         </page>
       </xpath>

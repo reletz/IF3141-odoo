@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+  <record id="demo_f04_account_cogs" model="account.account">
+    <field name="company_id" ref="base.main_company"/>
+    <field name="code">TCDEMO005</field>
+    <field name="name">HPP Bahan Baku (Demo)</field>
+    <field name="account_type">expense_direct_cost</field>
+  </record>
+
+  <record id="demo_f04_partner_supplier" model="res.partner">
+    <field name="name">Roastery Nusantara (Demo)</field>
+    <field name="supplier_rank" eval="1"/>
+  </record>
+
+  <record id="demo_f04_product_coffee_beans" model="product.product">
+    <field name="name">Biji Kopi Arabika 1 kg</field>
+    <field name="detailed_type">product</field>
+    <field name="uom_id" ref="uom.product_uom_kgm"/>
+    <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+    <field name="standard_price" eval="145000"/>
+    <field name="list_price" eval="145000"/>
+    <field name="purchase_ok" eval="True"/>
+    <field name="sale_ok" eval="False"/>
+    <field name="taxes_id" eval="[Command.clear()]"/>
+    <field name="supplier_taxes_id" eval="[Command.clear()]"/>
+    <field name="property_account_expense_id" ref="demo_f04_account_cogs"/>
+  </record>
+
+  <record id="demo_f04_purchase_du" model="purchase.order">
+    <field name="company_id" ref="base.main_company"/>
+    <field name="partner_id" ref="demo_f04_partner_supplier"/>
+    <field name="tc_outlet_id" model="terminal.coffee.outlet"
+           search="[('company_id', '=', ref('base.main_company')), ('code', '=', 'DU')]"/>
+    <field name="date_order">2026-11-05 03:00:00</field>
+    <field name="partner_ref">DEMO-F04-PO-001</field>
+  </record>
+  <record id="demo_f04_purchase_line_du" model="purchase.order.line">
+    <field name="order_id" ref="demo_f04_purchase_du"/>
+    <field name="product_id" ref="demo_f04_product_coffee_beans"/>
+    <field name="name">Biji Kopi Arabika 1 kg</field>
+    <field name="product_qty" eval="20"/>
+    <field name="product_uom" ref="uom.product_uom_kgm"/>
+    <field name="price_unit" eval="145000"/>
+    <field name="date_planned">2026-11-05 03:00:00</field>
+    <field name="taxes_id" eval="[Command.clear()]"/>
+  </record>
+  <function model="purchase.order" name="button_confirm" eval="[[ref('demo_f04_purchase_du')]]"/>
+
+  <record id="demo_f04_distribution_du" model="stock.picking">
+    <field name="picking_type_id" model="stock.picking.type"
+           search="[('warehouse_id.company_id', '=', ref('base.main_company')), ('code', '=', 'internal')]"/>
+    <field name="location_id" model="stock.location"
+           search="[('company_id', '=', ref('base.main_company')), ('usage', '=', 'internal'), ('tc_outlet_id', '=', False)]"/>
+    <field name="location_dest_id" model="stock.location"
+           search="[('company_id', '=', ref('base.main_company')), ('usage', '=', 'internal'), ('tc_outlet_id.code', '=', 'DU')]"/>
+    <field name="tc_outlet_id" model="terminal.coffee.outlet"
+           search="[('company_id', '=', ref('base.main_company')), ('code', '=', 'DU')]"/>
+    <field name="tc_material_purpose">distribution</field>
+    <field name="tc_distribution_reference">DIST-DU-202611-001</field>
+    <field name="scheduled_date">2026-11-06 03:00:00</field>
+  </record>
+  <record id="demo_f04_distribution_move_du" model="stock.move">
+    <field name="name">Distribusi Biji Kopi Arabika DU</field>
+    <field name="picking_id" ref="demo_f04_distribution_du"/>
+    <field name="product_id" ref="demo_f04_product_coffee_beans"/>
+    <field name="product_uom_qty" eval="5"/>
+    <field name="product_uom" ref="uom.product_uom_kgm"/>
+    <field name="location_id" model="stock.location"
+           search="[('company_id', '=', ref('base.main_company')), ('usage', '=', 'internal'), ('tc_outlet_id', '=', False)]"/>
+    <field name="location_dest_id" model="stock.location"
+           search="[('company_id', '=', ref('base.main_company')), ('usage', '=', 'internal'), ('tc_outlet_id.code', '=', 'DU')]"/>
+  </record>
+  <function model="stock.picking" name="action_confirm" eval="[[ref('demo_f04_distribution_du')]]"/>
+
+  <record id="demo_f04_consumption_du" model="stock.picking">
+    <field name="picking_type_id" model="stock.picking.type"
+           search="[('warehouse_id.company_id', '=', ref('base.main_company')), ('code', '=', 'internal')]"/>
+    <field name="location_id" model="stock.location"
+           search="[('company_id', '=', ref('base.main_company')), ('usage', '=', 'internal'), ('tc_outlet_id.code', '=', 'DU')]"/>
+    <field name="location_dest_id" model="stock.location"
+           search="[('company_id', '=', ref('base.main_company')), ('usage', 'in', ('inventory', 'production')), ('name', '=ilike', 'Pemakaian Bahan')]"/>
+    <field name="tc_outlet_id" model="terminal.coffee.outlet"
+           search="[('company_id', '=', ref('base.main_company')), ('code', '=', 'DU')]"/>
+    <field name="tc_material_purpose">consumption</field>
+    <field name="scheduled_date">2026-11-10 03:00:00</field>
+  </record>
+  <record id="demo_f04_consumption_move_du" model="stock.move">
+    <field name="name">Pemakaian Biji Kopi Arabika DU</field>
+    <field name="picking_id" ref="demo_f04_consumption_du"/>
+    <field name="product_id" ref="demo_f04_product_coffee_beans"/>
+    <field name="product_uom_qty" eval="2"/>
+    <field name="product_uom" ref="uom.product_uom_kgm"/>
+    <field name="location_id" model="stock.location"
+           search="[('company_id', '=', ref('base.main_company')), ('usage', '=', 'internal'), ('tc_outlet_id.code', '=', 'DU')]"/>
+    <field name="location_dest_id" model="stock.location"
+           search="[('company_id', '=', ref('base.main_company')), ('usage', 'in', ('inventory', 'production')), ('name', '=ilike', 'Pemakaian Bahan')]"/>
+  </record>
+  <function model="stock.picking" name="action_confirm" eval="[[ref('demo_f04_consumption_du')]]"/>
+
+  <!-- F-02 demo already posts Rp2.400.000 DU revenue on 2026-11-14; add Rp1.600.000 so total Nov DU revenue is Rp4.000.000. -->
+  <record id="demo_f04_move_nov_du" model="account.move">
+    <field name="company_id" ref="base.main_company"/>
+    <field name="move_type">entry</field>
+    <field name="date">2026-11-20</field>
+    <field name="journal_id" model="account.journal"
+           search="[('company_id', '=', ref('base.main_company')), ('code', '=', 'MISC'), ('type', '=', 'general')]"/>
+    <field name="tc_outlet_id" model="terminal.coffee.outlet"
+           search="[('company_id', '=', ref('base.main_company')), ('code', '=', 'DU')]"/>
+    <field name="ref">DEMO-F04-DU-NOV-001</field>
+    <field name="line_ids" eval="[
+        Command.create({'name': 'Pendapatan Tambahan DU Nov 2026', 'account_id': ref('demo_shared_account_bank'), 'debit': 1600000}),
+        Command.create({'name': 'Omzet Pendukung DU Nov 2026', 'account_id': ref('demo_shared_account_income'), 'credit': 1600000}),
+        Command.create({'name': 'HPP Bahan Baku DU Nov 2026', 'account_id': ref('demo_f04_account_cogs'), 'debit': 1000000}),
+        Command.create({'name': 'Penyelesaian HPP DU Nov 2026', 'account_id': ref('demo_shared_account_bank'), 'credit': 1000000}),
+    ]"/>
+  </record>
+
+  <record id="demo_f04_move_oct_du" model="account.move">
+    <field name="company_id" ref="base.main_company"/>
+    <field name="move_type">entry</field>
+    <field name="date">2026-10-25</field>
+    <field name="journal_id" model="account.journal"
+           search="[('company_id', '=', ref('base.main_company')), ('code', '=', 'MISC'), ('type', '=', 'general')]"/>
+    <field name="tc_outlet_id" model="terminal.coffee.outlet"
+           search="[('company_id', '=', ref('base.main_company')), ('code', '=', 'DU')]"/>
+    <field name="ref">DEMO-F04-DU-OCT-001</field>
+    <field name="line_ids" eval="[
+        Command.create({'name': 'Penerimaan Omzet DU Okt 2026', 'account_id': ref('demo_shared_account_bank'), 'debit': 3000000}),
+        Command.create({'name': 'Omzet DU Okt 2026', 'account_id': ref('demo_shared_account_income'), 'credit': 3000000}),
+        Command.create({'name': 'HPP Bahan Baku DU Okt 2026', 'account_id': ref('demo_f04_account_cogs'), 'debit': 900000}),
+        Command.create({'name': 'Penyelesaian HPP DU Okt 2026', 'account_id': ref('demo_shared_account_bank'), 'credit': 900000}),
+    ]"/>
+  </record>
+  <function model="account.move" name="action_post" eval="[[ref('demo_f04_move_oct_du'), ref('demo_f04_move_nov_du')]]"/>
+
+  <record id="demo_f04_cost_analysis_du_nov" model="terminal.coffee.cost.analysis">
+    <field name="company_id" ref="base.main_company"/>
+    <field name="outlet_id" model="terminal.coffee.outlet"
+           search="[('company_id', '=', ref('base.main_company')), ('code', '=', 'DU')]"/>
+    <field name="date_from">2026-11-01</field>
+    <field name="date_to">2026-11-30</field>
+    <field name="compare_from">2026-10-01</field>
+    <field name="compare_to">2026-10-31</field>
+    <field name="state">draft</field>
+  </record>
+</odoo>
