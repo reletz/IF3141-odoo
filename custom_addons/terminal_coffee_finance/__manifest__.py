@@ -30,6 +30,7 @@
         "demo/02_reconciliation.xml",
         "demo/08_access.xml",
         "demo/04_cost_analysis.xml",
+        "demo/06_monthly_report.xml",
         "demo/01_07_integration.xml",
     ],
 }

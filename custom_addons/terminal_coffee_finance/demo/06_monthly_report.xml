@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+  <function model="terminal.coffee.outlet" name="_check_demo_database"/>
+
+  <record id="demo_f06_account_cash" model="account.account">
+    <field name="company_id" ref="base.main_company"/>
+    <field name="code">TCDEMO601</field>
+    <field name="name">Kas Operasional Makmur (Demo F-06)</field>
+    <field name="account_type">asset_cash</field>
+  </record>
+  <record id="demo_f06_account_bank" model="account.account">
+    <field name="company_id" ref="base.main_company"/>
+    <field name="code">TCDEMO602</field>
+    <field name="name">Bank Makmur (Demo F-06)</field>
+    <field name="account_type">asset_cash</field>
+  </record>
+  <record id="demo_f06_account_receivable" model="account.account">
+    <field name="company_id" ref="base.main_company"/>
+    <field name="code">TCDEMO603</field>
+    <field name="name">Piutang Katering Makmur (Demo F-06)</field>
+    <field name="account_type">asset_receivable</field>
+    <field name="reconcile" eval="True"/>
+  </record>
+  <record id="demo_f06_account_payable" model="account.account">
+    <field name="company_id" ref="base.main_company"/>
+    <field name="code">TCDEMO604</field>
+    <field name="name">Utang Usaha Makmur (Demo F-06)</field>
+    <field name="account_type">liability_payable</field>
+    <field name="reconcile" eval="True"/>
+  </record>
+  <record id="demo_f06_account_capital" model="account.account">
+    <field name="company_id" ref="base.main_company"/>
+    <field name="code">TCDEMO605</field>
+    <field name="name">Modal Saldo Awal Makmur (Demo F-06)</field>
+    <field name="account_type">equity</field>
+  </record>
+  <record id="demo_f06_account_income" model="account.account">
+    <field name="company_id" ref="base.main_company"/>
+    <field name="code">TCDEMO606</field>
+    <field name="name">Pendapatan Makmur (Demo F-06)</field>
+    <field name="account_type">income</field>
+  </record>
+  <record id="demo_f06_account_cogs" model="account.account">
+    <field name="company_id" ref="base.main_company"/>
+    <field name="code">TCDEMO607</field>
+    <field name="name">HPP Bahan Baku Makmur (Demo F-06)</field>
+    <field name="account_type">expense_direct_cost</field>
+  </record>
+  <record id="demo_f06_account_expense" model="account.account">
+    <field name="company_id" ref="base.main_company"/>
+    <field name="code">TCDEMO608</field>
+    <field name="name">Biaya Operasional Makmur (Demo F-06)</field>
+    <field name="account_type">expense</field>
+  </record>
+
+  <record id="demo_f06_partner_customer" model="res.partner">
+    <field name="name">Katering Kantor Makmur (Demo)</field>
+    <field name="customer_rank" eval="1"/>
+  </record>
+  <record id="demo_f06_partner_supplier" model="res.partner">
+    <field name="name">Pemasok Bahan Makmur (Demo)</field>
+    <field name="supplier_rank" eval="1"/>
+  </record>
+
+  <record id="demo_f06_move_opening" model="account.move">
+    <field name="company_id" ref="base.main_company"/>
+    <field name="move_type">entry</field>
+    <field name="date">2026-10-31</field>
+    <field name="journal_id" model="account.journal"
+           search="[('company_id', '=', ref('base.main_company')), ('code', '=', 'MISC'), ('type', '=', 'general')]"/>
+    <field name="tc_outlet_id" model="terminal.coffee.outlet"
+           search="[('company_id', '=', ref('base.main_company')), ('code', '=', 'MAKMUR')]"/>
+    <field name="ref">DEMO-F06-MKM-OPEN</field>
+    <field name="line_ids" eval="[
+        Command.create({'name': 'Saldo awal kas Makmur', 'account_id': ref('demo_f06_account_cash'), 'debit': 2000000}),
+        Command.create({'name': 'Saldo awal bank Makmur', 'account_id': ref('demo_f06_account_bank'), 'debit': 500000}),
+        Command.create({'name': 'Modal saldo awal Makmur', 'account_id': ref('demo_f06_account_capital'), 'credit': 2500000}),
+    ]"/>
+  </record>
+
+  <record id="demo_f06_move_cogs" model="account.move">
+    <field name="company_id" ref="base.main_company"/>
+    <field name="move_type">entry</field>
+    <field name="date">2026-11-10</field>
+    <field name="journal_id" model="account.journal"
+           search="[('company_id', '=', ref('base.main_company')), ('code', '=', 'MISC'), ('type', '=', 'general')]"/>
+    <field name="tc_outlet_id" model="terminal.coffee.outlet"
+           search="[('company_id', '=', ref('base.main_company')), ('code', '=', 'MAKMUR')]"/>
+    <field name="ref">DEMO-F06-MKM-HPP</field>
+    <field name="line_ids" eval="[
+        Command.create({'name': 'HPP bahan baku Makmur Nov 2026', 'account_id': ref('demo_f06_account_cogs'), 'debit': 4000000}),
+        Command.create({'name': 'Pembayaran bahan baku via bank', 'account_id': ref('demo_f06_account_bank'), 'credit': 2000000}),
+        Command.create({'name': 'Utang bahan baku', 'account_id': ref('demo_f06_account_payable'),
+                        'partner_id': ref('demo_f06_partner_supplier'), 'credit': 2000000}),
+    ]"/>
+  </record>
+
+  <record id="demo_f06_move_sales" model="account.move">
+    <field name="company_id" ref="base.main_company"/>
+    <field name="move_type">entry</field>
+    <field name="date">2026-11-15</field>
+    <field name="journal_id" model="account.journal"
+           search="[('company_id', '=', ref('base.main_company')), ('code', '=', 'MISC'), ('type', '=', 'general')]"/>
+    <field name="tc_outlet_id" model="terminal.coffee.outlet"
+           search="[('company_id', '=', ref('base.main_company')), ('code', '=', 'MAKMUR')]"/>
+    <field name="ref">DEMO-F06-MKM-SALES</field>
+    <field name="line_ids" eval="[
+        Command.create({'name': 'Penerimaan kas penjualan Makmur', 'account_id': ref('demo_f06_account_cash'), 'debit': 3000000}),
+        Command.create({'name': 'Penerimaan nontunai penjualan Makmur', 'account_id': ref('demo_f06_account_bank'), 'debit': 2000000}),
+        Command.create({'name': 'Pendapatan penjualan Makmur Nov 2026', 'account_id': ref('demo_f06_account_income'), 'credit': 5000000}),
+    ]"/>
+  </record>
+
+  <record id="demo_f06_move_catering" model="account.move">
+    <field name="company_id" ref="base.main_company"/>
+    <field name="move_type">entry</field>
+    <field name="date">2026-11-20</field>
+    <field name="journal_id" model="account.journal"
+           search="[('company_id', '=', ref('base.main_company')), ('code', '=', 'MISC'), ('type', '=', 'general')]"/>
+    <field name="tc_outlet_id" model="terminal.coffee.outlet"
+           search="[('company_id', '=', ref('base.main_company')), ('code', '=', 'MAKMUR')]"/>
+    <field name="ref">DEMO-F06-MKM-CATERING</field>
+    <field name="line_ids" eval="[
+        Command.create({'name': 'Piutang katering kantor', 'account_id': ref('demo_f06_account_receivable'),
+                        'partner_id': ref('demo_f06_partner_customer'), 'debit': 5000000}),
+        Command.create({'name': 'Pendapatan katering Makmur Nov 2026', 'account_id': ref('demo_f06_account_income'), 'credit': 5000000}),
+    ]"/>
+  </record>
+
+  <record id="demo_f06_move_expense" model="account.move">
+    <field name="company_id" ref="base.main_company"/>
+    <field name="move_type">entry</field>
+    <field name="date">2026-11-25</field>
+    <field name="journal_id" model="account.journal"
+           search="[('company_id', '=', ref('base.main_company')), ('code', '=', 'MISC'), ('type', '=', 'general')]"/>
+    <field name="tc_outlet_id" model="terminal.coffee.outlet"
+           search="[('company_id', '=', ref('base.main_company')), ('code', '=', 'MAKMUR')]"/>
+    <field name="ref">DEMO-F06-MKM-OPEX</field>
+    <field name="line_ids" eval="[
+        Command.create({'name': 'Listrik dan air Makmur Nov 2026', 'account_id': ref('demo_f06_account_expense'), 'debit': 1000000}),
+        Command.create({'name': 'Perawatan mesin kopi Makmur Nov 2026', 'account_id': ref('demo_f06_account_expense'), 'debit': 1000000}),
+        Command.create({'name': 'Pembayaran tunai listrik dan air', 'account_id': ref('demo_f06_account_cash'), 'credit': 1000000}),
+        Command.create({'name': 'Utang perawatan mesin kopi', 'account_id': ref('demo_f06_account_payable'),
+                        'partner_id': ref('demo_f06_partner_supplier'), 'credit': 1000000}),
+    ]"/>
+  </record>
+
+  <record id="demo_f06_move_transfer" model="account.move">
+    <field name="company_id" ref="base.main_company"/>
+    <field name="move_type">entry</field>
+    <field name="date">2026-11-28</field>
+    <field name="journal_id" model="account.journal"
+           search="[('company_id', '=', ref('base.main_company')), ('code', '=', 'MISC'), ('type', '=', 'general')]"/>
+    <field name="tc_outlet_id" model="terminal.coffee.outlet"
+           search="[('company_id', '=', ref('base.main_company')), ('code', '=', 'MAKMUR')]"/>
+    <field name="ref">DEMO-F06-MKM-TRANSFER</field>
+    <field name="line_ids" eval="[
+        Command.create({'name': 'Setoran kas ke bank', 'account_id': ref('demo_f06_account_bank'), 'debit': 1000000}),
+        Command.create({'name': 'Setoran kas ke bank', 'account_id': ref('demo_f06_account_cash'), 'credit': 1000000}),
+    ]"/>
+  </record>
+
+  <function model="account.move" name="action_post" eval="[[
+      ref('demo_f06_move_opening'), ref('demo_f06_move_cogs'), ref('demo_f06_move_sales'),
+      ref('demo_f06_move_catering'), ref('demo_f06_move_expense'), ref('demo_f06_move_transfer')]]"/>
+</odoo>
