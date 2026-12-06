@@ -1,33 +1,119 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo noupdate="1">
-  <record id="demo_f05_account_pendapatan" model="account.account">
+  <!-- F-03 (FR-05 + FR-06) dan F-05 (FR-09). Semua kode akun TCDEMO01x unik terhadap 00_shared.xml -->
+  <record id="demo_fr05_account_income" model="account.account">
     <field name="company_id" ref="base.main_company"/>
-    <field name="code">TCF05INC</field>
+    <field name="code">TCDEMO010</field>
     <field name="name">Pendapatan Non-POS (Demo)</field>
     <field name="account_type">income</field>
   </record>
-
-  <record id="demo_f05_partner_kampus" model="res.partner">
-    <field name="name">Panitia Seminar Kampus</field>
+  <record id="demo_fr06_account_rent" model="account.account">
     <field name="company_id" ref="base.main_company"/>
+    <field name="code">TCDEMO011</field>
+    <field name="name">Biaya Sewa (Demo)</field>
+    <field name="account_type">expense</field>
+  </record>
+  <record id="demo_fr09_account_cash" model="account.account">
+    <field name="company_id" ref="base.main_company"/>
+    <field name="code">TCDEMO012</field>
+    <field name="name">Kas Buku Besar (Demo)</field>
+    <field name="account_type">asset_cash</field>
+  </record>
+  <record id="demo_fr09_account_equity" model="account.account">
+    <field name="company_id" ref="base.main_company"/>
+    <field name="code">TCDEMO013</field>
+    <field name="name">Modal Awal (Demo)</field>
+    <field name="account_type">equity</field>
   </record>
 
-  <record id="demo_f05_invoice_kampus_du" model="account.move">
+  <record id="demo_fr05_account_receivable" model="account.account">
+    <field name="company_id" ref="base.main_company"/>
+    <field name="code">TCDEMO014</field>
+    <field name="name">Piutang Non-POS (Demo)</field>
+    <field name="account_type">asset_receivable</field>
+    <field name="reconcile" eval="True"/>
+  </record>
+  <record id="demo_fr06_account_payable" model="account.account">
+    <field name="company_id" ref="base.main_company"/>
+    <field name="code">TCDEMO015</field>
+    <field name="name">Utang Usaha Sewa (Demo)</field>
+    <field name="account_type">liability_payable</field>
+    <field name="reconcile" eval="True"/>
+  </record>
+
+  <record id="demo_fr05_partner_campus" model="res.partner">
+    <field name="name">Panitia Seminar Kampus</field>
+    <field name="property_account_receivable_id" ref="demo_fr05_account_receivable"/>
+  </record>
+  <record id="demo_fr06_partner_landlord" model="res.partner">
+    <field name="name">Kantor Sewa Makmur</field>
+    <field name="property_account_payable_id" ref="demo_fr06_account_payable"/>
+  </record>
+
+  <record id="demo_fr05_invoice_campus_du" model="account.move">
     <field name="company_id" ref="base.main_company"/>
     <field name="move_type">out_invoice</field>
     <field name="invoice_date">2026-11-14</field>
-    <field name="partner_id" ref="demo_f05_partner_kampus"/>
+    <field name="date">2026-11-14</field>
+    <field name="partner_id" ref="demo_fr05_partner_campus"/>
     <field name="tc_outlet_id" model="terminal.coffee.outlet"
            search="[('company_id', '=', ref('base.main_company')), ('code', '=', 'DU')]"/>
-    <field name="ref">DEMO-F05-SEM-001</field>
-    <field name="invoice_line_ids" eval="[
-        Command.create({
-            'name': 'Paket Coffee Break',
-            'account_id': ref('demo_f05_account_pendapatan'),
-            'price_unit': 25000,
-            'quantity': 50,
-            'tax_ids': [Command.clear()],
-        }),
-    ]"/>
+    <field name="ref">DEMO-F03-SEM-001</field>
+    <field name="line_ids" eval="[Command.create({'name': 'Paket Coffee Break', 'account_id': ref('demo_fr05_account_income'), 'quantity': 50, 'price_unit': 25000, 'tax_ids': [Command.clear()]})]"/>
   </record>
+  <function model="account.move" name="action_post" eval="[[ref('demo_fr05_invoice_campus_du')]]"/>
+
+  <record id="demo_fr06_bill_rent_makmur" model="account.move">
+    <field name="company_id" ref="base.main_company"/>
+    <field name="move_type">in_invoice</field>
+    <field name="invoice_date">2026-11-01</field>
+    <field name="date">2026-11-01</field>
+    <field name="partner_id" ref="demo_fr06_partner_landlord"/>
+    <field name="tc_outlet_id" model="terminal.coffee.outlet"
+           search="[('company_id', '=', ref('base.main_company')), ('code', '=', 'MAKMUR')]"/>
+    <field name="ref">DEMO-F03-RENT-001</field>
+    <field name="line_ids" eval="[Command.create({'name': 'Sewa Kantor November 2026', 'account_id': ref('demo_fr06_account_rent'), 'quantity': 1, 'price_unit': 1500000, 'tax_ids': [Command.clear()]})]"/>
+  </record>
+  <function model="account.move" name="action_post" eval="[[ref('demo_fr06_bill_rent_makmur')]]"/>
+
+  <!-- F-05 Buku Besar akun TCDEMO012: saldo awal 2.500.000; debit 1.250.000; kredit 750.000; saldo akhir 3.000.000 -->
+  <record id="demo_fr09_journal" model="account.journal">
+    <field name="name">Jurnal Demo Buku Besar</field>
+    <field name="code">TCLDG</field>
+    <field name="type">general</field>
+    <field name="company_id" ref="base.main_company"/>
+  </record>
+  <record id="demo_fr09_move_opening" model="account.move">
+    <field name="company_id" ref="base.main_company"/>
+    <field name="move_type">entry</field>
+    <field name="journal_id" ref="demo_fr09_journal"/>
+    <field name="date">2026-10-31</field>
+    <field name="ref">DEMO-F05-OPENING</field>
+    <field name="line_ids" eval="[
+      Command.create({'name': 'Saldo awal kas', 'account_id': ref('demo_fr09_account_cash'), 'debit': 2500000, 'credit': 0}),
+      Command.create({'name': 'Modal awal', 'account_id': ref('demo_fr09_account_equity'), 'debit': 0, 'credit': 2500000})]"/>
+  </record>
+  <function model="account.move" name="action_post" eval="[[ref('demo_fr09_move_opening')]]"/>
+  <record id="demo_fr09_move_receipt" model="account.move">
+    <field name="company_id" ref="base.main_company"/>
+    <field name="move_type">entry</field>
+    <field name="journal_id" ref="demo_fr09_journal"/>
+    <field name="date">2026-11-14</field>
+    <field name="ref">DEMO-F05-RECEIPT</field>
+    <field name="line_ids" eval="[
+      Command.create({'name': 'Penerimaan pembayaran invoice seminar', 'account_id': ref('demo_fr09_account_cash'), 'debit': 1250000, 'credit': 0}),
+      Command.create({'name': 'Pelunasan piutang seminar', 'account_id': ref('demo_fr05_account_receivable'), 'debit': 0, 'credit': 1250000})]"/>
+  </record>
+  <function model="account.move" name="action_post" eval="[[ref('demo_fr09_move_receipt')]]"/>
+  <record id="demo_fr09_move_payment" model="account.move">
+    <field name="company_id" ref="base.main_company"/>
+    <field name="move_type">entry</field>
+    <field name="journal_id" ref="demo_fr09_journal"/>
+    <field name="date">2026-11-20</field>
+    <field name="ref">DEMO-F05-PAYMENT</field>
+    <field name="line_ids" eval="[
+      Command.create({'name': 'Pembayaran sebagian utang sewa', 'account_id': ref('demo_fr06_account_payable'), 'debit': 750000, 'credit': 0}),
+      Command.create({'name': 'Kas keluar sewa', 'account_id': ref('demo_fr09_account_cash'), 'debit': 0, 'credit': 750000})]"/>
+  </record>
+  <function model="account.move" name="action_post" eval="[[ref('demo_fr09_move_payment')]]"/>
 </odoo>
