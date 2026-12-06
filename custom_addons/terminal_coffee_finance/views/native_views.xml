@@ -55,7 +55,7 @@
     <field name="inherit_id" ref="account.view_move_form"/>
     <field name="arch" type="xml">
       <xpath expr="//div[@name='journal_div']" position="after">
-        <field name="tc_outlet_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+        <field name="tc_outlet_id" readonly="state != 'draft'" required="move_type in ('out_invoice', 'in_invoice')" options="{'no_create': True}"/>
         <field name="tc_pos_reference" readonly="1" invisible="move_type != 'entry' or not tc_pos_reference"/>
       </xpath>
     </field>
@@ -116,5 +116,17 @@
     <field name="view_mode">graph</field>
     <field name="view_id" ref="native_cost_graph"/>
     <field name="act_window_id" ref="action_material_cost"/>
+  </record>
+  <record id="account_move_invoice_search_terminal_coffee" model="ir.ui.view">
+    <field name="name">account.move.invoice.search.terminal.coffee</field>
+    <field name="model">account.move</field>
+    <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+    <field name="arch" type="xml">
+      <xpath expr="//search" position="inside">
+        <field name="tc_outlet_id"/>
+        <filter name="tc_outlet_group" string="Outlet" context="{'group_by':'tc_outlet_id'}"/>
+        <filter name="tc_period_group" string="Periode" context="{'group_by':'date'}"/>
+      </xpath>
+    </field>
   </record>
 </odoo>
